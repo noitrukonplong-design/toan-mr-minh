@@ -1123,7 +1123,7 @@
         syncQueue: [],
         lastSyncText: '',
         serverNote: '',
-        serverParentName: 'Ba / Thầy Minh'
+        serverParentName: 'Thầy Minh'
       };
     }
 
@@ -1250,7 +1250,7 @@
 
     function enqueueAndSync(payload, manual) {
       if (!getEffectiveApiUrl()) {
-        if (manual) showToast('Chưa gắn link /exec — thầy mở "Khu vực Ba / Thầy" để dán link Code_Toan5.gs nhé!', 'warn');
+        if (manual) showToast('Chưa gắn link /exec — thầy mở "Khu vực Thầy Minh" để dán link Code_Toan5.gs nhé!', 'warn');
         return;
       }
       if (!Array.isArray(state.syncQueue)) state.syncQueue = [];
@@ -1627,7 +1627,7 @@
       return '<div class="space-y-3 fade-in">'
         + '<div class="rounded-2xl bg-gradient-to-br from-honey-50 to-orange-50 border border-amber-200 p-3.5 shadow-sm">'
         + '<div class="text-[10px] font-extrabold uppercase tracking-wider text-honey-800">🌟 TOÁN MR.MINH • KẾT NỐI TRI THỨC • TỰ HỌC • VƯƠN XA</div>'
-        + (state.serverNote ? '<div class="mt-1.5 px-2.5 py-1.5 rounded-xl bg-white/80 border border-amber-200 text-[11.5px] font-semibold text-amber-900">📢 <b>' + escapeHtml(state.serverParentName || 'Ba / Thầy') + ':</b> ' + escapeHtml(state.serverNote) + '</div>' : '')
+        + (state.serverNote ? '<div class="mt-1.5 px-2.5 py-1.5 rounded-xl bg-white/80 border border-amber-200 text-[11.5px] font-semibold text-amber-900">📢 <b>' + escapeHtml(state.serverParentName || 'Thầy Minh') + ':</b> ' + escapeHtml(state.serverNote) + '</div>' : '')
         + '<p class="mt-1 text-[12.5px] font-medium text-amber-950 leading-relaxed">Bản sạch <b>Tập 1 (Học kì 1)</b> gồm trọn bộ <b>6/6 Chủ đề (Bài 1 → Bài 35)</b>, bài Ôn tập chủ đề và <b>12 Đề kiểm tra</b> chấm điểm nguyên Thông tư 27.</p>'
         + '<div class="mt-2.5 grid grid-cols-3 gap-1.5 text-center text-[10.5px]">'
         + '<div class="rounded-xl bg-white/90 border border-amber-200 py-1.5"><b class="block text-sm text-honey-800">' + t.lessons + '</b>Bài &amp; ÔT</div>'
@@ -1906,7 +1906,7 @@
     }
 
     /* =========================================================================
-       12. TAB 5: KẾT QUẢ, ĐỒNG BỘ SHEETS & KHU VỰC BA / THẦY (PIN 0505)
+       12. TAB 5: KẾT QUẢ, ĐỒNG BỘ SHEETS & KHU VỰC THẦY Minh(PIN 0505)
        ========================================================================= */
     function toggleOwner() { showOwnerPanel = !showOwnerPanel; renderApp(true); }
     async function unlockOwner() {
@@ -1922,7 +1922,7 @@
           showToast('Không kiểm tra được PIN (mất mạng).', 'error'); return;
         }
       }
-      if (pin === DEFAULT_PIN) { ownerUnlocked = true; ownerPinSession = pin; showToast('Đã mở khóa khu vực Ba / Thầy!'); renderApp(true); }
+      if (pin === DEFAULT_PIN) { ownerUnlocked = true; ownerPinSession = pin; showToast('Đã mở khóa khu vực Thầy Minh!'); renderApp(true); }
       else showToast('Mã PIN chưa đúng (mặc định: 0505).', 'error');
     }
 
@@ -2000,8 +2000,8 @@
       let ownerBox = '';
       if (showOwnerPanel) {
         ownerBox = !ownerUnlocked
-          ? '<div class="rounded-2xl bg-slate-900 text-white p-4 space-y-2.5"><div class="text-xs font-extrabold text-amber-300">🔒 Mở khóa Ba / Thầy</div><input id="ownerPinInput" type="password" inputmode="numeric" placeholder="Nhập mã PIN (mặc định: 0505)" class="w-full px-3 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white text-sm font-bold" /><button type="button" onclick="unlockOwner()" class="w-full py-2.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold">Mở khóa</button></div>'
-          : '<div class="rounded-2xl bg-slate-900 text-white p-4 space-y-2.5"><div class="flex justify-between"><span class="text-xs font-extrabold text-amber-300">👑 Theo dõi của Ba / Thầy</span><button type="button" onclick="ownerUnlocked=false;ownerPinSession=\'\';showOwnerPanel=false;renderApp(true);" class="text-[11px] underline text-slate-300">Khóa lại</button></div>'
+          ? '<div class="rounded-2xl bg-slate-900 text-white p-4 space-y-2.5"><div class="text-xs font-extrabold text-amber-300">🔒 Mở khóa Thầy Minh</div><input id="ownerPinInput" type="password" inputmode="numeric" placeholder="Nhập mã PIN (mặc định: 0505)" class="w-full px-3 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white text-sm font-bold" /><button type="button" onclick="unlockOwner()" class="w-full py-2.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold">Mở khóa</button></div>'
+          : '<div class="rounded-2xl bg-slate-900 text-white p-4 space-y-2.5"><div class="flex justify-between"><span class="text-xs font-extrabold text-amber-300">👑 Theo dõi của Thầy Minh</span><button type="button" onclick="ownerUnlocked=false;ownerPinSession=\'\';showOwnerPanel=false;renderApp(true);" class="text-[11px] underline text-slate-300">Khóa lại</button></div>'
             + '<div class="space-y-1.5 text-[11px]"><label class="block text-slate-300">Link Web App Apps Script (<code>.../exec</code>):<input id="ownerGasUrlInput" type="url" value="' + escapeHtml(api) + '" placeholder="https://script.google.com/macros/s/.../exec" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-[11px]" /></label>'
             + '<label class="block text-slate-300">Link Google Sheets (mở nhanh):<input id="ownerSheetUrlInput" type="url" value="' + escapeHtml(getEffectiveSheetUrl()) + '" placeholder="https://docs.google.com/spreadsheets/d/..." class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-[11px]" /></label></div>'
             + '<button type="button" onclick="saveGasConnectionFromApp()" class="w-full py-2.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold">💾 Lưu link &amp; Kiểm tra nối</button>'
@@ -2014,7 +2014,7 @@
         + '<div class="rounded-3xl bg-gradient-to-br from-honey-800 to-amber-500 text-white p-4 text-center shadow-md"><div class="text-[11px] font-bold uppercase text-amber-100">THÀNH TÍCH TOÁN 5 — TẬP 1</div><div class="text-4xl font-black mt-1">⭐ ' + getTotalStars() + '</div><div class="text-xs text-amber-100 mt-1">Hoàn thành <b>' + done + '/' + t.modules + '</b> mô-đun • Chuỗi <b>🔥 ' + ((state.streak && state.streak.count) || 1) + ' ngày</b></div></div>'
         + '<div class="rounded-2xl bg-white border border-slate-200 p-3.5 space-y-2"><div class="text-xs font-extrabold text-honey-900">Thông tin học sinh</div><div class="grid grid-cols-3 gap-2"><input list="clsList" type="text" value="' + escapeHtml(state.studentClass) + '" onchange="onClassFieldChange(this.value)" placeholder="Lớp" class="col-span-1 px-2.5 py-2 rounded-xl border text-xs font-bold bg-slate-50" /><datalist id="clsList">' + classOptions.map(function (c) { return '<option value="' + escapeHtml(c) + '"></option>'; }).join('') + '</datalist>' + nameHtml + '</div></div>'
         + syncCard + '<div class="rounded-2xl bg-white border border-slate-200 p-3.5 space-y-2"><div class="text-xs font-extrabold text-slate-700">Lịch sử đề kiểm tra (Thông tư 27)</div>' + histHtml + '</div>'
-        + '<div class="grid grid-cols-2 gap-2"><button type="button" onclick="copyZaloReport()" class="py-2.5 rounded-xl bg-sky-600 text-white text-xs font-extrabold">📋 Chép báo cáo</button><button type="button" onclick="toggleOwner()" class="py-2.5 rounded-xl bg-slate-800 text-white text-xs font-extrabold">' + (showOwnerPanel ? 'Ẩn Ba/Thầy' : '🔒 Khu vực Ba / Thầy') + '</button></div>' + ownerBox + '</div>';
+        + '<div class="grid grid-cols-2 gap-2"><button type="button" onclick="copyZaloReport()" class="py-2.5 rounded-xl bg-sky-600 text-white text-xs font-extrabold">📋 Chép báo cáo</button><button type="button" onclick="toggleOwner()" class="py-2.5 rounded-xl bg-slate-800 text-white text-xs font-extrabold">' + (showOwnerPanel ? 'Ẩn Ba/Thầy' : '🔒 Khu vực Thầy Minh') + '</button></div>' + ownerBox + '</div>';
     }
 
     /* =========================================================================
