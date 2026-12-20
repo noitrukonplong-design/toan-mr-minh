@@ -486,7 +486,7 @@
         <div class="grade-arrow">&#128274;</div>
       </button>
 
-      <!-- Khu vực dành riêng cho Thầy Minh: gắn link /exec dùng chung cho CẢ 2 TẬP -->
+      <!-- Khu vực dành riêng cho Thầy Minh: gắn link dùng chung cho CẢ 2 TẬP -->
       <div class="gv-wrap">
         <button type="button" class="gv-toggle" onclick="toggleParentBox()">
           <span>&#128274; Khu vực Thầy Minh (Kết nối Sheets)</span>
@@ -585,7 +585,7 @@
       }
       const u = getSavedGasUrl();
       if (u && isValidGasUrl(u)) {
-        badge.textContent = '● Đã gắn link /exec • Sẵn sàng đồng bộ Sheets';
+        badge.textContent = '• Sẵn sàng đồng bộ Sheets';
         badge.className = 'mode-pill online';
       } else {
         badge.textContent = '● Chế độ học Offline siêu nhanh (chưa gắn /exec)';
