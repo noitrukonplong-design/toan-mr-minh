@@ -9,7 +9,7 @@
  * 3. Khi cập nhật giao diện hoặc nội dung trên GitHub, chỉ cần tăng số
  *    phiên bản ở CACHE_NAME (ví dụ v2 -> v3) để điện thoại tự nhận bản mới.
  */
-const CACHE_NAME = 'toan-mr-minh-v4';
+const CACHE_NAME = 'toan-mr-minh-v5';
 
 /* Các tệp cốt lõi — tự động lưu đệm trọn bộ Tập 1 & Tập 2 để học offline */
 const CORE_ASSETS = [
