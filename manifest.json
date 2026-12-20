@@ -1,0 +1,42 @@
+{
+  "name": "Toán Mr.Minh — Tiểu học 3, 4, 5 (KNTT)",
+  "short_name": "Toán Mr.Minh",
+  "description": "Ứng dụng tự học Toán Tiểu học Kết nối tri thức — Lý thuyết chuyên sâu, bài tập phân hóa 4 tầng, ôn tập chủ đề và đề kiểm tra luyện thường xuyên.",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fffbeb",
+  "theme_color": "#b45309",
+  "categories": [
+    "education",
+    "kids"
+  ],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
