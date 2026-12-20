@@ -1,0 +1,1928 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Toán Mr.Minh — Toán 5 KNTT (Tập 1)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            honey: {
+              50: '#fffbeb', 100: '#fef3c7', 200: '#fde68a', 300: '#fcd34d',
+              500: '#f59e0b', 600: '#d97706', 700: '#b45309', 800: '#92400e', 900: '#78350f'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html, body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #fef3c7 0%, #f1f5f9 100%);
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: contain;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .font-size-sm .prose-body { font-size: 0.875rem; line-height: 1.56; }
+    .font-size-md .prose-body { font-size: 0.96rem; line-height: 1.62; }
+    .font-size-lg .prose-body { font-size: 1.07rem; line-height: 1.68; }
+    .app-shell {
+      min-height: 100vh; max-width: 480px; margin: 0 auto;
+      background: #f8fafc; position: relative; display: flex; flex-direction: column;
+    }
+    @media (min-width: 640px) {
+      body { padding: 16px 12px; }
+      .app-shell {
+        min-height: calc(100vh - 32px); max-height: 900px; border-radius: 30px;
+        box-shadow: 0 24px 60px rgba(146, 64, 14, 0.18), 0 0 0 1px rgba(180, 83, 9, 0.1);
+        overflow: hidden;
+      }
+    }
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .pair-c0 { background: #e0f2fe; border-color: #0284c7; color: #0c4a6e; }
+    .pair-c1 { background: #fef3c7; border-color: #d97706; color: #78350f; }
+    .pair-c2 { background: #ede9fe; border-color: #7c3aed; color: #4c1d95; }
+    .pair-c3 { background: #fce7f3; border-color: #db2777; color: #831843; }
+  </style>
+</head>
+<body class="text-slate-800">
+  <div id="appShell" class="app-shell font-size-md">
+    <header class="bg-gradient-to-br from-honey-900 via-honey-700 to-amber-500 text-white px-4 pt-3.5 pb-3 shadow-md shrink-0">
+      <div class="flex items-start justify-between gap-2">
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-white/20 tracking-wide">TOÁN 5 • TẬP 1</span>
+            <span id="headerStreak" class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/15 text-amber-100">🔥 1 ngày</span>
+            <span id="examTimerBadge" class="hidden items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-600 text-white animate-pulse">⏱ 15:00</span>
+            <span id="syncDot" class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/15 text-amber-100">○ Chỉ lưu máy</span>
+          </div>
+          <h1 id="headerTitle" class="mt-1 text-[16px] font-extrabold leading-snug truncate">Toán Mr.Minh — Tập 1</h1>
+          <p id="headerSub" class="text-[11px] text-amber-100 truncate">Chủ đề 1–6 • 36 mô-đun • 324 câu hỏi</p>
+        </div>
+        <div class="flex items-center gap-1 shrink-0">
+          <a href="./index.html" title="Về trang chủ chọn Tập 1 / Tập 2"
+            class="px-2 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 text-[11px] font-bold transition no-underline text-white">🏠</a>
+          <button type="button" onclick="openFormulaDrawer()" title="Sổ tay công thức Tập 1"
+            class="px-2 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 text-[11px] font-bold transition">📏</button>
+          <button type="button" onclick="cycleFontSize()" title="Đổi cỡ chữ"
+            class="px-2 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 text-[11px] font-bold transition">Aa</button>
+          <div class="px-2 py-1.5 rounded-xl bg-amber-300/25 border border-amber-200/40 text-amber-50 text-[11px] font-extrabold">
+            ⭐ <span id="headerStars">0</span>
+          </div>
+        </div>
+      </div>
+      <div class="mt-2.5">
+        <div class="flex items-center justify-between text-[10px] text-amber-100 mb-1">
+          <span id="headerProgressLabel">Tiến độ bài hiện tại: 0%</span>
+          <span id="headerLessonShort">B1–2</span>
+        </div>
+        <div class="w-full h-1.5 rounded-full bg-white/25 overflow-hidden">
+          <div id="headerProgressBar" class="h-full bg-white rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+      </div>
+    </header>
+
+    <main id="mainContent" class="flex-1 overflow-y-auto px-3.5 pt-3 pb-24 space-y-3"></main>
+
+    <nav class="fixed sm:absolute bottom-0 left-0 right-0 z-20 bg-white/95 backdrop-blur border-t border-slate-200 px-1.5 pt-1.5 pb-2 grid grid-cols-5 gap-0.5 shadow-[0_-4px_20px_rgba(15,23,42,0.06)]">
+      <button type="button" id="nav-catalog" onclick="switchTab('catalog')" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-[10px] font-bold whitespace-nowrap transition"><span class="text-base leading-none mb-0.5">🗂️</span><span>Mục lục</span></button>
+      <button type="button" id="nav-theory" onclick="switchTab('theory')" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-[10px] font-bold whitespace-nowrap transition"><span class="text-base leading-none mb-0.5">📖</span><span>Lý thuyết</span></button>
+      <button type="button" id="nav-practice" onclick="switchTab('practice')" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-[10px] font-bold whitespace-nowrap transition"><span class="text-base leading-none mb-0.5">✍️</span><span>Luyện tập</span></button>
+      <button type="button" id="nav-exams" onclick="switchTab('exams')" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-[10px] font-bold whitespace-nowrap transition"><span class="text-base leading-none mb-0.5">⏱️</span><span>Kiểm tra</span></button>
+      <button type="button" id="nav-result" onclick="switchTab('result')" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-[10px] font-bold whitespace-nowrap transition"><span class="text-base leading-none mb-0.5">🏆</span><span>Kết quả</span></button>
+    </nav>
+
+    <div id="formulaDrawer" class="hidden fixed sm:absolute inset-0 z-40">
+      <div class="absolute inset-0 bg-slate-900/45 backdrop-blur-[1px]" onclick="closeFormulaDrawer()"></div>
+      <div class="absolute bottom-0 left-0 right-0 max-h-[84%] bg-white rounded-t-3xl shadow-2xl flex flex-col fade-in">
+        <div class="flex items-center justify-between px-4 py-3 border-b border-slate-100 shrink-0">
+          <div class="min-w-0">
+            <h3 class="text-sm font-extrabold text-honey-900">Sổ tay công thức Toán 5 — Tập 1</h3>
+            <p class="text-[11px] text-slate-500 truncate">Phân số • Số thập phân • Diện tích • Hình phẳng</p>
+          </div>
+          <button type="button" onclick="closeFormulaDrawer()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">Đóng</button>
+        </div>
+        <div id="drawerBody" class="overflow-y-auto px-4 py-3 space-y-2.5 text-xs text-slate-700"></div>
+      </div>
+    </div>
+
+    <div id="toast" class="hidden fixed sm:absolute top-16 left-4 right-4 z-50 px-3.5 py-2.5 rounded-2xl text-xs font-bold text-white shadow-xl text-center"></div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. HÀM TẠO THẺ LÝ THUYẾT & 6 DẠNG CÂU HỎI PHÂN HÓA 4 TẦNG (M1 -> M4)
+       ========================================================================= */
+    function tc(id, shortTitle, badge, title, summary, tip, trap, svgHtml) {
+      return { id: id, shortTitle: shortTitle, badge: badge, title: title, summary: summary, tip: tip || '', trap: trap || '', svgHtml: svgHtml || '' };
+    }
+    function mcq(id, num, level, prompt, opts, correct, hint, solution, reviewId) {
+      const keys = ['A', 'B', 'C', 'D'];
+      return { id: id, num: num, type: 'mcq', typeLabel: 'Trắc nghiệm', level: level, prompt: prompt,
+        options: opts.map(function (t, i) { return { key: keys[i], text: t }; }),
+        correct: correct, hint: hint || '', solution: solution || '', reviewId: reviewId || '' };
+    }
+    function sh(id, num, level, prompt, correctValue, placeholder, hint, solution, tol, reviewId) {
+      return { id: id, num: num, type: 'short', typeLabel: 'Điền số', level: level, prompt: prompt,
+        correctValue: Number(correctValue), placeholder: placeholder || 'Nhập đáp số',
+        hint: hint || '', solution: solution || '', tol: tol || 0.005, reviewId: reviewId || '' };
+    }
+    function cmp(id, num, level, prompt, leftExpr, rightExpr, correct, hint, solution, reviewId) {
+      return { id: id, num: num, type: 'cmp', typeLabel: 'So sánh', level: level, prompt: prompt,
+        leftExpr: leftExpr, rightExpr: rightExpr, correct: correct,
+        hint: hint || '', solution: solution || '', reviewId: reviewId || '' };
+    }
+    function tf(id, num, level, prompt, items, hint, reviewId) {
+      const keys = ['a', 'b', 'c', 'd'];
+      return { id: id, num: num, type: 'tf', typeLabel: 'Đúng / Sai', level: level, prompt: prompt,
+        statements: items.map(function (it, i) { return { key: keys[i], text: it[0], correct: !!it[1], explain: it[2] || '' }; }),
+        hint: hint || '', reviewId: reviewId || '' };
+    }
+    function mt(id, num, level, prompt, pairs, hint, reviewId) {
+      return { id: id, num: num, type: 'match', typeLabel: 'Nối cặp', level: level, prompt: prompt,
+        pairs: pairs.map(function (p, i) { return { id: 'p' + (i + 1), left: p[0], right: p[1] }; }),
+        hint: hint || '', reviewId: reviewId || '' };
+    }
+    function op(id, num, level, prompt, hint1, hint2, solution, reviewId) {
+      return { id: id, num: num, type: 'open', typeLabel: 'Tự luận', level: level, prompt: prompt,
+        hint: hint1 || '', hint2: hint2 || '', solution: solution || '', reviewId: reviewId || '' };
+    }
+
+    /* =========================================================================
+       2. 7 HÌNH MINH HỌA SVG TRỰC QUAN CHO TẬP 1 (NHẸ, SẮC NÉT, KHÔNG TỐN MẠNG)
+       ========================================================================= */
+    const SVG_PLACE_INT = '<svg viewBox="0 0 316 86" class="w-full max-w-[308px] h-auto" xmlns="http://www.w3.org/2000/svg">'
+      + '<rect x="4" y="4" width="308" height="78" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>'
+      + '<rect x="10" y="10" width="94" height="20" rx="5" fill="#d97706"/><text x="57" y="23" font-size="8" font-weight="800" fill="#fff" text-anchor="middle">LỚP TRIỆU</text>'
+      + '<rect x="111" y="10" width="94" height="20" rx="5" fill="#0284c7"/><text x="158" y="23" font-size="8" font-weight="800" fill="#fff" text-anchor="middle">LỚP NGHÌN</text>'
+      + '<rect x="212" y="10" width="94" height="20" rx="5" fill="#059669"/><text x="259" y="23" font-size="8" font-weight="800" fill="#fff" text-anchor="middle">LỚP ĐƠN VỊ</text>'
+      + '<text x="57" y="46" font-size="7.2" font-weight="700" fill="#92400e" text-anchor="middle">Trăm Tr. | Chục Tr. | Triệu</text>'
+      + '<text x="158" y="46" font-size="7.2" font-weight="700" fill="#0369a1" text-anchor="middle">Trăm N. | Chục N. | Nghìn</text>'
+      + '<text x="259" y="46" font-size="7.2" font-weight="700" fill="#047857" text-anchor="middle">Trăm | Chục | Đơn vị</text>'
+      + '<text x="57" y="68" font-size="11" font-weight="900" fill="#78350f" text-anchor="middle">3</text>'
+      + '<text x="158" y="68" font-size="11" font-weight="900" fill="#0c4a6e" text-anchor="middle">0 5 4</text>'
+      + '<text x="259" y="68" font-size="11" font-weight="900" fill="#065f46" text-anchor="middle">2 0 8</text></svg>';
+
+    const SVG_PLACE_DEC = '<svg viewBox="0 0 316 86" class="w-full max-w-[308px] h-auto" xmlns="http://www.w3.org/2000/svg">'
+      + '<rect x="4" y="4" width="308" height="78" rx="10" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1.2"/>'
+      + '<rect x="10" y="10" width="110" height="20" rx="5" fill="#0284c7"/><text x="65" y="23" font-size="8" font-weight="800" fill="#fff" text-anchor="middle">PHẦN NGUYÊN</text>'
+      + '<circle cx="131" cy="52" r="10" fill="#fef3c7" stroke="#f59e0b"/><text x="131" y="57" font-size="18" font-weight="900" fill="#b45309" text-anchor="middle">,</text>'
+      + '<rect x="142" y="10" width="164" height="20" rx="5" fill="#7c3aed"/><text x="224" y="23" font-size="8" font-weight="800" fill="#fff" text-anchor="middle">PHẦN THẬP PHÂN</text>'
+      + '<text x="65" y="46" font-size="7.2" font-weight="700" fill="#0369a1" text-anchor="middle">Chục | Đơn vị</text>'
+      + '<text x="224" y="46" font-size="7" font-weight="700" fill="#5b21b6" text-anchor="middle">Phần mười | Phần trăm | Phần nghìn</text>'
+      + '<text x="65" y="68" font-size="12" font-weight="900" fill="#0c4a6e" text-anchor="middle">1 2</text>'
+      + '<text x="172" y="68" font-size="12" font-weight="900" fill="#4c1d95" text-anchor="middle">3</text>'
+      + '<text x="224" y="68" font-size="12" font-weight="900" fill="#4c1d95" text-anchor="middle">4</text>'
+      + '<text x="276" y="68" font-size="12" font-weight="900" fill="#4c1d95" text-anchor="middle">5</text></svg>';
+
+    const SVG_AREA_LADDER = '<svg viewBox="0 0 316 88" class="w-full max-w-[308px] h-auto" xmlns="http://www.w3.org/2000/svg">'
+      + '<rect x="4" y="4" width="308" height="80" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>'
+      + '<text x="158" y="19" font-size="7.8" font-weight="900" fill="#166534" text-anchor="middle">THANG ĐƠN VỊ DIỆN TÍCH (LIỀN KỀ ×100 / :100)</text>'
+      + '<rect x="12" y="34" width="46" height="26" rx="6" fill="#166534"/><text x="35" y="50" font-size="8.5" font-weight="800" fill="#fff" text-anchor="middle">km²</text>'
+      + '<rect x="74" y="34" width="42" height="26" rx="6" fill="#15803d"/><text x="95" y="50" font-size="8.5" font-weight="800" fill="#fff" text-anchor="middle">ha</text>'
+      + '<rect x="134" y="34" width="44" height="26" rx="6" fill="#16a34a"/><text x="156" y="50" font-size="8.5" font-weight="800" fill="#fff" text-anchor="middle">m²</text>'
+      + '<rect x="194" y="34" width="46" height="26" rx="6" fill="#22c55e"/><text x="217" y="50" font-size="8.5" font-weight="800" fill="#fff" text-anchor="middle">dm²</text>'
+      + '<rect x="256" y="34" width="48" height="26" rx="6" fill="#4ade80"/><text x="280" y="50" font-size="8.5" font-weight="800" fill="#14532d" text-anchor="middle">cm²</text>'
+      + '<text x="66" y="50" font-size="7" font-weight="900" fill="#166534" text-anchor="middle">×100</text>'
+      + '<text x="125" y="45" font-size="6.4" font-weight="900" fill="#b45309" text-anchor="middle">×10000</text>'
+      + '<text x="186" y="50" font-size="7" font-weight="900" fill="#166534" text-anchor="middle">×100</text>'
+      + '<text x="248" y="50" font-size="7" font-weight="900" fill="#166534" text-anchor="middle">×100</text>'
+      + '<text x="158" y="75" font-size="7.2" font-weight="700" fill="#14532d" text-anchor="middle">1 km² = 100 ha = 1 000 000 m² &nbsp;•&nbsp; 1 m² = 10 000 cm²</text></svg>';
+
+    const SVG_DEC_ADDSUB = '<svg viewBox="0 0 316 90" class="w-full max-w-[308px] h-auto" xmlns="http://www.w3.org/2000/svg">'
+      + '<rect x="4" y="4" width="308" height="82" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>'
+      + '<text x="80" y="19" font-size="7.6" font-weight="800" fill="#92400e" text-anchor="middle">CỘNG THẲNG DẤU PHẨY</text>'
+      + '<text x="235" y="19" font-size="7.6" font-weight="800" fill="#9f1239" text-anchor="middle">TRỪ THÊM SỐ 0 GIỮ CHỖ</text>'
+      + '<line x1="158" y1="12" x2="158" y2="78" stroke="#fcd34d" stroke-width="1.2" stroke-dasharray="3 3"/>'
+      + '<text x="98" y="38" font-size="11.5" font-family="monospace" font-weight="700" fill="#0f172a" text-anchor="end">12,45</text>'
+      + '<text x="50" y="53" font-size="11" font-weight="900" fill="#b45309">+</text>'
+      + '<text x="98" y="53" font-size="11.5" font-family="monospace" font-weight="700" fill="#0f172a" text-anchor="end">3,80</text>'
+      + '<line x1="48" y1="58" x2="102" y2="58" stroke="#0f172a" stroke-width="1.3"/>'
+      + '<text x="98" y="73" font-size="12" font-family="monospace" font-weight="900" fill="#047857" text-anchor="end">16,25</text>'
+      + '<text x="255" y="38" font-size="11.5" font-family="monospace" font-weight="700" fill="#0f172a" text-anchor="end">15,00</text>'
+      + '<text x="206" y="53" font-size="11" font-weight="900" fill="#be123c">−</text>'
+      + '<text x="255" y="53" font-size="11.5" font-family="monospace" font-weight="700" fill="#0f172a" text-anchor="end">3,45</text>'
+      + '<line x1="204" y1="58" x2="259" y2="58" stroke="#0f172a" stroke-width="1.3"/>'
+      + '<text x="255" y="73" font-size="12" font-family="monospace" font-weight="900" fill="#be123c" text-anchor="end">11,55</text></svg>';
+
+    const SVG_DEC_SHIFT = '<svg viewBox="0 0 316 86" class="w-full max-w-[308px] h-auto" xmlns="http://www.w3.org/2000/svg">'
+      + '<rect x="4" y="4" width="308" height="78" rx="10" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.2"/>'
+      + '<text x="158" y="20" font-size="8" font-weight="900" fill="#3730a3" text-anchor="middle">MẸO DỊCH DẤU PHẨY 2 CHIỀU</text>'
+      + '<rect x="14" y="28" width="136" height="44" rx="8" fill="#dbeafe" stroke="#60a5fa"/>'
+      + '<text x="82" y="44" font-size="7.8" font-weight="900" fill="#1e3a8a" text-anchor="middle">DỊCH TRÁI ← (NHỎ ĐI)</text>'
+      + '<text x="82" y="58" font-size="7.3" font-weight="700" fill="#1d4ed8" text-anchor="middle">: 10, 100, 1 000 = × 0,1; 0,01</text>'
+      + '<text x="82" y="68" font-size="7" font-weight="700" fill="#334155" text-anchor="middle">vd: 14,5 × 0,1 = 1,45</text>'
+      + '<rect x="166" y="28" width="136" height="44" rx="8" fill="#dcfce7" stroke="#4ade80"/>'
+      + '<text x="234" y="44" font-size="7.8" font-weight="900" fill="#166534" text-anchor="middle">DỊCH PHẢI → (LỚN LÊN)</text>'
+      + '<text x="234" y="58" font-size="7.3" font-weight="700" fill="#15803d" text-anchor="middle">× 10, 100, 1 000 = : 0,1; 0,01</text>'
+      + '<text x="234" y="68" font-size="7" font-weight="700" fill="#334155" text-anchor="middle">vd: 2,35 × 10 = 23,5</text></svg>';
+
+    const SVG_TRIANGLE_TRAP = '<svg viewBox="0 0 316 96" class="w-full max-w-[308px] h-auto" xmlns="http://www.w3.org/2000/svg">'
+      + '<rect x="4" y="4" width="308" height="88" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>'
+      + '<polygon points="22,74 128,74 72,22" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>'
+      + '<line x1="72" y1="22" x2="72" y2="74" stroke="#e11d48" stroke-width="1.7" stroke-dasharray="3 2"/>'
+      + '<text x="76" y="53" font-size="9" font-weight="800" fill="#be123c">h</text>'
+      + '<text x="75" y="85" font-size="7.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">Tam giác: S = a × h : 2</text>'
+      + '<polygon points="184,74 294,74 268,26 208,26" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>'
+      + '<line x1="208" y1="26" x2="208" y2="74" stroke="#e11d48" stroke-width="1.7" stroke-dasharray="3 2"/>'
+      + '<text x="238" y="21" font-size="8" font-weight="800" fill="#92400e" text-anchor="middle">a (đáy bé)</text>'
+      + '<text x="212" y="53" font-size="9" font-weight="800" fill="#be123c">h</text>'
+      + '<text x="238" y="85" font-size="7.5" font-weight="800" fill="#92400e" text-anchor="middle">Thang: S = (a + b) × h : 2</text></svg>';
+
+    const SVG_CIRCLE = '<svg viewBox="0 0 316 96" class="w-full max-w-[308px] h-auto" xmlns="http://www.w3.org/2000/svg">'
+      + '<rect x="4" y="4" width="308" height="88" rx="10" fill="#fdf2f8" stroke="#f9a8d4" stroke-width="1.2"/>'
+      + '<circle cx="80" cy="48" r="32" fill="#fce7f3" stroke="#db2777" stroke-width="2.6"/>'
+      + '<circle cx="80" cy="48" r="2.8" fill="#831843"/>'
+      + '<line x1="48" y1="48" x2="112" y2="48" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="3 2"/>'
+      + '<line x1="80" y1="48" x2="103" y2="25" stroke="#be123c" stroke-width="2"/>'
+      + '<text x="95" y="34" font-size="9" font-weight="900" fill="#be123c">r</text>'
+      + '<text x="64" y="44" font-size="8.5" font-weight="800" fill="#0369a1">d = 2×r</text>'
+      + '<text x="136" y="32" font-size="8.4" font-weight="900" fill="#831843">HÌNH TRÒN (π ≈ 3,14)</text>'
+      + '<text x="136" y="48" font-size="8" font-weight="700" fill="#0f172a">• Chu vi: C = d × 3,14 = 2 × r × 3,14</text>'
+      + '<text x="136" y="63" font-size="8" font-weight="700" fill="#0f172a">• Diện tích: S = r × r × 3,14</text>'
+      + '<text x="136" y="78" font-size="7.4" font-weight="700" fill="#be123c">⚠ Nửa hình tròn kín: C = d×3,14:2 + d</text></svg>';
+
+    /* =========================================================================
+       3. CHƯƠNG TRÌNH HỌC KÌ 1: 6 CHỦ ĐỀ • 36 MÔ-ĐUN • 324 CÂU HỎI
+       ========================================================================= */
+    const CHAPTERS = [
+      { id: 'cd1', title: 'Chủ đề 1: Ôn tập và bổ sung (Bài 1–9)', sub: '5 bài học + ÔT1 + 2 Đề TX 1A/1B' },
+      { id: 'cd2', title: 'Chủ đề 2: Số thập phân (Bài 10–14)', sub: '4 bài học + ÔT2 + 2 Đề TX 2A/2B' },
+      { id: 'cd3', title: 'Chủ đề 3: Một số đơn vị đo diện tích (Bài 15–18)', sub: '3 bài học + ÔT3 + 2 Đề TX 3A/3B' },
+      { id: 'cd4', title: 'Chủ đề 4: Các phép tính với số thập phân (Bài 19–24)', sub: '3 bài học + ÔT4 + 2 Đề TX 4A/4B' },
+      { id: 'cd5', title: 'Chủ đề 5: Một số hình phẳng. Chu vi, diện tích (Bài 25–29)', sub: '3 bài học + ÔT5 + 2 Đề TX 5A/5B' },
+      { id: 'cd6', title: 'Chủ đề 6: Ôn tập học kì 1 (Bài 30–35)', sub: 'Tổng ôn HK1 + 2 Đề thi cuối HK1' }
+    ];
+
+    const LESSONS = [
+      /* ---------------- CHỦ ĐỀ 1 (8 mô-đun = 72 câu) ---------------- */
+      {
+        id: 'b01', num: 'B1–2', kind: 'lesson', ch: 'cd1', shortTitle: 'Bài 1–2: STN & phép tính',
+        title: 'Bài 1–2: Ôn tập số tự nhiên và các phép tính',
+        desc: 'Đọc viết lớp triệu/nghìn/đơn vị, so sánh, làm tròn và tính nhanh thuận tiện.',
+        theory: [
+          tc('t1', '1. Hàng & Lớp', 'Thẻ 1 / 2', 'Tách lớp từ phải sang trái',
+            'Mỗi lớp có đúng <b>3 hàng</b>: lớp đơn vị, lớp nghìn, lớp triệu. Khi viết số luôn cách nhẹ giữa các lớp.',
+            'Số có nhiều chữ số hơn thì lớn hơn.', 'Dễ đọc sai khi thiếu chữ số 0 giữ chỗ ở hàng chục nghìn hoặc hàng trăm.', SVG_PLACE_INT),
+          tc('t2', '2. Tính nhanh', 'Thẻ 2 / 2', 'Thứ tự phép tính & cặp số tròn',
+            'Trong ngoặc trước → nhân chia trước → cộng trừ sau. Cặp số vàng: <b>25 × 4 = 100</b>; <b>125 × 8 = 1 000</b>.',
+            'Tổng – Hiệu: Số lớn = (Tổng + Hiệu) : 2; Số bé = (Tổng − Hiệu) : 2.', 'Không được cộng trừ trước nhân chia (vd 120 + 80 : 4 ≠ 200 : 4).', '')
+        ],
+        questions: [
+          mcq('q1', 1, 'M1', 'Trong số <b>3 054 208</b>, chữ số <b>5</b> thuộc hàng nào?', ['Nghìn', 'Chục nghìn', 'Trăm nghìn', 'Triệu'], 'B', 'Tách lớp: 3 | 054 | 208.', 'Chữ số 5 ở giữa lớp nghìn ⇒ <b>Chục nghìn</b>.'),
+          sh('q2', 2, 'M1', 'Viết số gồm <b>4 triệu, 6 chục nghìn, 5 trăm và 2 đơn vị</b>.', 4060502, 'Ví dụ: 4060502', 'Ghi 0 ở hàng trăm nghìn, nghìn, chục.', '<b>4 060 502</b>.'),
+          cmp('q3', 3, 'M1', 'So sánh hai số tự nhiên:', '999 999', '1 000 000', '<', 'Đếm số chữ số của mỗi bên.', '6 chữ số &lt; 7 chữ số ⇒ điền <b>&lt;</b>.'),
+          sh('q4', 4, 'M2', 'Tính nhanh: <b>25 × 37 × 4</b>.', 3700, 'Nhập số', 'Gom (25 × 4) × 37.', '100 × 37 = <b>3 700</b>.'),
+          sh('q5', 5, 'M2', 'Tính giá trị: <b>120 + 80 : 4</b>.', 140, 'Nhập số', 'Thực hiện phép chia trước.', '120 + 20 = <b>140</b>.'),
+          tf('q6', 6, 'M2', 'Xét các khẳng định về số tự nhiên:', [
+            ['Số 0 là số tự nhiên bé nhất.', true, 'Đúng.'],
+            ['125 × 8 = 1 000.', true, 'Cặp số tròn nghìn.'],
+            ['45 × (2 + 3) = 45 × 2 + 3.', false, 'Phải bằng 45 × 2 + 45 × 3.'],
+            ['Làm tròn 3 480 đến hàng trăm được 3 500.', true, 'Hàng chục là 8 ≥ 5.']
+          ], 'Xem kỹ ý c).'),
+          sh('q7', 7, 'M3', 'Tìm trung bình cộng của 3 số: <b>18; 24; 30</b>.', 24, 'Nhập số', 'Cộng cả 3 rồi chia 3.', '72 : 3 = <b>24</b>.'),
+          mt('q8', 8, 'M3', 'Nối đúng 4 cặp kiến thức:', [
+            ['1 triệu', '1 000 000'], ['25 × 4', '100'], ['Số lớn nhất 3 chữ số', '999'], ['125 × 8', '1 000']
+          ], 'Ghi nhớ để tính nhanh.'),
+          op('q9', 9, 'M4', '⭐ <b>Tổng – Hiệu:</b> Tổng hai số là <b>120</b>, hiệu hai số là <b>28</b>. Tìm hai số đó.', 'Số lớn = (120 + 28) : 2.', 'Số bé = Số lớn − 28.', 'Số lớn: (120 + 28) : 2 = <b>74</b>. Số bé: 74 − 28 = <b>46</b>.')
+        ]
+      },
+      {
+        id: 'b03', num: 'B3–4', kind: 'lesson', ch: 'cd1', shortTitle: 'Bài 3–4: Phân số & PSTP',
+        title: 'Bài 3–4: Ôn tập phân số và phân số thập phân',
+        desc: 'Tính chất cơ bản, rút gọn, quy đồng, so sánh và phân số có mẫu 10, 100, 1 000.',
+        theory: [
+          tc('t1', '1. PS bằng nhau', 'Thẻ 1 / 2', 'Tính chất cơ bản & rút gọn phân số',
+            'Nhân hoặc chia cả tử số và mẫu số với cùng một số tự nhiên khác 0 thì được phân số bằng nó.',
+            'Phân số tối giản có tử và mẫu không cùng chia hết cho số nào lớn hơn 1.', 'Không được cộng cùng 1 số vào tử và mẫu!', ''),
+          tc('t2', '2. PS thập phân', 'Thẻ 2 / 2', 'Phân số thập phân (mẫu 10, 100, 1 000...)',
+            'Là phân số có mẫu số là <b>10, 100, 1 000, ...</b>',
+            'Mẹo đổi nhanh: 1/2=5/10; 1/4=25/100; 1/5=2/10; 1/20=5/100; 1/8=125/1000.', 'Phân số 10/3 KHÔNG phải phân số thập phân.', '')
+        ],
+        questions: [
+          mcq('q1', 1, 'M1', 'Phân số nào sau đây là <b>phân số thập phân</b>?', ['10/3', '5/20', '3/100', '7/50'], 'C', 'Mẫu phải là 10, 100, 1 000...', 'Chỉ <b>3/100</b> có mẫu 100.'),
+          mcq('q2', 2, 'M1', 'Rút gọn phân số <b>12/18</b> đến tối giản:', ['6/9', '2/3', '4/6', '3/4'], 'B', 'Chia cả tử và mẫu cho 6.', '12/18 = <b>2/3</b>.'),
+          cmp('q3', 3, 'M1', 'So sánh hai phân số:', '3/5', '7/10', '<', 'Quy đồng 3/5 = 6/10.', '6/10 &lt; 7/10 ⇒ điền <b>&lt;</b>.'),
+          sh('q4', 4, 'M2', 'Tìm số thích hợp điền vào dấu ?: <b>3/4 = ?/100</b>.', 75, 'Nhập số', 'Nhân cả tử và mẫu với 25.', '3 × 25 = <b>75</b>.'),
+          sh('q5', 5, 'M2', 'Tìm tử số: <b>7/20 = ?/100</b>.', 35, 'Nhập số', 'Nhân cả tử và mẫu với 5.', '7 × 5 = <b>35</b>.'),
+          tf('q6', 6, 'M2', 'Xét các khẳng định về phân số:', [
+            ['9/1 000 là phân số thập phân.', true, 'Mẫu là 1 000.'],
+            ['4/5 = 8/10.', true, 'Nhân cả tử và mẫu với 2.'],
+            ['5/6 lớn hơn 1.', false, 'Tử 5 &lt; mẫu 6 nên 5/6 &lt; 1.'],
+            ['Mọi STN đều viết thành phân số mẫu 1.', true, 'Ví dụ 7 = 7/1.']
+          ], 'Xem kỹ ý c).'),
+          mcq('q7', 7, 'M3', 'Trong các phân số <b>2/3; 5/6; 1/2; 3/4</b>, phân số <b>lớn nhất</b> là:', ['2/3', '5/6', '1/2', '3/4'], 'B', 'Quy đồng mẫu chung 12.', '8/12; 10/12; 6/12; 9/12 ⇒ <b>5/6</b>.'),
+          sh('q8', 8, 'M3', 'Tìm số tự nhiên <b>x</b> sao cho <b>x/10 = 12/20</b>.', 6, 'Nhập số', 'Rút gọn 12/20 về mẫu 10.', '12/20 = 6/10 ⇒ x = <b>6</b>.'),
+          op('q9', 9, 'M4', '⭐ Viết <b>3 phân số thập phân</b> lớn hơn <b>1/5</b> và bé hơn <b>2/5</b>.', 'Đổi 1/5 = 20/100 và 2/5 = 40/100.', 'Chọn 3 phân số có mẫu 100 ở giữa 20 và 40.', 'Ví dụ: <b>21/100; 25/100; 35/100</b> (hoặc 3/10 = 30/100).')
+        ]
+      },
+      {
+        id: 'b05', num: 'B5–6', kind: 'lesson', ch: 'cd1', shortTitle: 'Bài 5–6: Phép tính PS',
+        title: 'Bài 5–6: Các phép tính với phân số',
+        desc: 'Cộng, trừ hai phân số khác mẫu số, nhân và chia phân số; bài toán tìm phân số của một số.',
+        theory: [
+          tc('t1', '1. Cộng & Trừ', 'Thẻ 1 / 2', 'Phải quy đồng khi khác mẫu số',
+            '• Cùng mẫu: cộng/trừ tử số, giữ nguyên mẫu số.<br/>• Khác mẫu: quy đồng mẫu số rồi mới cộng/trừ.',
+            'Mẫu số này chia hết cho mẫu số kia thì chọn luôn mẫu lớn làm mẫu chung.', 'TUYỆT ĐỐI không cộng tử với tử, mẫu với mẫu (1/2 + 1/3 ≠ 2/5).', ''),
+          tc('t2', '2. Nhân & Chia', 'Thẻ 2 / 2', 'Nhân tử × tử, chia nhân đảo ngược',
+            '• Nhân: (a/b) × (c/d) = (a×c)/(b×d).<br/>• Chia: (a/b) : (c/d) = (a/b) × (d/c).',
+            'Tìm m/n của số A: lấy A × m : n.', 'Phải rút gọn kết quả đến phân số tối giản.', '')
+        ],
+        questions: [
+          mcq('q1', 1, 'M1', 'Tính: <b>2/7 + 3/7</b>.', ['5/7', '5/14', '6/7', '1/7'], 'A', 'Cùng mẫu 7.', '(2+3)/7 = <b>5/7</b>.'),
+          mcq('q2', 2, 'M1', 'Tính: <b>1/2 + 1/3</b>.', ['2/5', '1/6', '5/6', '2/6'], 'C', 'Mẫu chung 6.', '3/6 + 2/6 = <b>5/6</b>.'),
+          mcq('q3', 3, 'M2', 'Tính: <b>3/4 − 1/2</b>.', ['2/2', '1/4', '1/2', '2/4'], 'B', 'Đổi 1/2 = 2/4.', '3/4 − 2/4 = <b>1/4</b>.'),
+          mcq('q4', 4, 'M2', 'Tính: <b>2/3 × 3/5</b>.', ['2/5', '6/8', '5/8', '10/9'], 'A', 'Rút gọn chéo số 3.', '<b>2/5</b>.'),
+          sh('q5', 5, 'M2', 'Tính: <b>3/4 : 1/4</b>.', 3, 'Nhập số', '3/4 × 4/1.', '<b>3</b>.'),
+          tf('q6', 6, 'M2', 'Kiểm tra 4 phép tính phân số:', [
+            ['1/2 + 1/4 = 3/4.', true, '2/4 + 1/4 = 3/4.'],
+            ['2/3 + 1/2 = 3/5.', false, 'Sai! Đúng là 7/6.'],
+            ['4/5 × 5/4 = 1.', true, 'Hai PS đảo ngược nhân bằng 1.'],
+            ['3/5 : 2/3 = 9/10.', true, '3/5 × 3/2 = 9/10.']
+          ], 'Kiểm tra ý b).'),
+          sh('q7', 7, 'M3', 'Tìm <b>2/3</b> của <b>24 kg</b> (kg).', 16, 'Nhập số (kg)', '24 : 3 × 2.', '<b>16 (kg)</b>.'),
+          sh('q8', 8, 'M3', 'Thùng có <b>60 lít</b>, đã dùng <b>2/5</b> số nước. Còn lại bao nhiêu <b>lít</b>?', 36, 'Nhập số (lít)', 'Đã dùng 60 × 2/5 = 24 lít.', '60 − 24 = <b>36 (lít)</b>.'),
+          op('q9', 9, 'M4', '⭐ Giờ 1 vòi chảy <b>1/3</b> bể, giờ 2 chảy <b>1/4</b> bể. Hỏi còn thiếu mấy phần bể nữa thì đầy?', 'Cộng hai giờ: 1/3 + 1/4 = 7/12 bể.', 'Lấy cả bể là 1 trừ 7/12.', 'Cả 2 giờ chảy 7/12 bể. Còn thiếu: 1 − 7/12 = <b>5/12 (bể)</b>.')
+        ]
+      },
+      {
+        id: 'b07', num: 'B7', kind: 'lesson', ch: 'cd1', shortTitle: 'Bài 7: Hỗn số',
+        title: 'Bài 7: Hỗn số',
+        desc: 'Cấu tạo phần nguyên – phần phân số, chuyển hỗn số sang phân số và ứng dụng.',
+        theory: [
+          tc('t1', '1. Cấu tạo', 'Thẻ 1 / 2', 'Phần nguyên + Phần phân số bé hơn 1',
+            'Hỗn số gồm <b>phần nguyên</b> (số tự nhiên) và <b>phần phân số</b> luôn <b>nhỏ hơn 1</b>.',
+            'Ví dụ 2 và 3/5 = 2 + 3/5.', '1 và 5/4 KHÔNG phải hỗn số chuẩn vì 5/4 &gt; 1.', ''),
+          tc('t2', '2. Chuyển đổi', 'Thẻ 2 / 2', 'Đổi hỗn số ↔ phân số',
+            'Tử số mới = <b>Phần nguyên × Mẫu số + Tử số</b>; giữ nguyên mẫu số.',
+            '2 và 3/5 = (2×5 + 3)/5 = 13/5.', 'Khi tính toán hay so sánh hỗn số nên đổi về phân số hoặc số thập phân.', '')
+        ],
+        questions: [
+          mcq('q1', 1, 'M1', 'Phần phân số của mọi hỗn số luôn:', ['Nhỏ hơn 1', 'Lớn hơn 1', 'Bằng 1', 'Bằng 0'], 'A', 'Đúng định nghĩa hỗn số.', 'Chọn <b>A</b>.'),
+          mcq('q2', 2, 'M1', 'Hỗn số <b>2 và 3/5</b> viết thành phân số là:', ['6/5', '10/5', '13/5', '23/5'], 'C', '(2 × 5 + 3)/5.', '<b>13/5</b>.'),
+          sh('q3', 3, 'M2', 'Chuyển <b>3 và 1/4</b> thành số thập phân.', 3.25, 'Ví dụ: 3,25', '1/4 = 0,25.', '<b>3,25</b>.', 0.0005),
+          sh('q4', 4, 'M2', 'Phân số <b>17/5</b> viết thành hỗn số có phần nguyên là mấy?', 3, 'Nhập số', '17 : 5 = 3 dư 2.', '3 và 2/5 ⇒ phần nguyên <b>3</b>.'),
+          cmp('q5', 5, 'M2', 'So sánh:', '2 và 1/2', '11/4', '<', 'Đổi 2 và 1/2 = 10/4.', '10/4 &lt; 11/4 ⇒ điền <b>&lt;</b>.'),
+          tf('q6', 6, 'M2', 'Kiểm tra 4 ý về hỗn số:', [
+            ['1 và 5/4 là hỗn số viết đúng chuẩn.', false, '5/4 &gt; 1 nên chưa chuẩn.'],
+            ['2 và 1/4 = 9/4.', true, '(2×4+1)/4 = 9/4.'],
+            ['3 và 1/2 &gt; 3 và 1/3.', true, 'Cùng phần nguyên 3, 1/2 &gt; 1/3.'],
+            ['5/2 = 2 và 1/2.', true, '5 : 2 = 2 dư 1.']
+          ], 'Kiểm tra ý a).'),
+          sh('q7', 7, 'M3', 'Có <b>5 và 1/2 kg</b> gạo, đóng mỗi túi <b>1/2 kg</b>. Đóng được bao nhiêu túi?', 11, 'Nhập số túi', 'Đổi 5 và 1/2 = 11/2.', '11/2 : 1/2 = <b>11 (túi)</b>.'),
+          sh('q8', 8, 'M3', 'Tính chu vi hình vuông cạnh <b>1 và 1/4 m</b> (m).', 5, 'Nhập số (m)', '5/4 × 4.', '<b>5 (m)</b>.'),
+          op('q9', 9, 'M4', '⭐ Tính <b>1 và 1/2 + 2 và 1/3</b> (ghi dạng hỗn số hoặc phân số tối giản).', 'Đổi thành 3/2 + 7/3.', 'Quy đồng mẫu 6: 9/6 + 14/6.', '23/6 = <b>3 và 5/6</b>.')
+        ]
+      },
+      {
+        id: 'b08', num: 'B8–9', kind: 'lesson', ch: 'cd1', shortTitle: 'Bài 8–9: Hình & Đo lường',
+        title: 'Bài 8–9: Ôn tập hình học, đo lường và luyện tập chung',
+        desc: 'Đổi đơn vị độ dài, khối lượng, thời gian cơ bản và chu vi, diện tích HCN – hình vuông.',
+        theory: [
+          tc('t1', '1. Đo lường cơ bản', 'Thẻ 1 / 2', 'Mốc đổi đơn vị thường dùng',
+            '• 1 km = 1 000 m; 1 m = 10 dm = 100 cm = 1 000 mm.<br/>• 1 tấn = 10 tạ = 100 yến = 1 000 kg; 1 kg = 1 000 g.<br/>• 1 giờ = 60 phút; 1 phút = 60 giây.',
+            'Viết rõ đơn vị phụ trước khi đổi gộp.', '3 km 50 m KHÔNG bằng 350 m (đúng là 3 050 m).', ''),
+          tc('t2', '2. HCN & Hình vuông', 'Thẻ 2 / 2', 'Chu vi & diện tích cơ bản',
+            '• <b>Hình chữ nhật:</b> CV = (dài + rộng) × 2; S = dài × rộng.<br/>• <b>Hình vuông:</b> CV = cạnh × 4; S = cạnh × cạnh.',
+            'Nửa chu vi HCN = dài + rộng (dùng khi giải Tổng – Hiệu).', 'Nhớ đổi dài và rộng về cùng 1 đơn vị trước khi nhân.', '')
+        ],
+        questions: [
+          sh('q1', 1, 'M1', 'Đổi: <b>3 km 50 m = ... m</b>.', 3050, 'Nhập số (m)', '3 000 + 50.', '<b>3 050 (m)</b>.'),
+          sh('q2', 2, 'M1', 'Đổi: <b>4 tấn 25 kg = ... kg</b>.', 4025, 'Nhập số (kg)', '4 000 + 25.', '<b>4 025 (kg)</b>.'),
+          sh('q3', 3, 'M1', 'Đổi: <b>2 giờ 15 phút = ... phút</b>.', 135, 'Nhập số (phút)', '2 × 60 + 15.', '<b>135 (phút)</b>.'),
+          sh('q4', 4, 'M2', 'Diện tích hình chữ nhật dài <b>15 m</b>, rộng <b>8 m</b> là (m²)?', 120, 'Nhập số (m²)', '15 × 8.', '<b>120 (m²)</b>.'),
+          sh('q5', 5, 'M2', 'Chu vi hình vuông cạnh <b>12 cm</b> là (cm)?', 48, 'Nhập số (cm)', '12 × 4.', '<b>48 (cm)</b>.'),
+          cmp('q6', 6, 'M2', 'So sánh khối lượng:', '2 kg 80 g', '2 800 g', '<', '2 kg 80 g = 2 080 g.', '2 080 &lt; 2 800 ⇒ điền <b>&lt;</b>.'),
+          sh('q7', 7, 'M3', 'Mảnh vườn HCN chu vi <b>60 m</b>, dài hơn rộng <b>6 m</b>. Tính diện tích (m²).', 216, 'Nhập số (m²)', 'Nửa CV = 30 m ⇒ dài 18 m, rộng 12 m.', '18 × 12 = <b>216 (m²)</b>.'),
+          mt('q8', 8, 'M3', 'Nối đúng 4 cặp đổi đơn vị:', [
+            ['1 tấn', '1 000 kg'], ['1 yến', '10 kg'], ['1 giờ', '60 phút'], ['1 km', '1 000 m']
+          ], 'Thuộc chắc các mốc chuẩn.'),
+          op('q9', 9, 'M4', '⭐ Xe chở <b>3 tấn 5 tạ</b> gạo, mỗi bao nặng <b>50 kg</b>. Hỏi xe chở bao nhiêu bao?', 'Đổi 3 tấn 5 tạ = 3 500 kg.', 'Lấy 3 500 : 50.', '3 500 : 50 = <b>70 (bao gạo)</b>.')
+        ]
+      },
+      {
+        id: 'ot1', num: 'ÔT1', kind: 'review', ch: 'cd1', shortTitle: 'Ôn tập Chủ đề 1',
+        title: 'Ôn tập Chủ đề 1: Ôn tập và bổ sung',
+        desc: 'Tổng hợp nhanh Bài 1 → Bài 9 trước khi làm cặp đề TX 1A / 1B.',
+        theory: [tc('t1', 'Tổng hợp CĐ1', 'Tóm tắt', 'Chìa khóa Chủ đề 1',
+          '• Tách lớp STN 3 chữ số từ phải qua trái.<br/>• PS thập phân có mẫu 10, 100, 1 000.<br/>• Cộng trừ PS phải quy đồng; chia PS nhân đảo ngược.<br/>• Hỗn số: tử mới = nguyên × mẫu + tử.',
+          'Tính nhanh: 25×4=100; 125×8=1 000.', 'Cẩn thận 0 giữ chỗ khi đổi đơn vị và viết số.', '')],
+        questions: [
+          mcq('q1', 1, 'M1', 'Chữ số <b>7</b> trong <b>2 745 000</b> thuộc hàng:', ['Chục nghìn', 'Trăm nghìn', 'Triệu', 'Nghìn'], 'B', '', 'Hàng trăm nghìn. Chọn <b>B</b>.', 'b01'),
+          sh('q2', 2, 'M1', 'Điền số: <b>2/5 = ?/10</b>.', 4, 'Nhập số', 'Nhân 2.', '<b>4</b>.', 0.005, 'b03'),
+          mcq('q3', 3, 'M2', 'Tính: <b>1/2 + 3/8</b>.', ['4/10', '5/8', '7/8', '1/2'], 'C', '4/8 + 3/8.', '<b>7/8</b>.', 'b05'),
+          sh('q4', 4, 'M2', 'Đổi hỗn số <b>4 và 1/2</b> sang phân số, nhập <b>tử số</b>.', 9, 'Nhập số', '4×2+1.', '<b>9</b>.', 0.005, 'b07'),
+          cmp('q5', 5, 'M2', 'So sánh:', '3 tấn 50 kg', '3 050 kg', '=', 'Cùng bằng 3 050 kg.', 'Điền <b>=</b>.', 'b08'),
+          sh('q6', 6, 'M3', 'Tính nhanh: <b>125 × 19 × 8</b>.', 19000, 'Nhập số', '125 × 8 = 1 000.', '<b>19 000</b>.', 0.005, 'b01'),
+          sh('q7', 7, 'M3', 'Lớp có <b>36 HS</b>, trong đó <b>4/9</b> là nam. Số bạn <b>nữ</b> là:', 20, 'Nhập số bạn', 'Nam = 16 bạn.', '36 − 16 = <b>20 (bạn)</b>.', 0.005, 'b05'),
+          tf('q8', 8, 'M3', 'Kiểm tra tổng hợp CĐ1:', [
+            ['15/100 là phân số thập phân.', true, 'Mẫu 100.'],
+            ['3 và 4/3 là hỗn số chuẩn.', false, '4/3 &gt; 1.'],
+            ['1 m 5 cm = 105 cm.', true, '100 + 5 = 105.'],
+            ['4/7 × 7/4 = 1.', true, 'Đảo ngược nhau.']
+          ], '', 'b03'),
+          op('q9', 9, 'M4', '⭐ Tổng hai số là <b>90</b>, số lớn hơn số bé <b>14</b>. Tìm hai số.', 'Dùng Tổng – Hiệu.', 'Lớn = (90+14):2.', 'Số lớn: <b>52</b>; Số bé: <b>38</b>.', 'b01')
+        ]
+      },
+      {
+        id: 'tx1a', num: 'Đề 1A', kind: 'exam', durationMin: 15, examLevel: 'Cơ bản • Đạt chuẩn', ch: 'cd1',
+        shortTitle: 'Đề TX 1A (15 phút)', title: 'Đề kiểm tra thường xuyên Chủ đề 1 — Mã 1A',
+        desc: '9 câu cơ bản • 15 phút • Chấm điểm nguyên TT27.', theory: [],
+        questions: [
+          mcq('q1', 1, 'M1', 'Giá trị của chữ số <b>6</b> trong số <b>6 120 400</b> là:', ['600', '60 000', '600 000', '6 000 000'], 'D', '', 'Hàng triệu ⇒ <b>6 000 000</b>.', 'b01'),
+          sh('q2', 2, 'M1', 'Điền số: <b>4/5 = ?/100</b>.', 80, 'Nhập số', '', '<b>80</b>.', 0.005, 'b03'),
+          mcq('q3', 3, 'M2', 'Tính: <b>3/8 + 1/4</b>.', ['4/12', '5/8', '3/8', '7/8'], 'B', '', '3/8 + 2/8 = <b>5/8</b>.', 'b05'),
+          mcq('q4', 4, 'M2', 'Hỗn số <b>3 và 2/7</b> viết thành phân số:', ['23/7', '13/7', '21/7', '6/7'], 'A', '', '(3×7+2)/7 = <b>23/7</b>.', 'b07'),
+          cmp('q5', 5, 'M2', 'So sánh:', '2 km 40 m', '2 400 m', '<', '', '2 040 &lt; 2 400.', 'b08'),
+          sh('q6', 6, 'M2', 'Tính nhanh: <b>25 × 14 × 4</b>.', 1400, 'Nhập số', '', '<b>1 400</b>.', 0.005, 'b01'),
+          sh('q7', 7, 'M2', 'Tìm <b>2/3</b> của <b>45</b>.', 30, 'Nhập số', '', '<b>30</b>.', 0.005, 'b05'),
+          sh('q8', 8, 'M2', 'Chu vi HCN dài <b>12 m</b>, rộng <b>7 m</b> (m)?', 38, 'Nhập số (m)', '', '<b>38 (m)</b>.', 0.005, 'b08'),
+          sh('q9', 9, 'M2', 'Đổi: <b>3 giờ 20 phút = ... phút</b>.', 200, 'Nhập số (phút)', '', '<b>200 (phút)</b>.', 0.005, 'b08')
+        ]
+      },
+      {
+        id: 'tx1b', num: 'Đề 1B', kind: 'exam', durationMin: 20, examLevel: 'Phân hóa • Điểm 9–10', ch: 'cd1',
+        shortTitle: 'Đề TX 1B (20 phút)', title: 'Đề kiểm tra thường xuyên Chủ đề 1 — Mã 1B',
+        desc: '9 câu nâng cao phân hóa điểm 9–10 • 20 phút • TT27.', theory: [],
+        questions: [
+          sh('q1', 1, 'M3', 'Số tự nhiên <b>nhỏ nhất</b> có 4 chữ số khác nhau chia hết cho cả 2 và 5 là:', 1230, 'Nhập số', '', 'Hàng đơn vị là 0 ⇒ <b>1 230</b>.', 0.005, 'b01'),
+          mcq('q2', 2, 'M3', 'Phân số <b>lớn nhất</b> trong <b>3/4; 7/8; 4/5; 17/20</b> là:', ['3/4', '7/8', '4/5', '17/20'], 'B', '', 'Mẫu 40: 30, 35, 32, 34 ⇒ <b>7/8</b>.', 'b03'),
+          sh('q3', 3, 'M3', 'Tính: <b>(1/2 + 1/3) × 12</b>.', 10, 'Nhập số', '', '5/6 × 12 = <b>10</b>.', 0.005, 'b05'),
+          sh('q4', 4, 'M3', 'Có <b>6 và 1/4 lít</b> mật ong, rót mỗi chai <b>1/4 lít</b>. Được mấy chai?', 25, 'Nhập số chai', '', '25/4 : 1/4 = <b>25 (chai)</b>.', 0.005, 'b07'),
+          cmp('q5', 5, 'M2', 'So sánh:', '4 tấn 6 yến', '4 060 kg', '=', '', 'Cùng bằng 4 060 kg.', 'b08'),
+          sh('q6', 6, 'M3', 'HCN chu vi <b>48 m</b>, dài gấp đôi rộng. Diện tích (m²)?', 128, 'Nhập số (m²)', '', 'Rộng 8, dài 16 ⇒ <b>128 (m²)</b>.', 0.005, 'b08'),
+          sh('q7', 7, 'M3', 'Tìm <b>x</b> biết <b>x : 5 = 120 − 45</b>.', 375, 'Nhập số', '', '75 × 5 = <b>375</b>.', 0.005, 'b01'),
+          op('q8', 8, 'M4', '⭐ Tổng 2 số chẵn liên tiếp là <b>86</b>. Tìm hai số đó.', 'Hiệu = 2.', 'Số bé = (86 − 2) : 2.', 'Số bé: <b>42</b>; Số lớn: <b>44</b>.', 'b01'),
+          op('q9', 9, 'M4', '⭐ Bán <b>1/3</b> rồi <b>2/5</b> tấm vải thì còn <b>8 m</b>. Tìm chiều dài cả tấm.', 'Đã bán 11/15.', 'Còn 4/15 = 8 m.', 'Cả tấm: 8 : 4 × 15 = <b>30 (m)</b>.', 'b05')
+        ]
+      },
+
+      /* ---------------- CHỦ ĐỀ 2 (7 mô-đun = 63 câu) ---------------- */
+      {
+        id: 'b10', num: 'B10', kind: 'lesson', ch: 'cd2', shortTitle: 'Bài 10: Khái niệm STP',
+        title: 'Bài 10: Khái niệm số thập phân',
+        desc: 'Phần nguyên, phần thập phân, cách đọc/viết và đổi phân số thập phân sang STP.',
+        theory: [tc('t1', 'Bảng hàng STP', 'Thẻ 1 / 1', 'Cấu tạo số thập phân',
+          'Bên trái dấu phẩy là <b>phần nguyên</b>; bên phải là <b>phần thập phân</b>: phần mười (1/10), phần trăm (1/100), phần nghìn (1/1 000).',
+          'Số chữ số phần thập phân = số chữ số 0 ở mẫu số của PS thập phân.', 'Viết thiếu 0 giữ chỗ: “5 đơn vị, 7 phần trăm” là <b>5,07</b> (không phải 5,7).', SVG_PLACE_DEC)],
+        questions: [
+          mcq('q1', 1, 'M1', 'Chữ số <b>4</b> trong số <b>12,345</b> có giá trị là:', ['4/10', '4/100', '4/1 000', '4'], 'B', 'Đứng ở hàng thứ 2 sau dấu phẩy.', '<b>4/100</b>.'),
+          sh('q2', 2, 'M1', 'Viết STP gồm <b>5 đơn vị, 7 phần trăm</b>.', 5.07, 'Ví dụ: 5,07', 'Khuyết hàng phần mười → ghi 0.', '<b>5,07</b>.', 0.0005),
+          sh('q3', 3, 'M1', 'Viết phân số <b>23/100</b> thành số thập phân.', 0.23, 'Ví dụ: 0,23', '2 chữ số 0 → 2 chữ số sau phẩy.', '<b>0,23</b>.', 0.0005),
+          sh('q4', 4, 'M2', 'Viết phân số <b>9/1 000</b> thành số thập phân.', 0.009, 'Ví dụ: 0,009', '3 chữ số sau dấu phẩy.', '<b>0,009</b>.', 0.00005),
+          mcq('q5', 5, 'M1', 'Số <b>0,08</b> đọc là:', ['Không phẩy tám', 'Không phẩy tám mươi', 'Không phẩy không tám', 'Tám phần mười'], 'C', 'Đọc từng chữ số sau dấu phẩy.', 'Chọn <b>C</b>.'),
+          sh('q6', 6, 'M2', 'Chuyển <b>7/4</b> sang số thập phân.', 1.75, 'Ví dụ: 1,75', '7/4 = 175/100.', '<b>1,75</b>.', 0.0005),
+          tf('q7', 7, 'M2', 'Xét 4 khẳng định về STP:', [
+            ['3,5 = 3,50.', true, 'Thêm 0 bên phải không đổi giá trị.'],
+            ['4/100 = 0,4.', false, '4/100 = 0,04.'],
+            ['Phần nguyên của 18,05 là 18.', true, 'Bên trái dấu phẩy.'],
+            ['0,125 = 125/1 000.', true, '3 chữ số sau dấu phẩy.']
+          ], 'Chú ý ý b).'),
+          mt('q8', 8, 'M3', 'Nối đúng 4 cặp PS ↔ STP:', [
+            ['7/10', '0,7'], ['7/100', '0,07'], ['7/1 000', '0,007'], ['7/2', '3,5']
+          ], 'Đếm số chữ số 0 ở mẫu.'),
+          op('q9', 9, 'M4', '⭐ Liệt kê các STP có <b>1 chữ số phần thập phân</b> nằm giữa <b>2</b> và <b>2,5</b>.', 'Xét hàng phần mười từ 1 đến 4.', '', 'Gồm 4 số: <b>2,1; 2,2; 2,3; 2,4</b>.')
+        ]
+      },
+      {
+        id: 'b11', num: 'B11', kind: 'lesson', ch: 'cd2', shortTitle: 'Bài 11: So sánh STP',
+        title: 'Bài 11: So sánh các số thập phân',
+        desc: 'Quy tắc so sánh từ trái sang phải, tính chất chữ số 0 tận cùng và xếp thứ tự.',
+        theory: [tc('t1', 'Quy tắc so sánh', 'Thẻ 1 / 1', 'So phần nguyên trước, rồi từng hàng thập phân',
+          'So <b>phần nguyên</b> → <b>phần mười</b> → <b>phần trăm</b> → <b>phần nghìn</b>.',
+          'Có thể viết thêm chữ số 0 bên phải để hai số có cùng số chữ số phần thập phân (vd 4,20 > 4,19).', 'Số có nhiều chữ số hơn chưa chắc lớn hơn (4,2 > 4,199).', '')],
+        questions: [
+          cmp('q1', 1, 'M1', 'So sánh:', '4,2', '4,19', '>', '4,20 với 4,19.', '2 &gt; 1 ⇒ điền <b>&gt;</b>.'),
+          cmp('q2', 2, 'M1', 'So sánh:', '15,80', '15,8', '=', 'Thêm 0 cuối không đổi.', 'Điền <b>=</b>.'),
+          cmp('q3', 3, 'M1', 'So sánh:', '0,99', '1,0', '<', 'So phần nguyên 0 &lt; 1.', 'Điền <b>&lt;</b>.'),
+          mcq('q4', 4, 'M2', 'Số <b>lớn nhất</b> trong <b>5,3; 5,29; 5,31; 5,09</b> là:', ['5,3', '5,29', '5,31', '5,09'], 'C', 'So 5,30 với 5,31.', '<b>5,31</b>.'),
+          mcq('q5', 5, 'M2', 'Số <b>bé nhất</b> trong <b>0,4; 0,38; 0,41; 0,309</b> là:', ['0,4', '0,38', '0,41', '0,309'], 'D', 'Hàng phần mười 3, phần trăm 0.', '<b>0,309</b>.'),
+          sh('q6', 6, 'M2', 'Tìm chữ số <b>x</b> để <b>3,x4 &lt; 3,14</b>.', 0, 'Nhập số', 'x &lt; 1.', 'x = <b>0</b>.'),
+          tf('q7', 7, 'M2', 'Kiểm tra 4 so sánh:', [
+            ['2,5 &gt; 2,499.', true, 'Hàng phần mười 5 &gt; 4.'],
+            ['0,70 &lt; 0,7.', false, 'Hai số bằng nhau.'],
+            ['1,02 &lt; 1,2.', true, '0 &lt; 2 ở hàng phần mười.'],
+            ['8 = 8,00.', true, 'Bằng nhau.']
+          ], 'Kiểm tra ý b).'),
+          sh('q8', 8, 'M3', 'Có bao nhiêu <b>số tự nhiên x</b> thỏa <b>5,2 &lt; x &lt; 9,7</b>?', 4, 'Nhập số', '6; 7; 8; 9.', '<b>4 số</b>.'),
+          op('q9', 9, 'M4', '⭐ Xếp theo thứ tự <b>tăng dần</b>: <b>2,5; 2,05; 2,49; 2,51; 2,009</b>.', 'Đổi tất cả về 3 chữ số sau dấu phẩy.', '', '<b>2,009 &lt; 2,05 &lt; 2,49 &lt; 2,5 &lt; 2,51</b>.')
+        ]
+      },
+      {
+        id: 'b12', num: 'B12', kind: 'lesson', ch: 'cd2', shortTitle: 'Bài 12: Số đo dạng STP',
+        title: 'Bài 12: Viết số đo đại lượng dưới dạng số thập phân',
+        desc: 'Đổi độ dài (km, m, dm, cm, mm) và khối lượng (tấn, tạ, kg, g) sang số thập phân.',
+        theory: [tc('t1', 'Mốc đổi sang STP', 'Thẻ 1 / 1', '10 lần → 1 chữ số • 100 lần → 2 • 1 000 lần → 3',
+          '• 1 dm = 0,1 m; 1 cm = 0,01 m; 1 mm = 0,001 m; 1 m = 0,001 km.<br/>• 1 kg = 0,001 tấn; 1 g = 0,001 kg.',
+          'Luôn kiểm tra đủ số chữ số sau dấu phẩy.', 'Nhầm 5 m 7 cm thành 5,7 m (đúng là <b>5,07 m</b>).', '')],
+        questions: [
+          sh('q1', 1, 'M1', 'Đổi: <b>3 m 45 cm = ... m</b>.', 3.45, 'Ví dụ: 3,45', '', '<b>3,45 (m)</b>.', 0.0005),
+          sh('q2', 2, 'M1', 'Đổi: <b>5 m 7 cm = ... m</b>.', 5.07, 'Ví dụ: 5,07', '7 cm = 0,07 m.', '<b>5,07 (m)</b>.', 0.0005),
+          sh('q3', 3, 'M2', 'Đổi: <b>2 km 60 m = ... km</b>.', 2.06, 'Ví dụ: 2,06', '60/1 000 = 0,060 = 0,06.', '<b>2,06 (km)</b>.', 0.0005),
+          sh('q4', 4, 'M2', 'Đổi: <b>4 tấn 35 kg = ... tấn</b>.', 4.035, 'Ví dụ: 4,035', '35/1 000 = 0,035.', '<b>4,035 (tấn)</b>.', 0.00005),
+          sh('q5', 5, 'M2', 'Đổi: <b>1 kg 8 g = ... kg</b>.', 1.008, 'Ví dụ: 1,008', '8/1 000 = 0,008.', '<b>1,008 (kg)</b>.', 0.00005),
+          cmp('q6', 6, 'M2', 'So sánh:', '3,5 m', '3 m 5 cm', '>', '3 m 5 cm = 3,05 m.', '3,5 &gt; 3,05 ⇒ điền <b>&gt;</b>.'),
+          tf('q7', 7, 'M2', 'Kiểm tra 4 phép đổi:', [
+            ['7 dm = 0,7 m.', true, '7/10 = 0,7.'],
+            ['6 cm = 0,6 m.', false, '6 cm = 0,06 m.'],
+            ['2 tấn 50 kg = 2,05 tấn.', true, '50/1 000 = 0,05.'],
+            ['450 g = 0,45 kg.', true, '450/1 000 = 0,45.']
+          ], 'Kiểm tra ý b).'),
+          mt('q8', 8, 'M3', 'Nối đúng 4 cặp đổi:', [
+            ['5 dm', '0,5 m'], ['5 cm', '0,05 m'], ['5 mm', '0,005 m'], ['50 g', '0,05 kg']
+          ], 'Chú ý số chữ số 0 giữ chỗ.'),
+          op('q9', 9, 'M4', '⭐ Đổi <b>2 km 5 m</b> sang km và <b>3 tạ 4 kg</b> sang tấn.', '1 km = 1 000 m; 1 tấn = 10 tạ = 1 000 kg.', '', '2 km 5 m = <b>2,005 km</b>; 3 tạ 4 kg = <b>0,304 tấn</b>.')
+        ]
+      },
+      {
+        id: 'b13', num: 'B13', kind: 'lesson', ch: 'cd2', shortTitle: 'Bài 13: Làm tròn STP',
+        title: 'Bài 13: Làm tròn số thập phân',
+        desc: 'Làm tròn đến số tự nhiên gần nhất, hàng phần mười và hàng phần trăm.',
+        theory: [tc('t1', 'Quy tắc làm tròn', 'Thẻ 1 / 1', '0–4 giữ nguyên • 5–9 tăng thêm 1',
+          'Nhìn chữ số ngay bên phải hàng cần làm tròn: nếu <b>&lt; 5</b> thì bỏ; nếu <b>≥ 5</b> thì cộng 1 vào hàng làm tròn rồi bỏ phần sau.',
+          'Với 9,96 tròn đến phần mười sẽ nhớ sang hàng đơn vị thành 10,0 (= 10).', 'Không được bỏ quên nhớ sang hàng bên trái.', '')],
+        questions: [
+          mcq('q1', 1, 'M1', 'Làm tròn <b>6,48</b> đến hàng phần mười:', ['6,4', '6,5', '6', '7'], 'B', 'Chữ số hàng phần trăm là 8 ≥ 5.', '<b>6,5</b>.'),
+          mcq('q2', 2, 'M1', 'Làm tròn <b>12,34</b> đến số tự nhiên gần nhất:', ['12', '13', '12,3', '10'], 'A', 'Hàng phần mười là 3 &lt; 5.', '<b>12</b>.'),
+          sh('q3', 3, 'M2', 'Làm tròn <b>3,762</b> đến hàng phần trăm.', 3.76, 'Ví dụ: 3,76', 'Hàng phần nghìn là 2.', '<b>3,76</b>.', 0.0005),
+          sh('q4', 4, 'M2', 'Làm tròn <b>9,96</b> đến hàng phần mười (viết gọn).', 10, 'Nhập số', '9,9 + 0,1 = 10,0.', '<b>10</b>.', 0.005),
+          sh('q5', 5, 'M2', 'Làm tròn <b>4,5</b> đến số tự nhiên gần nhất.', 5, 'Nhập số', '5 ≥ 5 tăng lên.', '<b>5</b>.'),
+          tf('q6', 6, 'M2', 'Kiểm tra 4 phép làm tròn:', [
+            ['2,49 tròn đến STN được 2.', true, 'Hàng phần mười là 4 &lt; 5.'],
+            ['7,85 tròn đến phần mười được 7,8.', false, 'Phải là 7,9 vì 5 ≥ 5.'],
+            ['1,234 tròn đến phần trăm được 1,23.', true, '4 &lt; 5.'],
+            ['0,98 tròn đến STN được 1.', true, '9 ≥ 5.']
+          ], 'Kiểm tra ý b).'),
+          mcq('q7', 7, 'M3', 'Tiền rau <b>14,47 nghìn đồng</b> làm tròn đến hàng phần mười:', ['14,4', '14', '14,5', '15'], 'C', '7 ≥ 5.', '<b>14,5</b>.'),
+          sh('q8', 8, 'M3', 'Số <b>2,x3</b> làm tròn đến STN gần nhất bằng <b>2</b>. Chữ số <b>x lớn nhất</b> là?', 4, 'Nhập số', 'x ∈ {0;1;2;3;4}.', '<b>4</b>.'),
+          op('q9', 9, 'M4', '⭐ Viết 3 số có 1 chữ số phần thập phân mà làm tròn đến STN gần nhất đều được <b>5</b>.', 'Từ 4,5 đến 5,4 (trừ 5,0).', '', 'Ví dụ: <b>4,6; 4,9; 5,4</b>.')
+        ]
+      },
+      {
+        id: 'ot2', num: 'ÔT2', kind: 'review', ch: 'cd2', shortTitle: 'Ôn tập Chủ đề 2 (B14)',
+        title: 'Ôn tập Chủ đề 2: Số thập phân (kết hợp Bài 14)',
+        desc: 'Rà soát toàn bộ khái niệm, so sánh, đổi số đo và làm tròn STP.',
+        theory: [tc('t1', 'Tổng hợp CĐ2', 'Tóm tắt', '4 kỹ năng vàng Số thập phân',
+          '• Đọc/viết đủ chữ số 0 giữ chỗ.<br/>• So sánh từ trái qua phải.<br/>• Đổi đại lượng sang STP (10→1, 100→2, 1 000→3 chữ số).<br/>• Làm tròn 0–4 giữ, 5–9 tăng 1.', '', '', '')],
+        questions: [
+          sh('q1', 1, 'M1', 'Viết STP: <b>8 đơn vị, 3 phần trăm</b>.', 8.03, 'Ví dụ: 8,03', '', '<b>8,03</b>.', 0.0005, 'b10'),
+          cmp('q2', 2, 'M1', 'So sánh:', '7,4', '7,399', '>', '', '7,400 &gt; 7,399.', 'b11'),
+          sh('q3', 3, 'M2', 'Đổi: <b>6 m 8 cm = ... m</b>.', 6.08, 'Ví dụ: 6,08', '', '<b>6,08</b>.', 0.0005, 'b12'),
+          sh('q4', 4, 'M2', 'Đổi: <b>2 tấn 5 kg = ... tấn</b>.', 2.005, 'Ví dụ: 2,005', '', '<b>2,005</b>.', 0.00005, 'b12'),
+          mcq('q5', 5, 'M2', 'Làm tròn <b>5,64</b> đến hàng phần mười:', ['5,6', '5,7', '5', '6'], 'A', '', '<b>5,6</b>.', 'b13'),
+          sh('q6', 6, 'M2', 'Chuyển <b>9/20</b> sang STP.', 0.45, 'Ví dụ: 0,45', '', '<b>0,45</b>.', 0.0005, 'b10'),
+          sh('q7', 7, 'M3', 'Có mấy STN giữa <b>10,1</b> và <b>15,9</b>?', 5, 'Nhập số', '11;12;13;14;15.', '<b>5 số</b>.', 0.005, 'b11'),
+          tf('q8', 8, 'M3', 'Kiểm tra tổng hợp CĐ2:', [
+            ['0,500 = 0,5.', true, 'Đúng.'], ['35 cm = 0,35 m.', true, 'Đúng.'],
+            ['3,49 tròn đến phần mười là 3,4.', false, 'Phải là 3,5.'], ['7/1 000 = 0,007.', true, 'Đúng.']
+          ], '', 'b13'),
+          op('q9', 9, 'M4', '⭐ Tìm số STP <b>a</b> có 1 chữ số sau phẩy thỏa <b>3,7 &lt; a &lt; 3,9</b>.', 'Giữa 7 và 9 ở hàng phần mười.', '', 'a = <b>3,8</b>.', 'b11')
+        ]
+      },
+      {
+        id: 'tx2a', num: 'Đề 2A', kind: 'exam', durationMin: 15, examLevel: 'Cơ bản • Đạt chuẩn', ch: 'cd2',
+        shortTitle: 'Đề TX 2A (15 phút)', title: 'Đề kiểm tra thường xuyên Chủ đề 2 — Mã 2A',
+        desc: '9 câu cơ bản • 15 phút • Chấm điểm nguyên TT27.', theory: [],
+        questions: [
+          mcq('q1', 1, 'M1', 'Chữ số <b>6</b> trong <b>4,62</b> thuộc hàng:', ['Đơn vị', 'Phần mười', 'Phần trăm', 'Phần nghìn'], 'B', '', '<b>Phần mười</b>.', 'b10'),
+          sh('q2', 2, 'M1', 'Viết <b>47/100</b> dạng STP.', 0.47, 'Ví dụ: 0,47', '', '<b>0,47</b>.', 0.0005, 'b10'),
+          cmp('q3', 3, 'M1', 'So sánh:', '8,09', '8,1', '<', '', '8,09 &lt; 8,10.', 'b11'),
+          sh('q4', 4, 'M2', 'Đổi: <b>4 m 5 dm = ... m</b>.', 4.5, 'Ví dụ: 4,5', '', '<b>4,5</b>.', 0.0005, 'b12'),
+          sh('q5', 5, 'M2', 'Đổi: <b>750 g = ... kg</b>.', 0.75, 'Ví dụ: 0,75', '', '<b>0,75</b>.', 0.0005, 'b12'),
+          mcq('q6', 6, 'M2', 'Làm tròn <b>3,72</b> đến STN gần nhất:', ['3', '3,7', '4', '3,8'], 'C', '', '<b>4</b>.', 'b13'),
+          sh('q7', 7, 'M2', 'Viết STP <b>10 đơn vị, 9 phần nghìn</b>.', 10.009, 'Ví dụ: 10,009', '', '<b>10,009</b>.', 0.00005, 'b10'),
+          cmp('q8', 8, 'M2', 'So sánh:', '2 tấn 40 kg', '2,4 tấn', '<', '', '2,04 &lt; 2,4.', 'b12'),
+          sh('q9', 9, 'M2', 'Làm tròn <b>12,46</b> đến hàng phần mười.', 12.5, 'Ví dụ: 12,5', '', '<b>12,5</b>.', 0.0005, 'b13')
+        ]
+      },
+      {
+        id: 'tx2b', num: 'Đề 2B', kind: 'exam', durationMin: 20, examLevel: 'Phân hóa • Điểm 9–10', ch: 'cd2',
+        shortTitle: 'Đề TX 2B (20 phút)', title: 'Đề kiểm tra thường xuyên Chủ đề 2 — Mã 2B',
+        desc: '9 câu phân hóa điểm 9–10 • 20 phút • TT27.', theory: [],
+        questions: [
+          sh('q1', 1, 'M2', 'Chuyển <b>13/8</b> sang số thập phân.', 1.625, 'Ví dụ: 1,625', '', '13 : 8 = <b>1,625</b>.', 0.0005, 'b10'),
+          sh('q2', 2, 'M3', 'Đổi: <b>5 km 4 m = ... km</b>.', 5.004, 'Ví dụ: 5,004', '', '<b>5,004</b>.', 0.00005, 'b12'),
+          sh('q3', 3, 'M3', 'Đổi: <b>3 tạ 6 kg = ... tấn</b>.', 0.306, 'Ví dụ: 0,306', '', '306/1 000 = <b>0,306</b>.', 0.00005, 'b12'),
+          mcq('q4', 4, 'M3', 'Số thập phân <b>lớn nhất</b> làm tròn đến STN được <b>7</b> (1 chữ số sau phẩy):', ['7,4', '7,5', '6,9', '7,3'], 'A', '', '<b>7,4</b> (7,5 sẽ lên 8).', 'b13'),
+          cmp('q5', 5, 'M3', 'So sánh:', '1 và 3/4', '1,749', '>', '', '1,75 &gt; 1,749.', 'b11'),
+          sh('q6', 6, 'M3', 'Tìm chữ số <b>x</b> để <b>8,5x &lt; 8,51</b>.', 0, 'Nhập số', '', 'x = <b>0</b>.', 0.005, 'b11'),
+          sh('q7', 7, 'M3', 'Có mấy STP <b>1 chữ số thập phân</b> thỏa <b>4 &lt; x &lt; 5</b>?', 9, 'Nhập số', '', '4,1 → 4,9 (<b>9 số</b>).', 0.005, 'b11'),
+          op('q8', 8, 'M4', '⭐ Từ 3 chữ số <b>0; 2; 5</b>, lập tất cả các STP bé hơn 1 có đủ 3 chữ số khác nhau.', 'Phần nguyên bắt buộc là 0.', '', '<b>0,25</b> và <b>0,52</b>.', 'b10'),
+          op('q9', 9, 'M4', '⭐ Xếp giảm dần: <b>3,09; 3,1; 3,089; 2,999; 3,101</b>.', 'Đổi 3 chữ số sau dấu phẩy.', '', '<b>3,101 &gt; 3,1 &gt; 3,09 &gt; 3,089 &gt; 2,999</b>.', 'b11')
+        ]
+      },
+
+      /* ---------------- CHỦ ĐỀ 3 (6 mô-đun = 54 câu) ---------------- */
+      {
+        id: 'b15', num: 'B15', kind: 'lesson', ch: 'cd3', shortTitle: 'Bài 15: km² & héc-ta',
+        title: 'Bài 15: Ki-lô-mét vuông. Héc-ta',
+        desc: 'Làm quen với hai đơn vị đo diện tích đất lớn nhất: km² và ha.',
+        theory: [tc('t1', 'km² & ha', 'Thẻ 1 / 1', '1 km² = 100 ha • 1 ha = 10 000 m²',
+          '• <b>1 ha</b> là diện tích hình vuông cạnh <b>100 m</b> (= 10 000 m²).<br/>• <b>1 km²</b> là diện tích hình vuông cạnh <b>1 km</b> (= 100 ha = 1 000 000 m²).',
+          'Chuyển ha → m²: nhân 10 000 (thêm 4 số 0 / dời phẩy phải 4 hàng).', 'Nhầm 1 ha = 1 000 m² (thiếu 1 số 0!).', SVG_AREA_LADDER)],
+        questions: [
+          sh('q1', 1, 'M1', 'Đổi: <b>1 ha = ... m²</b>.', 10000, 'Nhập số', '', '<b>10 000 (m²)</b>.'),
+          sh('q2', 2, 'M1', 'Đổi: <b>3 km² = ... ha</b>.', 300, 'Nhập số', '1 km² = 100 ha.', '<b>300 (ha)</b>.'),
+          sh('q3', 3, 'M2', 'Đổi: <b>2,5 ha = ... m²</b>.', 25000, 'Nhập số', '2,5 × 10 000.', '<b>25 000 (m²)</b>.'),
+          sh('q4', 4, 'M2', 'Đổi: <b>450 ha = ... km²</b>.', 4.5, 'Ví dụ: 4,5', '450 : 100.', '<b>4,5 (km²)</b>.', 0.0005),
+          cmp('q5', 5, 'M2', 'So sánh:', '1 km²', '99 ha', '>', '1 km² = 100 ha.', 'Điền <b>&gt;</b>.'),
+          sh('q6', 6, 'M2', 'Đổi: <b>35 000 m² = ... ha</b>.', 3.5, 'Ví dụ: 3,5', 'Chia 10 000.', '<b>3,5 (ha)</b>.', 0.0005),
+          tf('q7', 7, 'M2', 'Kiểm tra 4 phát biểu:', [
+            ['1 ha = 10 000 m².', true, 'Cạnh 100 m.'],
+            ['1 km² = 1 000 ha.', false, 'Chỉ bằng 100 ha.'],
+            ['0,4 km² = 40 ha.', true, '0,4 × 100 = 40.'],
+            ['1/4 ha = 2 500 m².', true, '10 000 : 4 = 2 500.']
+          ], 'Kiểm tra ý b).'),
+          sh('q8', 8, 'M3', 'Khu rừng thông dài <b>500 m</b>, rộng <b>300 m</b> có diện tích bao nhiêu <b>ha</b>?', 15, 'Nhập số (ha)', '150 000 m² : 10 000.', '<b>15 (ha)</b>.'),
+          op('q9', 9, 'M4', '⭐ Xã trồng cà phê trên mảnh đất <b>2,4 ha</b> và đất chè <b>16 000 m²</b>. Tổng diện tích bằng bao nhiêu <b>ha</b>?', 'Đổi 16 000 m² = 1,6 ha.', '', '2,4 + 1,6 = <b>4 (ha)</b>.')
+        ]
+      },
+      {
+        id: 'b16', num: 'B16', kind: 'lesson', ch: 'cd3', shortTitle: 'Bài 16: Đơn vị diện tích',
+        title: 'Bài 16: Các đơn vị đo diện tích',
+        desc: 'Đổi linh hoạt giữa m², dm², cm², mm² với bước nhảy 100 và viết dưới dạng STP.',
+        theory: [tc('t1', 'Bước nhảy 100', 'Thẻ 1 / 1', 'Mỗi bậc diện tích cách nhau 2 chữ số',
+          '1 m² = 100 dm² = 10 000 cm² = 1 000 000 mm².<br/>1 dm² = 100 cm²; 1 cm² = 100 mm².',
+          'Mỗi cột đơn vị diện tích chiếm đúng <b>2 chữ số</b>.', 'Bẫy hay sai: 3 m² 5 cm² = <b>3,0005 m²</b> (KHÔNG phải 3,05 m²).', '')],
+        questions: [
+          sh('q1', 1, 'M1', 'Đổi: <b>4 m² = ... dm²</b>.', 400, 'Nhập số', '× 100.', '<b>400</b>.'),
+          sh('q2', 2, 'M1', 'Đổi: <b>5 dm² = ... cm²</b>.', 500, 'Nhập số', '× 100.', '<b>500</b>.'),
+          sh('q3', 3, 'M2', 'Đổi: <b>3 m² 5 cm² = ... m²</b>.', 3.0005, 'Ví dụ: 3,0005', '4 chữ số sau dấu phẩy.', '<b>3,0005 (m²)</b>.', 0.00005),
+          sh('q4', 4, 'M2', 'Đổi: <b>2 dm² 8 cm² = ... dm²</b>.', 2.08, 'Ví dụ: 2,08', '8/100 = 0,08.', '<b>2,08 (dm²)</b>.', 0.0005),
+          cmp('q5', 5, 'M2', 'So sánh:', '7 m² 4 dm²', '7,4 m²', '<', '7,04 với 7,4.', 'Điền <b>&lt;</b>.'),
+          sh('q6', 6, 'M2', 'Đổi: <b>600 mm² = ... cm²</b>.', 6, 'Nhập số', ': 100.', '<b>6 (cm²)</b>.'),
+          tf('q7', 7, 'M2', 'Kiểm tra 4 phép đổi:', [
+            ['1 m² = 10 000 cm².', true, '100 × 100.'],
+            ['2 m² 4 cm² = 2,04 m².', false, 'Phải là 2,0004 m².'],
+            ['45 dm² = 0,45 m².', true, '45 : 100.'],
+            ['1 cm² = 100 mm².', true, 'Bước nhảy 100.']
+          ], 'Chú ý ý b).'),
+          mt('q8', 8, 'M3', 'Nối đúng 4 cặp diện tích:', [
+            ['1 m²', '100 dm²'], ['1 m²', '10 000 cm²'], ['1 ha', '10 000 m²'], ['1 km²', '100 ha']
+          ], 'Nhớ chắc bảng quy đổi.'),
+          op('q9', 9, 'M4', '⭐ Viết <b>3 m² 25 cm²</b> và <b>15 dm² 6 cm²</b> sang đơn vị <b>m²</b>.', '1 m² = 10 000 cm²; 1 dm² = 0,01 m².', '', '<b>3,0025 m²</b> và <b>0,1506 m²</b>.')
+        ]
+      },
+      {
+        id: 'b17', num: 'B17', kind: 'lesson', ch: 'cd3', shortTitle: 'Bài 17: Thực hành lát gạch',
+        title: 'Bài 17: Thực hành và trải nghiệm đo diện tích',
+        desc: 'Tính số viên gạch lát nền phòng, diện tích luống rau, lối đi thực tế.',
+        theory: [tc('t1', 'Lát gạch nền', 'Thẻ 1 / 1', 'Số viên gạch = DT nền : DT 1 viên gạch',
+          'Bắt buộc đổi <b>chiều dài, chiều rộng nền và cạnh gạch về CÙNG 1 đơn vị</b> (thường là cm hoặc dm).',
+          'Mẹo nhanh: lấy (dài nền : cạnh gạch) × (rộng nền : cạnh gạch) khi chia hết.', 'Quên đổi m sang cm trước khi chia!', '')],
+        questions: [
+          sh('q1', 1, 'M1', 'Gạch vuông cạnh <b>40 cm</b> có diện tích bao nhiêu <b>cm²</b>?', 1600, 'Nhập số', '40 × 40.', '<b>1 600 (cm²)</b>.'),
+          sh('q2', 2, 'M2', 'Phòng dài <b>6 m</b>, rộng <b>4 m</b> có diện tích bao nhiêu <b>m²</b>?', 24, 'Nhập số', '', '<b>24 (m²)</b>.'),
+          sh('q3', 3, 'M2', 'Lát kín nền phòng <b>6 m × 4 m</b> bằng gạch vuông cạnh <b>50 cm</b>. Cần mấy viên?', 96, 'Nhập số viên', 'Đổi 600 × 400 : (50 × 50).', '12 × 8 = <b>96 (viên)</b>.'),
+          sh('q4', 4, 'M2', 'Mảnh đất <b>200 m × 100 m</b> trồng cây ăn quả rộng mấy <b>ha</b>?', 2, 'Nhập số (ha)', '20 000 m².', '<b>2 (ha)</b>.'),
+          cmp('q5', 5, 'M2', 'So sánh:', '1/2 ha', '4 800 m²', '>', '5 000 &gt; 4 800.', 'Điền <b>&gt;</b>.'),
+          sh('q6', 6, 'M3', 'Nền dài <b>8 m</b>, rộng <b>4 m</b> lát gạch vuông cạnh <b>40 cm</b>. Cần mấy viên?', 200, 'Nhập số viên', '20 × 10.', '<b>200 (viên)</b>.'),
+          sh('q7', 7, 'M3', 'Nếu mỗi viên gạch giá <b>20 000 đồng</b>, mua <b>100 viên</b> hết bao nhiêu <b>đồng</b>?', 2000000, 'Nhập số đồng', '20 000 × 100.', '<b>2 000 000 (đồng)</b>.'),
+          tf('q8', 8, 'M3', 'Kiểm tra 4 bước lát gạch:', [
+            ['Phải đổi dài, rộng nền và cạnh gạch cùng 1 đơn vị.', true, 'Đúng.'],
+            ['Gạch 50 cm × 50 cm có DT = 250 cm².', false, 'Phải là 2 500 cm².'],
+            ['4 viên gạch 50 cm ghép lại đúng 1 m².', true, '4 × 2 500 = 10 000 cm².'],
+            ['1 ha bằng 100 m × 100 m.', true, 'Đúng.']
+          ], 'Kiểm tra ý b).'),
+          op('q9', 9, 'M4', '⭐ Sân vuông cạnh <b>8 m</b> lát gạch vuông cạnh <b>40 cm</b>. Cần mua mấy hộp gạch biết <b>1 hộp có 10 viên</b>?', 'DT sân 64 m² = 640 000 cm². 1 viên 1 600 cm².', 'Số viên = 400. Chia 10 ra số hộp.', '400 : 10 = <b>40 (hộp)</b>.')
+        ]
+      },
+      {
+        id: 'ot3', num: 'ÔT3', kind: 'review', ch: 'cd3', shortTitle: 'Ôn tập Chủ đề 3 (B18)',
+        title: 'Ôn tập Chủ đề 3: Đơn vị đo diện tích (Bài 18)',
+        desc: 'Củng cố km², ha, m², dm², cm² và bài toán lát gạch thực tế.',
+        theory: [tc('t1', 'Tổng hợp CĐ3', 'Tóm tắt', 'Chìa khóa Chủ đề 3', 'Bước nhảy 100; riêng ha ↔ m² là 10 000; lát gạch nhớ đổi cùng đơn vị.', '', '', SVG_AREA_LADDER)],
+        questions: [
+          sh('q1', 1, 'M1', '<b>5 km² = ... ha</b>.', 500, 'Nhập số', '', '<b>500</b>.', 0.005, 'b15'),
+          sh('q2', 2, 'M1', '<b>3,2 ha = ... m²</b>.', 32000, 'Nhập số', '', '<b>32 000</b>.', 0.005, 'b15'),
+          sh('q3', 3, 'M2', '<b>4 m² 12 cm² = ... m²</b>.', 4.0012, 'Ví dụ: 4,0012', '', '<b>4,0012</b>.', 0.00005, 'b16'),
+          cmp('q4', 4, 'M2', 'So sánh:', '1/4 ha', '2 500 m²', '=', '', '2 500 = 2 500.', 'b15'),
+          sh('q5', 5, 'M2', '<b>700 dm² = ... m²</b>.', 7, 'Nhập số', '', '<b>7</b>.', 0.005, 'b16'),
+          sh('q6', 6, 'M3', 'Nền <b>4 m × 4 m</b> lát gạch vuông <b>40 cm</b> cần mấy viên?', 100, 'Nhập số', '10 × 10.', '<b>100 (viên)</b>.', 0.005, 'b17'),
+          sh('q7', 7, 'M3', 'Khu đất <b>400 m × 250 m</b> rộng bao nhiêu <b>ha</b>?', 10, 'Nhập số (ha)', '100 000 m².', '<b>10 (ha)</b>.', 0.005, 'b15'),
+          tf('q8', 8, 'M3', 'Kiểm tra CĐ3:', [
+            ['1 km² = 1 000 000 m².', true, 'Đúng.'], ['3 dm² 5 cm² = 3,5 dm².', false, '3,05 dm².'],
+            ['450 ha = 4,5 km².', true, 'Đúng.'], ['4 viên gạch 50 cm = 1 m².', true, 'Đúng.']
+          ], '', 'b16'),
+          op('q9', 9, 'M4', '⭐ Sân hình chữ nhật dài <b>12 m</b>, rộng <b>8 m</b>, ở giữa làm bồn hoa vuông cạnh <b>2 m</b>. Phần lát gạch còn bao nhiêu <b>m²</b>?', 'S sân = 96, S bồn = 4.', '', '96 − 4 = <b>92 (m²)</b>.', 'b17')
+        ]
+      },
+      {
+        id: 'tx3a', num: 'Đề 3A', kind: 'exam', durationMin: 15, examLevel: 'Cơ bản • Đạt chuẩn', ch: 'cd3',
+        shortTitle: 'Đề TX 3A (15 phút)', title: 'Đề kiểm tra thường xuyên Chủ đề 3 — Mã 3A',
+        desc: '9 câu cơ bản • 15 phút • TT27.', theory: [],
+        questions: [
+          sh('q1', 1, 'M1', '<b>2 ha = ... m²</b>.', 20000, 'Nhập số', '', '<b>20 000</b>.', 0.005, 'b15'),
+          sh('q2', 2, 'M1', '<b>6 km² = ... ha</b>.', 600, 'Nhập số', '', '<b>600</b>.', 0.005, 'b15'),
+          sh('q3', 3, 'M1', '<b>8 dm² = ... cm²</b>.', 800, 'Nhập số', '', '<b>800</b>.', 0.005, 'b16'),
+          sh('q4', 4, 'M2', '<b>5 m² 9 dm² = ... m²</b>.', 5.09, 'Ví dụ: 5,09', '', '<b>5,09</b>.', 0.0005, 'b16'),
+          cmp('q5', 5, 'M2', 'So sánh:', '35 000 m²', '4 ha', '<', '', '3,5 ha &lt; 4 ha.', 'b15'),
+          sh('q6', 6, 'M2', '<b>400 cm² = ... dm²</b>.', 4, 'Nhập số', '', '<b>4</b>.', 0.005, 'b16'),
+          sh('q7', 7, 'M2', 'Gạch vuông cạnh <b>50 cm</b> có DT bao nhiêu <b>dm²</b>?', 25, 'Nhập số', '5 dm × 5 dm.', '<b>25 (dm²)</b>.', 0.005, 'b17'),
+          sh('q8', 8, 'M2', 'Sân <b>5 m × 4 m</b> có DT bao nhiêu <b>dm²</b>?', 2000, 'Nhập số', '20 m².', '<b>2 000 (dm²)</b>.', 0.005, 'b16'),
+          sh('q9', 9, 'M2', 'Lát kín <b>20 m²</b> bằng gạch vuông <b>50 cm</b> cần mấy viên?', 80, 'Nhập số', '20 × 4.', '<b>80 (viên)</b>.', 0.005, 'b17')
+        ]
+      },
+      {
+        id: 'tx3b', num: 'Đề 3B', kind: 'exam', durationMin: 20, examLevel: 'Phân hóa • Điểm 9–10', ch: 'cd3',
+        shortTitle: 'Đề TX 3B (20 phút)', title: 'Đề kiểm tra thường xuyên Chủ đề 3 — Mã 3B',
+        desc: '9 câu phân hóa điểm 9–10 • 20 phút • TT27.', theory: [],
+        questions: [
+          sh('q1', 1, 'M3', '<b>3 m² 2 cm² = ... m²</b>.', 3.0002, 'Ví dụ: 3,0002', '', '<b>3,0002</b>.', 0.00005, 'b16'),
+          sh('q2', 2, 'M3', '<b>0,05 km² = ... m²</b>.', 50000, 'Nhập số', '', '0,05 × 1 000 000 = <b>50 000</b>.', 0.005, 'b15'),
+          cmp('q3', 3, 'M3', 'So sánh:', '1 km² 5 ha', '105 ha', '=', '', 'Cùng bằng 105 ha.', 'b15'),
+          sh('q4', 4, 'M3', 'Mảnh đất <b>250 m × 120 m</b> rộng bao nhiêu <b>ha</b>?', 3, 'Nhập số (ha)', '', '30 000 m² = <b>3 (ha)</b>.', 0.005, 'b15'),
+          sh('q5', 5, 'M3', 'Nền <b>6 m × 4 m</b> lát gạch vuông <b>40 cm</b> cần mấy viên?', 150, 'Nhập số', '', '15 × 10 = <b>150 (viên)</b>.', 0.005, 'b17'),
+          sh('q6', 6, 'M3', '<b>12 dm² 50 mm² = ... dm²</b>.', 12.005, 'Ví dụ: 12,005', '', '1 dm² = 10 000 mm² ⇒ <b>12,005</b>.', 0.00005, 'b16'),
+          sh('q7', 7, 'M3', 'Diện tích <b>3/5 ha</b> bằng bao nhiêu <b>m²</b>?', 6000, 'Nhập số', '', '<b>6 000 (m²)</b>.', 0.005, 'b15'),
+          op('q8', 8, 'M4', '⭐ Khu đất <b>1,2 ha</b> chia 2 phần: cây ăn quả hơn rau <b>2 000 m²</b>. Tính DT mỗi phần (m²).', 'Đổi 1,2 ha = 12 000 m².', 'Tổng – Hiệu.', 'Cây: <b>7 000 m²</b>; Rau: <b>5 000 m²</b>.', 'b15'),
+          op('q9', 9, 'M4', '⭐ Phòng <b>8 m × 5 m</b> lát gạch vuông <b>50 cm</b>, giá <b>25 000 đồng/viên</b>. Hết bao nhiêu tiền?', '40 m² × 4 viên/m² = 160 viên.', '', '160 × 25 000 = <b>4 000 000 (đồng)</b>.', 'b17')
+        ]
+      },
+
+      /* ---------------- CHỦ ĐỀ 4 (6 mô-đun = 54 câu) ---------------- */
+      {
+        id: 'b19', num: 'B19–20', kind: 'lesson', ch: 'cd4', shortTitle: 'Bài 19–20: Cộng, trừ STP',
+        title: 'Bài 19–20: Phép cộng và phép trừ số thập phân',
+        desc: 'Đặt tính thẳng cột dấu phẩy, thêm số 0 giữ chỗ và tính thuận tiện.',
+        theory: [tc('t1', 'Thẳng dấu phẩy', 'Thẻ 1 / 1', 'Cộng/trừ thẳng cột dấu phẩy',
+          'Đặt các dấu phẩy <b>thẳng hàng dọc</b>. Khi trừ số tự nhiên cho STP, viết thêm dấu phẩy và các số 0.',
+          'Tính nhanh: gom các số cộng lại tròn chục, tròn trăm (vd 3,4 + 6,6 = 10).', 'Đặt lệch dấu phẩy như cộng STN là sai ngay!', SVG_DEC_ADDSUB)],
+        questions: [
+          sh('q1', 1, 'M1', 'Tính: <b>12,45 + 3,8</b>.', 16.25, 'Ví dụ: 16,25', '12,45 + 3,80.', '<b>16,25</b>.', 0.0005),
+          sh('q2', 2, 'M1', 'Tính: <b>15 − 3,45</b>.', 11.55, 'Ví dụ: 11,55', '15,00 − 3,45.', '<b>11,55</b>.', 0.0005),
+          sh('q3', 3, 'M1', 'Tính: <b>4,7 + 5,3</b>.', 10, 'Nhập số', '', '<b>10</b>.', 0.005),
+          sh('q4', 4, 'M2', 'Tính nhanh: <b>2,6 + 4,9 + 7,4</b>.', 14.9, 'Ví dụ: 14,9', '(2,6 + 7,4) + 4,9.', '<b>14,9</b>.', 0.0005),
+          sh('q5', 5, 'M2', 'Tính: <b>20,5 − 8,75</b>.', 11.75, 'Ví dụ: 11,75', '', '<b>11,75</b>.', 0.0005),
+          cmp('q6', 6, 'M2', 'So sánh:', '7,5 − 2,8', '4,6', '>', '7,5 − 2,8 = 4,7.', 'Điền <b>&gt;</b>.'),
+          sh('q7', 7, 'M3', 'Tìm <b>x</b> biết <b>x + 3,45 = 10</b>.', 6.55, 'Ví dụ: 6,55', '10 − 3,45.', '<b>6,55</b>.', 0.0005),
+          tf('q8', 8, 'M3', 'Kiểm tra 4 phép tính:', [
+            ['3,5 + 2,5 = 6.', true, 'Đúng.'], ['10 − 2,4 = 8,6.', false, 'Phải là 7,6.'],
+            ['1,2 + 3,4 + 2,8 = 7,4.', true, '(1,2+2,8)+3,4.'], ['8,25 − 0,25 = 8.', true, 'Đúng.']
+          ], 'Kiểm tra ý b).'),
+          op('q9', 9, 'M4', '⭐ Sợi dây dài <b>20 m</b>, cắt lần 1 <b>6,45 m</b>, lần 2 <b>7,55 m</b>. Còn lại bao nhiêu m?', 'Cộng 2 lần cắt tròn 14 m.', '', '20 − (6,45 + 7,55) = <b>6 (m)</b>.')
+        ]
+      },
+      {
+        id: 'b21', num: 'B21', kind: 'lesson', ch: 'cd4', shortTitle: 'Bài 21: Phép nhân STP',
+        title: 'Bài 21: Phép nhân số thập phân',
+        desc: 'Đếm tổng chữ số phần thập phân của cả 2 thừa số và mẹo tính thuận tiện.',
+        theory: [tc('t1', 'Đếm chữ số thập phân', 'Thẻ 1 / 1', 'Nhân như STN rồi tách dấu phẩy từ phải sang trái',
+          'Đếm xem cả hai thừa số có tất cả bao nhiêu chữ số phần thập phân, rồi dùng dấu phẩy tách ở tích bấy nhiêu chữ số.',
+          'Tính chất phân phối: a × b + a × c = a × (b + c).', '0,12 × 0,3 = <b>0,036</b> (3 chữ số thập phân, KHÔNG phải 0,36!).', SVG_DEC_SHIFT)],
+        questions: [
+          sh('q1', 1, 'M1', 'Tính: <b>2,5 × 4</b>.', 10, 'Nhập số', '', '<b>10</b>.', 0.005),
+          sh('q2', 2, 'M1', 'Tính: <b>2,3 × 1,4</b>.', 3.22, 'Ví dụ: 3,22', '23 × 14 = 322 (2 chữ số TP).', '<b>3,22</b>.', 0.0005),
+          sh('q3', 3, 'M2', 'Tính: <b>0,12 × 0,3</b>.', 0.036, 'Ví dụ: 0,036', '3 chữ số phần thập phân.', '<b>0,036</b>.', 0.00005),
+          sh('q4', 4, 'M2', 'Tính nhẩm: <b>4,35 × 100</b>.', 435, 'Nhập số', 'Dịch phẩy phải 2 hàng.', '<b>435</b>.', 0.005),
+          sh('q5', 5, 'M2', 'Tính nhẩm: <b>12,6 × 0,1</b>.', 1.26, 'Ví dụ: 1,26', 'Dịch phẩy trái 1 hàng.', '<b>1,26</b>.', 0.0005),
+          cmp('q6', 6, 'M2', 'So sánh:', '1,5 × 0,8', '1,5', '<', 'Nhân với số &lt; 1 làm nhỏ đi.', '1,2 &lt; 1,5 ⇒ điền <b>&lt;</b>.'),
+          sh('q7', 7, 'M3', 'Tính nhanh: <b>4,8 × 6,3 + 4,8 × 3,7</b>.', 48, 'Nhập số', '4,8 × 10.', '<b>48</b>.', 0.005),
+          sh('q8', 8, 'M3', 'Mỗi lít xăng <b>22,5 nghìn đồng</b>. Mua <b>4 lít</b> hết bao nhiêu nghìn đồng?', 90, 'Nhập số', '22,5 × 4.', '<b>90 (nghìn đồng)</b>.', 0.005),
+          op('q9', 9, 'M4', '⭐ Tính thuận tiện: <b>0,25 × 17 × 40</b>.', 'Gom 0,25 × 40 = 10.', '', '10 × 17 = <b>170</b>.')
+        ]
+      },
+      {
+        id: 'b22', num: 'B22–23', kind: 'lesson', ch: 'cd4', shortTitle: 'Bài 22–23: Phép chia STP',
+        title: 'Bài 22–23: Phép chia số thập phân & nhân chia nhẩm',
+        desc: 'Dời dấu phẩy khi chia STP cho STP, mẹo chia 0,5 / 0,25 và tìm số dư thật.',
+        theory: [tc('t1', 'Quy tắc chia & Mẹo', 'Thẻ 1 / 1', 'Dời dấu phẩy ở số chia & Kiểm tra số dư thật',
+          '• Chia STP cho STP: đếm chữ số thập phân ở <b>số chia</b> rồi dời dấu phẩy cả 2 số sang phải bấy nhiêu hàng.<br/>• Mẹo nhẩm: <b>: 0,5 = × 2</b> • <b>: 0,25 = × 4</b> • <b>: 0,1 = × 10</b>.',
+          'Luôn kiểm tra: Số bị chia = Số chia × Thương + Số dư.', 'Số dư thật phải gióng thẳng dấu phẩy CŨ của số bị chia (luôn &lt; số chia).', '')],
+        questions: [
+          sh('q1', 1, 'M1', 'Tính: <b>8,4 : 4</b>.', 2.1, 'Ví dụ: 2,1', '', '<b>2,1</b>.', 0.0005),
+          sh('q2', 2, 'M1', 'Tính nhẩm: <b>12,6 : 10</b>.', 1.26, 'Ví dụ: 1,26', '', '<b>1,26</b>.', 0.0005),
+          sh('q3', 3, 'M2', 'Tính nhẩm: <b>7,5 : 0,5</b>.', 15, 'Nhập số', '× 2.', '<b>15</b>.', 0.005),
+          sh('q4', 4, 'M2', 'Tính nhẩm: <b>6,4 : 0,25</b>.', 25.6, 'Ví dụ: 25,6', '× 4.', '<b>25,6</b>.', 0.0005),
+          sh('q5', 5, 'M2', 'Tính: <b>12,6 : 0,6</b>.', 21, 'Nhập số', '126 : 6.', '<b>21</b>.', 0.005),
+          cmp('q6', 6, 'M2', 'So sánh:', '8 : 0,5', '8 × 2', '=', 'Cùng bằng 16.', 'Điền <b>=</b>.'),
+          sh('q7', 7, 'M3', 'Tìm <b>x</b> biết <b>x × 2,5 = 10</b>.', 4, 'Nhập số', '10 : 2,5.', '<b>4</b>.', 0.005),
+          tf('q8', 8, 'M3', 'Kiểm tra 4 mẹo chia STP:', [
+            ['a : 0,25 = a × 4.', true, 'Đúng.'], ['3,6 : 0,1 = 0,36.', false, 'Phải bằng 36.'],
+            ['7,2 : 0,8 = 9.', true, '72 : 8 = 9.'], ['Số dư thật luôn nhỏ hơn số chia.', true, 'Đúng.']
+          ], 'Kiểm tra ý b).'),
+          op('q9', 9, 'M4', '⭐ <b>Số dư thật:</b> Chia <b>21,8 : 3,4</b> lấy thương có <b>1 chữ số thập phân (6,4)</b>. Tìm <b>số dư thực</b>.', 'Số dư = 21,8 − 3,4 × 6,4.', '3,4 × 6,4 = 21,76.', '21,8 − 21,76 = <b>0,04</b> (&lt; 3,4 ✓).')
+        ]
+      },
+      {
+        id: 'ot4', num: 'ÔT4', kind: 'review', ch: 'cd4', shortTitle: 'Ôn tập Chủ đề 4 (B24)',
+        title: 'Ôn tập Chủ đề 4: Các phép tính với STP (Bài 24)',
+        desc: 'Ôn chắc 4 phép tính, tính nhanh, tìm x và bài toán dịch dấu phẩy.',
+        theory: [tc('t1', 'Tổng hợp CĐ4', 'Tóm tắt', 'Kiểm soát dấu phẩy & số dư', 'Cộng/trừ thẳng phẩy • Nhân đếm tổng chữ số TP • Chia dời phẩy theo số chia • : 0,5 = ×2; : 0,25 = ×4.', '', '', SVG_DEC_ADDSUB)],
+        questions: [
+          sh('q1', 1, 'M1', '<b>5,6 + 4,4 = ?</b>', 10, 'Nhập số', '', '<b>10</b>.', 0.005, 'b19'),
+          sh('q2', 2, 'M1', '<b>10 − 2,35 = ?</b>', 7.65, 'Ví dụ: 7,65', '', '<b>7,65</b>.', 0.0005, 'b19'),
+          sh('q3', 3, 'M2', '<b>0,2 × 0,4 = ?</b>', 0.08, 'Ví dụ: 0,08', '', '<b>0,08</b>.', 0.0005, 'b21'),
+          sh('q4', 4, 'M2', '<b>9 : 0,5 = ?</b>', 18, 'Nhập số', '', '<b>18</b>.', 0.005, 'b22'),
+          sh('q5', 5, 'M2', '<b>3,6 : 1,2 = ?</b>', 3, 'Nhập số', '', '<b>3</b>.', 0.005, 'b22'),
+          sh('q6', 6, 'M3', 'Tính nhanh: <b>6,5 × 4 + 6,5 × 6</b>.', 65, 'Nhập số', '', '<b>65</b>.', 0.005, 'b21'),
+          sh('q7', 7, 'M3', 'Tìm <b>x</b>: <b>x × 3,5 + x × 6,5 = 24</b>.', 2.4, 'Ví dụ: 2,4', '', '<b>2,4</b>.', 0.0005, 'b21'),
+          sh('q8', 8, 'M4', '⭐ Thương <b>16,5 : 2,4</b> lấy 1 chữ số TP là <b>6,8</b>. Tìm <b>số dư thực</b>.', 0.18, 'Ví dụ: 0,18', '16,5 − 2,4 × 6,8.', '16,5 − 16,32 = <b>0,18</b>.', 0.0005, 'b22'),
+          op('q9', 9, 'M4', '⭐ Chuyển dấu phẩy của số A sang phải 1 hàng được B; <b>B − A = 13,5</b>. Tìm A.', 'B gấp 10 lần A.', 'Hiệu = 9 phần.', 'A = 13,5 : 9 = <b>1,5</b>.', 'b21')
+        ]
+      },
+      {
+        id: 'tx4a', num: 'Đề 4A', kind: 'exam', durationMin: 15, examLevel: 'Cơ bản • Đạt chuẩn', ch: 'cd4',
+        shortTitle: 'Đề TX 4A (15 phút)', title: 'Đề kiểm tra thường xuyên Chủ đề 4 — Mã 4A',
+        desc: '9 câu cơ bản • 15 phút • TT27.', theory: [],
+        questions: [
+          sh('q1', 1, 'M1', '<b>4,5 + 2,75 = ?</b>', 7.25, 'Ví dụ: 7,25', '', '<b>7,25</b>.', 0.0005, 'b19'),
+          sh('q2', 2, 'M1', '<b>12 − 4,6 = ?</b>', 7.4, 'Ví dụ: 7,4', '', '<b>7,4</b>.', 0.0005, 'b19'),
+          sh('q3', 3, 'M1', '<b>1,5 × 4 = ?</b>', 6, 'Nhập số', '', '<b>6</b>.', 0.005, 'b21'),
+          sh('q4', 4, 'M2', '<b>2,4 × 0,5 = ?</b>', 1.2, 'Ví dụ: 1,2', '', '<b>1,2</b>.', 0.0005, 'b21'),
+          sh('q5', 5, 'M2', '<b>9,6 : 3 = ?</b>', 3.2, 'Ví dụ: 3,2', '', '<b>3,2</b>.', 0.0005, 'b22'),
+          sh('q6', 6, 'M2', '<b>5,2 : 0,5 = ?</b>', 10.4, 'Ví dụ: 10,4', '', '<b>10,4</b>.', 0.0005, 'b22'),
+          sh('q7', 7, 'M2', '<b>0,34 × 100 = ?</b>', 34, 'Nhập số', '', '<b>34</b>.', 0.005, 'b21'),
+          sh('q8', 8, 'M2', '<b>14,5 : 10 = ?</b>', 1.45, 'Ví dụ: 1,45', '', '<b>1,45</b>.', 0.0005, 'b22'),
+          sh('q9', 9, 'M2', 'Tính nhanh: <b>1,8 + 3,5 + 8,2</b>.', 13.5, 'Ví dụ: 13,5', '', '<b>13,5</b>.', 0.0005, 'b19')
+        ]
+      },
+      {
+        id: 'tx4b', num: 'Đề 4B', kind: 'exam', durationMin: 20, examLevel: 'Phân hóa • Điểm 9–10', ch: 'cd4',
+        shortTitle: 'Đề TX 4B (20 phút)', title: 'Đề kiểm tra thường xuyên Chủ đề 4 — Mã 4B',
+        desc: '9 câu phân hóa điểm 9–10 • 20 phút • TT27.', theory: [],
+        questions: [
+          sh('q1', 1, 'M2', '<b>0,15 × 0,4 = ?</b>', 0.06, 'Ví dụ: 0,06', '', '<b>0,06</b>.', 0.0005, 'b21'),
+          sh('q2', 2, 'M3', '<b>8,4 : 0,25 = ?</b>', 33.6, 'Ví dụ: 33,6', '', '<b>33,6</b>.', 0.0005, 'b22'),
+          sh('q3', 3, 'M3', 'Tính nhanh: <b>7,2 × 3,8 + 7,2 × 6,2</b>.', 72, 'Nhập số', '', '<b>72</b>.', 0.005, 'b21'),
+          sh('q4', 4, 'M3', 'Tìm <b>x</b>: <b>x × 4,5 = 18</b>.', 4, 'Nhập số', '', '<b>4</b>.', 0.005, 'b22'),
+          sh('q5', 5, 'M3', 'Chia <b>23,6 : 3,5</b> lấy thương <b>6,7</b>. Tìm <b>số dư thực</b>.', 0.15, 'Ví dụ: 0,15', '', '23,6 − 23,45 = <b>0,15</b>.', 0.0005, 'b22'),
+          sh('q6', 6, 'M3', 'Tìm <b>x</b>: <b>x × 2,5 − x × 0,5 = 7</b>.', 3.5, 'Ví dụ: 3,5', '', '2x = 7 ⇒ <b>3,5</b>.', 0.0005, 'b21'),
+          sh('q7', 7, 'M3', 'Mỗi bước chân dài <b>0,6 m</b>. Đi <b>150 m</b> cần mấy bước?', 250, 'Nhập số bước', '', '150 : 0,6 = <b>250 (bước)</b>.', 0.005, 'b22'),
+          op('q8', 8, 'M4', '⭐ Quên dấu phẩy số thập phân B (1 chữ số TP) làm tổng <b>A + B</b> tăng thêm <b>21,6</b>. Tìm B.', 'Quên phẩy ⇒ gấp 10 lần (tăng 9 lần).', '', 'B = 21,6 : 9 = <b>2,4</b>.', 'b21'),
+          op('q9', 9, 'M4', '⭐ Mua <b>2,5 kg</b> cam (24 nghìn/kg) và <b>1,5 kg</b> táo (40 nghìn/kg). Đưa <b>200 nghìn</b>, trả lại mấy nghìn?', '60 + 60 = 120 nghìn.', '', '200 − 120 = <b>80 (nghìn đồng)</b>.', 'b21')
+        ]
+      },
+
+      /* ---------------- CHỦ ĐỀ 5 (6 mô-đun = 54 câu) ---------------- */
+      {
+        id: 'b25', num: 'B25', kind: 'lesson', ch: 'cd5', shortTitle: 'Bài 25: Hình tam giác',
+        title: 'Bài 25: Hình tam giác. Diện tích hình tam giác',
+        desc: '3 dạng tam giác, đường cao tương ứng và công thức S = (a × h) : 2.',
+        theory: [tc('t1', 'Tam giác', 'Thẻ 1 / 1', 'Diện tích tam giác = đáy × cao : 2',
+          '• <b>S = a × h : 2</b> (với a, h cùng đơn vị đo).<br/>• Suy ngược: <b>a = S × 2 : h</b> &nbsp;•&nbsp; <b>h = S × 2 : a</b>.',
+          'Tam giác tù có đường cao có thể nằm bên ngoài cạnh đáy.', 'Quên chia 2 hoặc quên đổi đơn vị (2 m với 15 dm)!', SVG_TRIANGLE_TRAP)],
+        questions: [
+          sh('q1', 1, 'M1', 'Tam giác đáy <b>10 cm</b>, cao <b>6 cm</b>. Tính diện tích (cm²).', 30, 'Nhập số', '10 × 6 : 2.', '<b>30 (cm²)</b>.'),
+          sh('q2', 2, 'M1', 'Tam giác vuông có 2 cạnh góc vuông <b>8 cm</b> và <b>5 cm</b>. Tính diện tích (cm²).', 20, 'Nhập số', '8 × 5 : 2.', '<b>20 (cm²)</b>.'),
+          sh('q3', 3, 'M2', 'Tam giác đáy <b>2 m</b>, cao <b>15 dm</b>. Tính diện tích (<b>dm²</b>).', 150, 'Nhập số (dm²)', 'Đổi 2 m = 20 dm.', '20 × 15 : 2 = <b>150 (dm²)</b>.'),
+          sh('q4', 4, 'M2', 'Tam giác diện tích <b>24 cm²</b>, đáy <b>8 cm</b>. Tìm chiều cao (cm).', 6, 'Nhập số (cm)', '24 × 2 : 8.', '<b>6 (cm)</b>.'),
+          mcq('q5', 5, 'M2', 'Trong tam giác <b>tù</b>, đường cao hạ xuống 1 cạnh ngắn nằm ở:', ['Trong tam giác', 'Ngoài tam giác', 'Trùng cạnh đáy', 'Không có'], 'B', 'Đường cao nối đỉnh vuông góc đường thẳng chứa đáy kéo dài.', 'Chọn <b>B</b>.'),
+          cmp('q6', 6, 'M2', 'So sánh DT:', 'Tam giác (a=10, h=4)', 'Chữ nhật (5 × 4)', '=', '20 = 20.', 'Điền <b>=</b>.'),
+          sh('q7', 7, 'M3', 'Tam giác đáy <b>12 cm</b>, cao bằng <b>3/4</b> đáy. Tính diện tích (cm²).', 54, 'Nhập số', 'Cao = 9 cm.', '12 × 9 : 2 = <b>54 (cm²)</b>.'),
+          tf('q8', 8, 'M3', 'Kiểm tra công thức tam giác:', [
+            ['S = a × h : 2.', true, 'Đúng.'], ['h = S : a.', false, 'Phải là S × 2 : a.'],
+            ['Tam giác vuông tính bằng tích 2 cạnh góc vuông chia 2.', true, 'Đúng.'], ['Đáy và cao tăng đôi thì S tăng gấp 4.', true, '2 × 2 = 4.']
+          ], 'Kiểm tra ý b).'),
+          op('q9', 9, 'M4', '⭐ Miếng đất tam giác có S = <b>60 m²</b>, cao <b>10 m</b>. Kéo dài đáy thêm <b>3 m</b> thì S tăng bao nhiêu m²?', 'Đáy thêm 3 m tạo tam giác nhỏ cùng cao 10 m.', '', '3 × 10 : 2 = <b>15 (m²)</b>.')
+        ]
+      },
+      {
+        id: 'b26', num: 'B26', kind: 'lesson', ch: 'cd5', shortTitle: 'Bài 26: Hình thang',
+        title: 'Bài 26: Hình thang. Diện tích hình thang',
+        desc: 'Đáy lớn, đáy bé, chiều cao, hình thang vuông và công thức diện tích.',
+        theory: [tc('t1', 'Hình thang', 'Thẻ 1 / 1', 'S = (đáy lớn + đáy bé) × cao : 2',
+          '• <b>S = (a + b) × h : 2</b> (hoặc <b>Trung bình cộng 2 đáy × h</b>).<br/>• Suy ngược: <b>h = S × 2 : (a + b)</b>.',
+          'Hình thang vuông có cạnh bên vuông góc hai đáy chính là chiều cao.', 'Nếu đề đã cho “trung bình cộng hai đáy” thì nhân thẳng h, KHÔNG chia 2 nữa!', '')],
+        questions: [
+          sh('q1', 1, 'M1', 'Hình thang đáy <b>8 cm, 12 cm</b>, cao <b>5 cm</b>. Tính S (cm²).', 50, 'Nhập số', '(8+12) × 5 : 2.', '<b>50 (cm²)</b>.'),
+          sh('q2', 2, 'M1', 'Hình thang có <b>trung bình cộng 2 đáy là 9 m</b>, cao <b>4 m</b>. Tính S (m²).', 36, 'Nhập số', 'Không chia 2 nữa!', '9 × 4 = <b>36 (m²)</b>.'),
+          sh('q3', 3, 'M2', 'Hình thang đáy <b>10 dm, 6 dm</b>, diện tích <b>40 dm²</b>. Tìm chiều cao (dm).', 5, 'Nhập số', '40 × 2 : 16.', '<b>5 (dm)</b>.'),
+          sh('q4', 4, 'M2', 'Hình thang đáy lớn <b>14 cm</b>, đáy bé <b>10 cm</b>, cao <b>6 cm</b>. Tính S (cm²).', 72, 'Nhập số', '24 × 3.', '<b>72 (cm²)</b>.'),
+          mcq('q5', 5, 'M2', 'Hình thang vuông có <b>mấy góc vuông</b>?', ['1', '2', '3', '4'], 'B', 'Tại cạnh bên vuông góc hai đáy.', '<b>2</b> góc vuông.'),
+          cmp('q6', 6, 'M2', 'So sánh DT:', 'Thang (4; 6; h=5)', 'Tam giác (a=10, h=5)', '=', '25 = 25.', 'Điền <b>=</b>.'),
+          sh('q7', 7, 'M3', 'Hình thang đáy lớn <b>15 m</b>, đáy bé bằng <b>2/3</b> đáy lớn, cao <b>8 m</b>. Tính S (m²).', 100, 'Nhập số', 'Đáy bé = 10 m.', '(15+10) × 8 : 2 = <b>100 (m²)</b>.'),
+          tf('q8', 8, 'M3', 'Kiểm tra hình thang:', [
+            ['S = (a + b) × h : 2.', true, 'Đúng.'], ['Hình thang chỉ có 1 cặp cạnh đối song song.', true, 'Đúng.'],
+            ['Cho TBC 2 đáy vẫn phải chia 2.', false, 'Chỉ nhân thẳng với h.'], ['Đáy 10, 6 cao 5 thì S = 40.', true, '16×5:2=40.']
+          ], 'Kiểm tra ý c).'),
+          op('q9', 9, 'M4', '⭐ Hình thang tổng 2 đáy <b>20 m</b>, cao <b>6 m</b>. Nếu tăng đáy lớn thêm <b>4 m</b> thì S tăng thêm mấy m²?', 'Phần tăng là tam giác đáy 4 m, cao 6 m.', '', '4 × 6 : 2 = <b>12 (m²)</b>.')
+        ]
+      },
+      {
+        id: 'b27', num: 'B27–28', kind: 'lesson', ch: 'cd5', shortTitle: 'Bài 27–28: Hình tròn',
+        title: 'Bài 27–28: Đường tròn, hình tròn, chu vi và diện tích',
+        desc: 'Phân biệt r và d, tính C, S (π ≈ 3,14), nửa hình tròn khép kín và bánh xe lăn.',
+        theory: [tc('t1', 'Chu vi & Diện tích', 'Thẻ 1 / 1', 'Phân biệt bán kính r và đường kính d = 2 × r',
+          '• <b>C = d × 3,14 = r × 2 × 3,14</b>.<br/>• <b>S = r × r × 3,14</b>.',
+          'Muốn tính S khi biết C: tìm d = C : 3,14 → tìm r = d : 2 → tính S.', '1) Cho d lại lấy d×d×3,14. 2) Chu vi nửa hình tròn kín PHẢI CỘNG THÊM d!', SVG_CIRCLE)],
+        questions: [
+          sh('q1', 1, 'M1', 'Hình tròn <b>r = 4 cm</b>. Đường kính <b>d</b> bằng (cm)?', 8, 'Nhập số', 'd = 2 × r.', '<b>8 (cm)</b>.'),
+          sh('q2', 2, 'M1', 'Hình tròn <b>d = 10 cm</b>. Tính <b>chu vi</b> (cm).', 31.4, 'Ví dụ: 31,4', '10 × 3,14.', '<b>31,4 (cm)</b>.', 0.005),
+          sh('q3', 3, 'M2', 'Hình tròn <b>r = 3 cm</b>. Tính <b>diện tích</b> (cm²).', 28.26, 'Ví dụ: 28,26', '3 × 3 × 3,14.', '<b>28,26 (cm²)</b>.', 0.005),
+          sh('q4', 4, 'M2', 'Hình tròn <b>d = 8 cm</b>. Tính <b>diện tích</b> (cm²).', 50.24, 'Ví dụ: 50,24', 'Tìm r = 4 cm trước.', '4 × 4 × 3,14 = <b>50,24 (cm²)</b>.', 0.005),
+          sh('q5', 5, 'M2', 'Hình tròn có chu vi <b>18,84 cm</b>. Tìm bán kính <b>r</b> (cm).', 3, 'Nhập số', '18,84 : 3,14 : 2.', '<b>3 (cm)</b>.', 0.005),
+          sh('q6', 6, 'M3', 'Tính <b>chu vi</b> của <b>nửa hình tròn khép kín</b> đường kính <b>d = 10 cm</b> (cm).', 25.7, 'Ví dụ: 25,7', 'Cung 15,7 + đường kính 10.', '<b>25,7 (cm)</b>.', 0.005),
+          sh('q7', 7, 'M3', 'Bánh xe đường kính <b>0,5 m</b> lăn <b>10 vòng</b> đi được bao nhiêu <b>m</b>?', 15.7, 'Ví dụ: 15,7', '1 vòng = 0,5 × 3,14 = 1,57 m.', '<b>15,7 (m)</b>.', 0.005),
+          tf('q8', 8, 'M3', 'Kiểm tra hình tròn:', [
+            ['Đường kính dài gấp 2 lần bán kính.', true, 'd = 2r.'],
+            ['Diện tích r = 2 cm là 12,56 cm².', true, '2×2×3,14.'],
+            ['Bán kính tăng gấp đôi thì diện tích tăng gấp đôi.', false, 'Tăng gấp 4 (2 × 2)!'],
+            ['Chu vi là độ dài đường viền xung quanh.', true, 'Đúng.']
+          ], 'Chú ý ý c).'),
+          op('q9', 9, 'M4', '⭐ <b>Hình vành khuyên:</b> Hai đường tròn đồng tâm có bán kính <b>R = 5 cm</b> và <b>r = 3 cm</b>. Tính diện tích phần ở giữa.', 'S lớn = 5×5×3,14; S nhỏ = 3×3×3,14.', 'Lấy (25 − 9) × 3,14.', '16 × 3,14 = <b>50,24 (cm²)</b>.')
+        ]
+      },
+      {
+        id: 'ot5', num: 'ÔT5', kind: 'review', ch: 'cd5', shortTitle: 'Ôn tập Chủ đề 5 (B29)',
+        title: 'Ôn tập Chủ đề 5: Hình phẳng & hình ghép (Bài 29)',
+        desc: 'Tổng hợp tam giác, hình thang, hình tròn và 2 cách tính diện tích hình ghép.',
+        theory: [tc('t1', 'Tổng hợp CĐ5', 'Tóm tắt', 'Chiến thuật hình ghép: Cắt cộng / Khoét trừ',
+          '• Chia hình ghép thành HCN, tam giác, thang, tròn rồi <b>cộng lại</b>.<br/>• Hoặc lấy hình lớn bao ngoài <b>trừ đi phần khoét rỗng</b>.', '', '', SVG_CIRCLE)],
+        questions: [
+          sh('q1', 1, 'M1', 'Tam giác đáy <b>14 cm</b>, cao <b>5 cm</b>. S (cm²)?', 35, 'Nhập số', '', '<b>35</b>.', 0.005, 'b25'),
+          sh('q2', 2, 'M1', 'Hình thang đáy <b>6, 10 cm</b>, cao <b>4 cm</b>. S (cm²)?', 32, 'Nhập số', '', '<b>32</b>.', 0.005, 'b26'),
+          sh('q3', 3, 'M2', 'Hình tròn <b>r = 5 cm</b>. Chu vi (cm)?', 31.4, 'Ví dụ: 31,4', '', '<b>31,4</b>.', 0.005, 'b27'),
+          sh('q4', 4, 'M2', 'Hình tròn <b>d = 4 cm</b>. Diện tích (cm²)?', 12.56, 'Ví dụ: 12,56', 'r = 2.', '<b>12,56</b>.', 0.005, 'b27'),
+          sh('q5', 5, 'M3', 'Nửa hình tròn khép kín <b>d = 6 cm</b> có chu vi (cm)?', 15.42, 'Ví dụ: 15,42', '9,42 + 6.', '<b>15,42</b>.', 0.005, 'b27'),
+          sh('q6', 6, 'M3', 'Hình vuông cạnh <b>10 cm</b> khoét tròn <b>r = 2 cm</b>. Phần còn lại (cm²)?', 87.44, 'Ví dụ: 87,44', '100 − 12,56.', '<b>87,44</b>.', 0.005, 'b27'),
+          sh('q7', 7, 'M3', 'Hình thang có TBC 2 đáy <b>12 m</b>, S = <b>60 m²</b>. Cao (m)?', 5, 'Nhập số', '60 : 12.', '<b>5 (m)</b>.', 0.005, 'b26'),
+          mt('q8', 8, 'M3', 'Nối đúng 4 công thức:', [
+            ['S tam giác', 'a × h : 2'], ['S hình thang', '(a + b) × h : 2'],
+            ['C hình tròn', 'd × 3,14'], ['S hình tròn', 'r × r × 3,14']
+          ], 'Thuộc làu 4 công thức vàng.', 'b25'),
+          op('q9', 9, 'M4', '⭐ Hình vuông cạnh <b>8 cm</b> vẽ nội tiếp 1 hình tròn đường kính <b>8 cm</b>. Tính S phần góc ngoài hình tròn.', 'S vuông = 64; r = 4 ⇒ S tròn = 50,24.', '', '64 − 50,24 = <b>13,76 (cm²)</b>.', 'b27')
+        ]
+      },
+      {
+        id: 'tx5a', num: 'Đề 5A', kind: 'exam', durationMin: 15, examLevel: 'Cơ bản • Đạt chuẩn', ch: 'cd5',
+        shortTitle: 'Đề TX 5A (15 phút)', title: 'Đề kiểm tra thường xuyên Chủ đề 5 — Mã 5A',
+        desc: '9 câu cơ bản • 15 phút • TT27.', theory: [],
+        questions: [
+          sh('q1', 1, 'M1', 'Tam giác đáy <b>8 cm</b>, cao <b>5 cm</b>. S (cm²)?', 20, 'Nhập số', '', '<b>20</b>.', 0.005, 'b25'),
+          sh('q2', 2, 'M1', 'Hình thang đáy <b>7, 9 cm</b>, cao <b>4 cm</b>. S (cm²)?', 32, 'Nhập số', '', '<b>32</b>.', 0.005, 'b26'),
+          sh('q3', 3, 'M1', 'Hình tròn <b>d = 6 cm</b>. Chu vi (cm)?', 18.84, 'Ví dụ: 18,84', '', '<b>18,84</b>.', 0.005, 'b27'),
+          sh('q4', 4, 'M2', 'Hình tròn <b>r = 2 cm</b>. Diện tích (cm²)?', 12.56, 'Ví dụ: 12,56', '', '<b>12,56</b>.', 0.005, 'b27'),
+          sh('q5', 5, 'M2', 'Tam giác vuông cạnh góc vuông <b>6 cm, 7 cm</b>. S (cm²)?', 21, 'Nhập số', '', '<b>21</b>.', 0.005, 'b25'),
+          sh('q6', 6, 'M2', 'Hình thang TBC 2 đáy <b>11 m</b>, cao <b>5 m</b>. S (m²)?', 55, 'Nhập số', '', '<b>55</b>.', 0.005, 'b26'),
+          sh('q7', 7, 'M2', 'Tam giác S = <b>30 cm²</b>, cao <b>6 cm</b>. Đáy (cm)?', 10, 'Nhập số', '', '<b>10</b>.', 0.005, 'b25'),
+          sh('q8', 8, 'M2', 'Hình tròn <b>C = 12,56 cm</b>. Đường kính (cm)?', 4, 'Nhập số', '', '<b>4</b>.', 0.005, 'b27'),
+          sh('q9', 9, 'M2', 'Hình tròn <b>r = 1 m</b>. Diện tích (m²)?', 3.14, 'Ví dụ: 3,14', '', '<b>3,14</b>.', 0.005, 'b27')
+        ]
+      },
+      {
+        id: 'tx5b', num: 'Đề 5B', kind: 'exam', durationMin: 20, examLevel: 'Phân hóa • Điểm 9–10', ch: 'cd5',
+        shortTitle: 'Đề TX 5B (20 phút)', title: 'Đề kiểm tra thường xuyên Chủ đề 5 — Mã 5B',
+        desc: '9 câu phân hóa điểm 9–10 • 20 phút • TT27.', theory: [],
+        questions: [
+          sh('q1', 1, 'M3', 'Tam giác đáy <b>3 m</b>, cao <b>16 dm</b>. S (<b>dm²</b>)?', 240, 'Nhập số', '', '30 × 16 : 2 = <b>240</b>.', 0.005, 'b25'),
+          sh('q2', 2, 'M3', 'Hình tròn chu vi <b>15,7 cm</b>. Tính <b>diện tích</b> (cm²).', 19.625, 'Ví dụ: 19,625', 'd=5, r=2,5.', '2,5×2,5×3,14 = <b>19,625</b>.', 0.005, 'b27'),
+          sh('q3', 3, 'M3', 'Chu vi <b>nửa hình tròn khép kín</b> có <b>r = 4 cm</b> (cm)?', 20.56, 'Ví dụ: 20,56', '4×3,14 + 8.', '<b>20,56</b>.', 0.005, 'b27'),
+          sh('q4', 4, 'M3', 'Hình thang đáy <b>8, 12 m</b>, cao <b>6 m</b>, khoét tròn <b>r = 1 m</b>. Còn (m²)?', 56.86, 'Ví dụ: 56,86', '60 − 3,14.', '<b>56,86</b>.', 0.005, 'b27'),
+          sh('q5', 5, 'M3', 'Bánh xe đường kính <b>0,6 m</b> lăn <b>20 vòng</b> được mấy m?', 37.68, 'Ví dụ: 37,68', '', '<b>37,68</b>.', 0.005, 'b27'),
+          sh('q6', 6, 'M3', 'Hình thang vuông S = <b>42 cm²</b>, cao <b>6 cm</b>, đáy bé <b>5 cm</b>. Đáy lớn (cm)?', 9, 'Nhập số', 'Tổng 2 đáy = 14.', '14 − 5 = <b>9</b>.', 0.005, 'b26'),
+          mcq('q7', 7, 'M3', 'Tăng bán kính hình tròn gấp <b>3 lần</b> thì diện tích tăng gấp:', ['3 lần', '6 lần', '9 lần', '12 lần'], 'C', '', '3 × 3 = <b>9 lần</b>.', 'b27'),
+          op('q8', 8, 'M4', '⭐ Miếng bìa HCN <b>12 cm × 8 cm</b> cắt góc 1 tam giác vuông cạnh <b>4 cm, 6 cm</b>. Phần còn lại (cm²)?', 'S HCN = 96; S tam giác = 12.', '', '96 − 12 = <b>84 (cm²)</b>.', 'b25'),
+          op('q9', 9, 'M4', '⭐ Vườn hình tròn <b>r = 5 m</b> làm lối đi xung quanh rộng <b>1 m</b>. Tính S lối đi.', 'Bán kính ngoài R = 6 m.', '(36 − 25) × 3,14.', '11 × 3,14 = <b>34,54 (m²)</b>.', 'b27')
+        ]
+      },
+
+      /* ---------------- CHỦ ĐỀ 6: ÔN TẬP HỌC KÌ 1 (3 mô-đun = 27 câu) ---------------- */
+      {
+        id: 'ot6', num: 'ÔT6', kind: 'review', ch: 'cd6', shortTitle: 'Ôn tập HK 1 (Bài 30–35)',
+        title: 'Ôn tập tổng hợp Học kì 1 (kết hợp Bài 30–35)',
+        desc: 'Rà soát toàn bộ 4 trụ cột HK 1 trước khi thi thử HK1-A và HK1-B.',
+        theory: [tc('t1', '4 bước soát bài', 'Chiến thuật', 'Quy trình soát bài thi cuối Học kì 1',
+          '1. Kiểm tra <b>đơn vị</b> đã cùng loại chưa.<br/>2. Kiểm tra <b>dấu phẩy</b> (cộng/trừ thẳng cột, nhân đếm tổng chữ số TP).<br/>3. Kiểm tra <b>chia 2 / dùng r (không dùng d) / +d cho nửa tròn kín</b>.<br/>4. Thử lại bằng phép tính ngược.', '', '', SVG_DEC_SHIFT)],
+        questions: [
+          sh('q1', 1, 'M1', 'Viết STP: <b>9 đơn vị, 4 phần trăm</b>.', 9.04, 'Ví dụ: 9,04', '', '<b>9,04</b>.', 0.0005, 'b10'),
+          sh('q2', 2, 'M1', '<b>3,6 ha = ... m²</b>.', 36000, 'Nhập số', '', '<b>36 000</b>.', 0.005, 'b15'),
+          sh('q3', 3, 'M2', '<b>14,5 + 2,75 = ?</b>', 17.25, 'Ví dụ: 17,25', '', '<b>17,25</b>.', 0.0005, 'b19'),
+          sh('q4', 4, 'M2', '<b>15 − 4,25 = ?</b>', 10.75, 'Ví dụ: 10,75', '', '<b>10,75</b>.', 0.0005, 'b19'),
+          sh('q5', 5, 'M2', '<b>8,4 : 0,5 = ?</b>', 16.8, 'Ví dụ: 16,8', '', '<b>16,8</b>.', 0.0005, 'b22'),
+          sh('q6', 6, 'M2', 'Tam giác đáy <b>12 m</b>, cao <b>7 m</b>. S (m²)?', 42, 'Nhập số', '', '<b>42</b>.', 0.005, 'b25'),
+          sh('q7', 7, 'M3', 'Hình tròn <b>d = 6 cm</b>. Diện tích (cm²)?', 28.26, 'Ví dụ: 28,26', '', '<b>28,26</b>.', 0.005, 'b27'),
+          sh('q8', 8, 'M3', 'Nền <b>5 m × 4 m</b> lát gạch vuông <b>50 cm</b> cần mấy viên?', 80, 'Nhập số', '', '<b>80 (viên)</b>.', 0.005, 'b17'),
+          op('q9', 9, 'M4', '⭐ Tính thuận tiện: <b>2,5 × 6,4 + 2,5 × 3,6 − 5</b>.', 'Gom 2,5 × (6,4 + 3,6).', '', '25 − 5 = <b>20</b>.', 'b21')
+        ]
+      },
+      {
+        id: 'hk1a', num: 'Đề HK1-A', kind: 'exam', durationMin: 40, examLevel: 'Thi HK1 • Chuẩn TT27', ch: 'cd6',
+        shortTitle: 'Đề thi HK 1 — Mã A (40p)', title: 'Đề kiểm tra cuối Học kì 1 — Mã HK1-A',
+        desc: '9 câu bao quát trọn Tập 1 • 40 phút • Chấm điểm nguyên TT27.', theory: [],
+        questions: [
+          mcq('q1', 1, 'M1', 'Chữ số <b>5</b> trong <b>12,354</b> có giá trị là:', ['5', '5/10', '5/100', '5/1 000'], 'C', '', '<b>5/100</b>.', 'b10'),
+          sh('q2', 2, 'M1', 'Chuyển <b>2 và 3/4</b> sang STP.', 2.75, 'Ví dụ: 2,75', '', '<b>2,75</b>.', 0.0005, 'b07'),
+          sh('q3', 3, 'M1', 'Đổi: <b>4,5 ha = ... m²</b>.', 45000, 'Nhập số', '', '<b>45 000</b>.', 0.005, 'b15'),
+          sh('q4', 4, 'M2', 'Tính: <b>18,6 + 5,45</b>.', 24.05, 'Ví dụ: 24,05', '', '<b>24,05</b>.', 0.0005, 'b19'),
+          sh('q5', 5, 'M2', 'Tính: <b>3,2 × 2,5</b>.', 8, 'Nhập số', '', '<b>8</b>.', 0.005, 'b21'),
+          sh('q6', 6, 'M2', 'Tính: <b>14,4 : 1,2</b>.', 12, 'Nhập số', '', '<b>12</b>.', 0.005, 'b22'),
+          sh('q7', 7, 'M2', 'Đổi: <b>3 tấn 40 kg = ... tấn</b>.', 3.04, 'Ví dụ: 3,04', '', '<b>3,04</b>.', 0.0005, 'b12'),
+          sh('q8', 8, 'M2', 'Hình thang đáy <b>8 cm, 12 cm</b>, cao <b>5 cm</b>. S (cm²)?', 50, 'Nhập số', '', '<b>50</b>.', 0.005, 'b26'),
+          sh('q9', 9, 'M3', 'Hình tròn <b>r = 4 cm</b>. Chu vi (cm)?', 25.12, 'Ví dụ: 25,12', '', '<b>25,12</b>.', 0.005, 'b27')
+        ]
+      },
+      {
+        id: 'hk1b', num: 'Đề HK1-B', kind: 'exam', durationMin: 40, examLevel: 'Thi HK1 • Điểm 9–10', ch: 'cd6',
+        shortTitle: 'Đề thi HK 1 — Mã B (40p)', title: 'Đề kiểm tra cuối Học kì 1 — Mã HK1-B (Điểm 9–10)',
+        desc: '9 câu phân hóa cao cuối HK 1 • 40 phút • TT27.', theory: [],
+        questions: [
+          sh('q1', 1, 'M2', 'Đổi: <b>4 m² 12 cm² = ... m²</b>.', 4.0012, 'Ví dụ: 4,0012', '', '<b>4,0012</b>.', 0.00005, 'b16'),
+          sh('q2', 2, 'M2', 'Tính nhanh: <b>6,4 × 7,5 + 6,4 × 2,5</b>.', 64, 'Nhập số', '', '<b>64</b>.', 0.005, 'b21'),
+          sh('q3', 3, 'M3', 'Chia <b>23,6 : 3,5</b> lấy thương <b>6,7</b>. Tìm <b>số dư thực</b>.', 0.15, 'Ví dụ: 0,15', '', '23,6 − 23,45 = <b>0,15</b>.', 0.0005, 'b22'),
+          sh('q4', 4, 'M3', 'Tìm <b>x</b>: <b>x × 2,5 + x × 7,5 = 34,5</b>.', 3.45, 'Ví dụ: 3,45', '', '<b>3,45</b>.', 0.0005, 'b21'),
+          sh('q5', 5, 'M3', 'Hình tròn chu vi <b>15,7 cm</b>. Diện tích (cm²)?', 19.625, 'Ví dụ: 19,625', 'r = 2,5.', '<b>19,625</b>.', 0.005, 'b27'),
+          sh('q6', 6, 'M3', 'Sân <b>12 m × 8 m</b> lát gạch vuông <b>40 cm</b> cần mấy viên?', 600, 'Nhập số', '30 × 20.', '<b>600 (viên)</b>.', 0.005, 'b17'),
+          sh('q7', 7, 'M3', 'Nửa hình tròn khép kín <b>d = 8 cm</b>. Chu vi (cm)?', 20.56, 'Ví dụ: 20,56', '12,56 + 8.', '<b>20,56</b>.', 0.005, 'b27'),
+          op('q8', 8, 'M4', '⭐ Vườn HCN <b>20 m × 10 m</b>, ở giữa có giếng tròn <b>r = 1 m</b>. Phần trồng hoa còn mấy m²?', 'S HCN = 200; S giếng = 3,14.', '', '200 − 3,14 = <b>196,86 (m²)</b>.', 'b27'),
+          op('q9', 9, 'M4', '⭐ Chuyển dấu phẩy STP A sang phải 1 hàng được B; <b>A + B = 27,5</b>. Tìm A.', 'B gấp 10 lần A.', 'Tổng = 11 phần.', 'A = 27,5 : 11 = <b>2,5</b>.', 'b21')
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       4. TRẠNG THÁI, BỘ NHỚ RIÊNG TẬP 1, ĐỒNG BỘ GOOGLE SHEETS & ĐẾM GIỜ
+       ========================================================================= */
+    const STORAGE_KEY = 'toan5_mr_minh_tap1_v1';
+    const VOLUME_LABEL = 'Tập 1';
+    const DEFAULT_PIN = '0505';
+    /* Tùy chọn: dán thẳng link .../exec của Code_Toan5.gs vào đây để MỌI máy tự nhận sẵn */
+    const DEFAULT_GAS_URL = '';
+    const GAS_URL_KEY = 'toan5_mr_minh_gas_url_v1';
+    const SHEET_URL_KEY = 'toan5_mr_minh_sheet_url_v1';
+
+    let ownerUnlocked = false;
+    let ownerPinSession = '';
+    let showOwnerPanel = false;
+    let examTimerInterval = null;
+    let examRemainingSec = 0;
+    let isFlushingQueue = false;
+    let parentDashboardData = null;
+    let moduleStartTimes = {};
+    let classOptions = ['5A', '5B', '5C', '5D'];
+    let studentsByClass = {};
+
+    function todayKey() {
+      try {
+        const d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      } catch (e) { return 'today'; }
+    }
+
+    function getDefaultState() {
+      return {
+        activeTab: 'catalog',
+        activeLessonId: 'b01',
+        activeTheoryIndex: 0,
+        practiceFilter: 'all',
+        catalogSearch: '',
+        expandedChapters: { cd1: true, cd2: false, cd3: false, cd4: false, cd5: false, cd6: false },
+        fontSize: 'md',
+        studentName: 'Con Ba Minh',
+        studentClass: '5A',
+        streak: { count: 1, lastDate: todayKey() },
+        progressByLesson: {},
+        examHistory: [],
+        syncQueue: [],
+        lastSyncText: '',
+        serverNote: '',
+        serverParentName: 'Ba / Thầy Minh'
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        const def = getDefaultState();
+        return Object.assign(def, parsed, {
+          expandedChapters: Object.assign(def.expandedChapters, parsed.expandedChapters || {}),
+          progressByLesson: parsed.progressByLesson || {},
+          examHistory: Array.isArray(parsed.examHistory) ? parsed.examHistory : [],
+          syncQueue: Array.isArray(parsed.syncQueue) ? parsed.syncQueue : [],
+          streak: parsed.streak || def.streak
+        });
+      } catch (e) { return getDefaultState(); }
+    }
+
+    let state = loadState();
+    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+
+    function updateStreak() {
+      try {
+        const today = todayKey();
+        if (!state.streak || !state.streak.lastDate) { state.streak = { count: 1, lastDate: today }; return; }
+        if (state.streak.lastDate === today) return;
+        const diff = Math.round((new Date(today + 'T00:00:00') - new Date(state.streak.lastDate + 'T00:00:00')) / 86400000);
+        state.streak.count = diff === 1 ? state.streak.count + 1 : 1;
+        state.streak.lastDate = today;
+        saveState();
+      } catch (e) {}
+    }
+
+    function ensureProgress(id) {
+      if (!state.progressByLesson[id]) {
+        state.progressByLesson[id] = { memorized: {}, answers: {}, examDraft: {}, shuffledOpts: {}, examSubmitted: false, examScore: 0, examCorrect: 0, firstScore: null, attempts: 0, elapsedSec: 0 };
+      }
+      return state.progressByLesson[id];
+    }
+    function getActiveLesson() { return LESSONS.find(function (l) { return l.id === state.activeLessonId; }) || LESSONS[0]; }
+    function getTotals() {
+      let lessons = 0, tests = 0, qs = 0;
+      LESSONS.forEach(function (l) { if (l.kind === 'exam') tests++; else lessons++; qs += l.questions.length; });
+      return { modules: LESSONS.length, lessons: lessons, tests: tests, questions: qs };
+    }
+    function getLessonStats(l) {
+      const p = ensureProgress(l.id);
+      if (l.kind === 'exam') {
+        return { memCount: 0, totalTheory: 0, checkedCount: p.examSubmitted ? l.questions.length : 0, totalQ: l.questions.length,
+          pct: p.examSubmitted ? 100 : 0, stars: p.examSubmitted ? Math.round(p.examScore / 2) : 0 };
+      }
+      let mem = 0; l.theory.forEach(function (t) { if (p.memorized[t.id]) mem++; });
+      let chk = 0, earned = 0;
+      l.questions.forEach(function (q) {
+        const a = p.answers[q.id];
+        if (a && a.checked) { chk++; earned += Number(a.ratio) || 0; }
+      });
+      const total = l.theory.length + l.questions.length || 1;
+      return { memCount: mem, totalTheory: l.theory.length, checkedCount: chk, totalQ: l.questions.length,
+        pct: Math.round(((mem + chk) / total) * 100), stars: mem + Math.round(earned) };
+    }
+    function getTotalStars() { let s = 0; LESSONS.forEach(function (l) { s += getLessonStats(l).stars; }); return s; }
+
+    /* =========================================================================
+       5. BỘ KẾT NỐI GOOGLE SHEETS (Code_Toan5.gs) & HÀNG ĐỢI OFFLINE
+       ========================================================================= */
+    function isValidGasUrl(u) { return /^https:\/\/script\.google\.com\/macros\/s\/.+\/exec(\?.*)?$/i.test(String(u || '').trim()); }
+    function getEffectiveApiUrl() {
+      try {
+        const candidate = (localStorage.getItem(GAS_URL_KEY) || '').trim() || (DEFAULT_GAS_URL || '').trim();
+        return isValidGasUrl(candidate) ? candidate.split('?')[0] : '';
+      } catch (e) { const d = (DEFAULT_GAS_URL || '').trim(); return isValidGasUrl(d) ? d.split('?')[0] : ''; }
+    }
+    function getEffectiveSheetUrl() { try { return (localStorage.getItem(SHEET_URL_KEY) || '').trim(); } catch (e) { return ''; } }
+    function getDeviceLabel() { return /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent || '') ? 'Điện thoại' : 'Máy tính'; }
+    function markModuleStart(id) { moduleStartTimes[id] = Date.now(); }
+    function consumeElapsedSec(id) {
+      const p = ensureProgress(id);
+      if (moduleStartTimes[id]) {
+        const delta = Math.round((Date.now() - moduleStartTimes[id]) / 1000);
+        if (delta > 0 && delta < 7200) p.elapsedSec = (p.elapsedSec || 0) + delta;
+        moduleStartTimes[id] = Date.now();
+      }
+      return p.elapsedSec || 0;
+    }
+
+    function updateSyncBadgeUI(customText, tone) {
+      const dot = document.getElementById('syncDot');
+      if (!dot) return;
+      const api = getEffectiveApiUrl(), qLen = (state.syncQueue || []).length;
+      if (customText) dot.textContent = customText;
+      else if (!api) dot.textContent = '○ Chỉ lưu máy';
+      else if (qLen > 0) dot.textContent = '⏳ Chờ gửi (' + qLen + ')';
+      else dot.textContent = '● Đã nối Sheets';
+      const clsTone = tone || (!api ? 'off' : (qLen > 0 ? 'warn' : 'ok'));
+      dot.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold '
+        + (clsTone === 'ok' ? 'bg-emerald-500/35 text-emerald-50' : (clsTone === 'warn' ? 'bg-amber-400/35 text-amber-50' : 'bg-white/15 text-amber-100'));
+    }
+
+    async function callGasJson(payload) {
+      const api = getEffectiveApiUrl();
+      if (!api) return { ok: false, noApi: true, message: 'Chưa gắn đường link /exec của Code_Toan5.gs.' };
+      const res = await fetch(api, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
+      return await res.json();
+    }
+
+    async function postRecordToGas(payload) {
+      const api = getEffectiveApiUrl();
+      if (!api) return { ok: false, noApi: true };
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) return { ok: false, offline: true, message: 'Đang mất mạng.' };
+      try {
+        const res = await fetch(api, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
+        const data = await res.json();
+        return data && typeof data === 'object' ? data : { ok: false, message: 'Phản hồi máy chủ không hợp lệ.' };
+      } catch (err) {
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) return { ok: false, offline: true, message: 'Mất mạng khi đang gửi.' };
+        try {
+          await fetch(api, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
+          return { ok: true, opaque: true, message: 'Đã gửi tới Sheets (không đọc được phản hồi xác nhận — Ba/Thầy kiểm tra trang bảng tính nhé).' };
+        } catch (e2) { return { ok: false, offline: true, message: 'Không kết nối được tới Google Sheets.' }; }
+      }
+    }
+
+    function enqueueAndSync(payload, manual) {
+      if (!getEffectiveApiUrl()) {
+        if (manual) showToast('Chưa gắn link /exec — thầy mở "Khu vực Ba / Thầy" để dán link Code_Toan5.gs nhé!', 'warn');
+        return;
+      }
+      if (!Array.isArray(state.syncQueue)) state.syncQueue = [];
+      state.syncQueue.push(payload);
+      if (state.syncQueue.length > 50) state.syncQueue = state.syncQueue.slice(-50);
+      saveState(); updateSyncBadgeUI(); flushSyncQueue(!manual);
+    }
+
+    async function flushSyncQueue(silent) {
+      const api = getEffectiveApiUrl();
+      if (!api || isFlushingQueue || !state.syncQueue || state.syncQueue.length === 0) return;
+      isFlushingQueue = true; updateSyncBadgeUI('⏳ Đang gửi...', 'warn');
+      let sentOk = 0, anyOpaque = false, lastMsg = '';
+      try {
+        while (state.syncQueue.length > 0) {
+          const res = await postRecordToGas(state.syncQueue[0]);
+          if (res && res.ok) {
+            state.syncQueue.shift(); sentOk++; if (res.opaque) anyOpaque = true;
+            lastMsg = res.message || 'Đã lưu về Google Sheets!'; saveState();
+          } else {
+            if (!silent) showToast((res && res.message) || 'Chưa gửi được — đã giữ trong hàng đợi.', 'warn');
+            break;
+          }
+        }
+        if (sentOk > 0) {
+          state.lastSyncText = anyOpaque ? ('Đã gửi ' + sentOk + ' lượt (kiểm tra trang Sheets).') : lastMsg;
+          saveState(); if (!silent) showToast(state.lastSyncText);
+        }
+      } finally {
+        isFlushingQueue = false; updateSyncBadgeUI();
+        if (state.activeTab === 'result') renderApp(true);
+      }
+    }
+
+    async function syncConfigFromSheets(showMsg) {
+      const api = getEffectiveApiUrl();
+      if (!api) { updateSyncBadgeUI(); return false; }
+      try {
+        const res = await fetch(api + '?action=getLesson', { method: 'GET', redirect: 'follow' });
+        const data = await res.json();
+        if (data && data.ok) {
+          if (data.config) {
+            if (data.config.dailyNote) state.serverNote = String(data.config.dailyNote);
+            if (data.config.parentName) state.serverParentName = String(data.config.parentName);
+          }
+          if (Array.isArray(data.classOptions) && data.classOptions.length > 0) classOptions = data.classOptions;
+          if (data.studentsByClass && typeof data.studentsByClass === 'object') studentsByClass = data.studentsByClass;
+          saveState(); updateSyncBadgeUI();
+          if (showMsg) showToast('Kết nối Google Sheets thành công!');
+          if (state.activeTab === 'catalog' || state.activeTab === 'result') renderApp(true);
+          return true;
+        }
+      } catch (e) {
+        updateSyncBadgeUI('○ Lỗi nối Sheets', 'warn');
+        if (showMsg) showToast('Không đọc được từ Sheets — kiểm tra mạng & quyền Anyone khi Deploy.', 'error');
+      }
+      return false;
+    }
+
+    function buildLessonSyncPayload(l) {
+      const p = ensureProgress(l.id), st = getLessonStats(l);
+      const ch = CHAPTERS.find(function (c) { return c.id === l.ch; });
+      const wrongList = [];
+      l.questions.forEach(function (q) { const a = p.answers[q.id]; if (a && a.checked && (Number(a.ratio) || 0) < 0.999) wrongList.push('Câu ' + q.num); });
+      const earnedPct = l.questions.length > 0
+        ? Math.round((l.questions.reduce(function (acc, q) { const a = p.answers[q.id]; return acc + (a && a.checked ? (Number(a.ratio) || 0) : 0); }, 0) / l.questions.length) * 100) / 10 : 0;
+      return {
+        action: 'saveResult', hoTen: (state.studentName || 'Con Ba Minh').trim(), lop: (state.studentClass || '5A').trim(),
+        lessonId: l.id, baiHoc: l.title, chuDe: VOLUME_LABEL + (ch ? (' • ' + ch.title) : ''),
+        loai: l.kind === 'review' ? 'Ôn tập chủ đề' : 'Luyện tập',
+        diemLanDau: (p.firstScore !== null && p.firstScore !== undefined) ? p.firstScore : earnedPct,
+        diemHienTai: earnedPct, soLanThu: Math.max(1, p.attempts || 1), thoiGianLamGiay: consumeElapsedSec(l.id),
+        soSao: st.stars, lyThuyetDaNho: st.memCount + '/' + st.totalTheory, cauCanOn: wrongList, thietBi: getDeviceLabel()
+      };
+    }
+
+    function sendCurrentLessonToSheets(manual) {
+      const l = getActiveLesson();
+      if (!l || l.kind === 'exam') { if (manual) showToast('Đề kiểm tra tự gửi ngay khi con bấm Nộp bài.', 'warn'); return; }
+      const p = ensureProgress(l.id); p.attempts = (p.attempts || 0) + 1; saveState();
+      enqueueAndSync(buildLessonSyncPayload(l), manual);
+    }
+
+    function maybeAutoSyncLesson() {
+      const l = getActiveLesson();
+      if (!l || l.kind === 'exam') return;
+      const p = ensureProgress(l.id), st = getLessonStats(l);
+      if (st.checkedCount === st.totalQ && st.totalQ > 0) {
+        if (p.firstScore === null || p.firstScore === undefined) {
+          p.firstScore = Math.round((l.questions.reduce(function (acc, q) { const a = p.answers[q.id]; return acc + (a && a.checked ? (Number(a.ratio) || 0) : 0); }, 0) / st.totalQ) * 100) / 10;
+        }
+        if (getEffectiveApiUrl() && !p.autoSyncedFull) {
+          p.autoSyncedFull = true; p.attempts = Math.max(1, p.attempts || 1); saveState();
+          enqueueAndSync(buildLessonSyncPayload(l), false);
+        }
+      }
+    }
+
+    /* =========================================================================
+       6. TIỆN ÍCH AN TOÀN, BỘ ĐỌC ĐÁP ÁN LỚP 5 & PHÂN LOẠI THÔNG TƯ 27
+       ========================================================================= */
+    function escapeHtml(s) {
+      return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    function shuffleArray(arr) {
+      const c = arr.slice();
+      for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = c[i]; c[i] = c[j]; c[j] = t; }
+      return c;
+    }
+    function parseGrade5Answer(raw) {
+      if (raw == null) return NaN;
+      let s = String(raw).trim().toLowerCase().replace(/[−–—]/g, '-');
+      if (!s) return NaN;
+      s = s.replace(/\s*(km²|km2|m²|m2|dm²|dm2|cm²|cm2|mm²|mm2|héc-ta|hec-ta|ha|tấn|tan|tạ|ta|yến|yen|kg|g|km|m|dm|cm|mm|giờ|gio|phút|phut|giây|giay|lít|lit|l|viên gạch|viên|vien|hộp|hop|bao|túi|tui|chai|bước|buoc|bạn|ban|cây|cay|con|quả|qua|cái|cai|số|so|hs|nghìn đồng|đồng|dong|đ|%)\s*$/i, '').trim();
+      /* Hỗ trợ hỗn số "a và b/c" */
+      const mix = s.match(/^(-?\d+)\s*(?:và|va)\s*(\d+)\s*\/\s*(\d+)$/);
+      if (mix) {
+        const w = Number(mix[1]), num = Number(mix[2]), den = Number(mix[3]);
+        return den === 0 ? NaN : (w < 0 ? w - num / den : w + num / den);
+      }
+      s = s.replace(/,/g, '.').replace(/\s+/g, '');
+      if (/^-?\d+(\.\d+)?\/-?\d+(\.\d+)?$/.test(s)) {
+        const parts = s.split('/'), den = Number(parts[1]);
+        return den === 0 ? NaN : Number(parts[0]) / den;
+      }
+      return /^-?\d+(\.\d+)?$/.test(s) ? Number(s) : NaN;
+    }
+    function classifyTT27(scoreInt) {
+      if (scoreInt >= 9) return 'Hoàn thành tốt (9–10)';
+      if (scoreInt >= 5) return 'Hoàn thành (5–8)';
+      return 'Chưa hoàn thành (1–4)';
+    }
+    function levelBadge(lv) {
+      if (lv === 'M1') return '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-50 text-sky-700">M1 • Nhận biết</span>';
+      if (lv === 'M2') return '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700">M2 • Kết nối</span>';
+      if (lv === 'M3') return '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800">M3 • Vận dụng</span>';
+      return '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-50 text-rose-700">M4 • ⭐ Điểm 9–10</span>';
+    }
+    let toastTimer = null;
+    function showToast(msg, tone) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.className = 'fixed sm:absolute top-16 left-4 right-4 z-50 px-3.5 py-2.5 rounded-2xl text-xs font-bold text-white shadow-xl text-center fade-in '
+        + (tone === 'error' ? 'bg-rose-600' : (tone === 'warn' ? 'bg-amber-600' : 'bg-honey-800'));
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { el.classList.add('hidden'); }, 2800);
+    }
+    function copyTextSafe(txt, okMsg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = txt; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '-9999px';
+        document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, txt.length);
+        const ok = document.execCommand('copy'); document.body.removeChild(ta);
+        showToast(ok ? okMsg : 'Hãy giữ tay chọn văn bản để sao chép nhé.', ok ? '' : 'warn');
+      } catch (e) { showToast('Không sao chép tự động được trên máy này.', 'warn'); }
+    }
+
+    /* =========================================================================
+       7. ĐỒNG HỒ ĐẾM GIỜ PHÒNG KIỂM TRA
+       ========================================================================= */
+    function stopExamTimer() {
+      if (examTimerInterval) { clearInterval(examTimerInterval); examTimerInterval = null; }
+      const b = document.getElementById('examTimerBadge');
+      if (b) { b.classList.add('hidden'); b.classList.remove('inline-flex'); }
+    }
+    function startExamTimer(minutes, examId) {
+      stopExamTimer();
+      examRemainingSec = Math.max(60, (minutes || 15) * 60);
+      const badge = document.getElementById('examTimerBadge');
+      const tick = function () {
+        if (state.activeTab !== 'exams' || state.activeLessonId !== examId || ensureProgress(examId).examSubmitted) { stopExamTimer(); return; }
+        const mm = String(Math.floor(examRemainingSec / 60)).padStart(2, '0');
+        const ss = String(examRemainingSec % 60).padStart(2, '0');
+        if (badge) { badge.textContent = '⏱ ' + mm + ':' + ss; badge.classList.remove('hidden'); badge.classList.add('inline-flex'); }
+        if (examRemainingSec <= 0) { stopExamTimer(); showToast('Hết giờ làm bài! Hệ thống tự chấm điểm.', 'warn'); submitExam(examId); return; }
+        examRemainingSec--;
+      };
+      tick(); examTimerInterval = setInterval(tick, 1000);
+    }
+
+    /* =========================================================================
+       8. ĐIỀU HƯỚNG & GIAO DIỆN CHUNG
+       ========================================================================= */
+    function updateChrome() {
+      const shell = document.getElementById('appShell');
+      if (shell) { shell.classList.remove('font-size-sm', 'font-size-md', 'font-size-lg'); shell.classList.add('font-size-' + (state.fontSize || 'md')); }
+      const l = getActiveLesson(), st = getLessonStats(l), t = getTotals();
+      document.getElementById('headerTitle').textContent = state.activeTab === 'catalog' ? 'Toán Mr.Minh — Tập 1' : l.shortTitle;
+      document.getElementById('headerSub').textContent = state.activeTab === 'catalog'
+        ? ('Chủ đề 1–6 • ' + t.modules + ' mô-đun • ' + t.questions + ' câu hỏi')
+        : (l.kind === 'exam' ? (l.durationMin + ' phút • ' + l.questions.length + ' câu • TT27') : (st.memCount + '/' + st.totalTheory + ' thẻ • ' + st.checkedCount + '/' + st.totalQ + ' câu'));
+      document.getElementById('headerStars').textContent = String(getTotalStars());
+      document.getElementById('headerStreak').textContent = '🔥 ' + ((state.streak && state.streak.count) || 1) + ' ngày';
+      document.getElementById('headerProgressLabel').textContent = 'Tiến độ ' + l.num + ': ' + st.pct + '%';
+      document.getElementById('headerProgressBar').style.width = st.pct + '%';
+      document.getElementById('headerLessonShort').textContent = l.num;
+      updateSyncBadgeUI();
+
+      ['catalog', 'theory', 'practice', 'exams', 'result'].forEach(function (tab) {
+        const btn = document.getElementById('nav-' + tab);
+        if (!btn) return;
+        btn.className = state.activeTab === tab
+          ? 'nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-[10px] font-extrabold whitespace-nowrap bg-honey-50 text-honey-800 shadow-inner transition'
+          : 'nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-[10px] font-semibold whitespace-nowrap text-slate-500 hover:bg-slate-50 transition';
+      });
+    }
+
+    function renderApp(skipScroll) {
+      updateChrome();
+      const root = document.getElementById('mainContent');
+      if (!root) return;
+      if (state.activeTab === 'catalog') root.innerHTML = renderCatalog();
+      else if (state.activeTab === 'theory') root.innerHTML = renderTheory();
+      else if (state.activeTab === 'practice') root.innerHTML = renderPractice();
+      else if (state.activeTab === 'exams') root.innerHTML = renderExamRoom();
+      else root.innerHTML = renderResult();
+      if (!skipScroll) root.scrollTop = 0;
+    }
+
+    function switchTab(tab) {
+      if (tab !== 'exams') stopExamTimer();
+      state.activeTab = tab; saveState(); renderApp(false);
+    }
+    function cycleFontSize() {
+      const order = ['sm', 'md', 'lg'];
+      state.fontSize = order[(order.indexOf(state.fontSize || 'md') + 1) % 3];
+      saveState(); updateChrome(); showToast({ sm: 'Cỡ chữ nhỏ gọn', md: 'Cỡ chữ chuẩn', lg: 'Cỡ chữ to dễ đọc' }[state.fontSize]);
+    }
+    function openModule(id, goTab) {
+      const m = LESSONS.find(function (x) { return x.id === id; });
+      if (!m) return;
+      state.activeLessonId = id; state.activeTheoryIndex = 0; state.practiceFilter = 'all';
+      if (m.kind === 'exam') {
+        state.activeTab = 'exams';
+        const p = ensureProgress(id);
+        p.examSubmitted = false; p.examDraft = {}; p.shuffledOpts = {};
+        markModuleStart(id);
+        m.questions.forEach(function (q) { if (q.type === 'mcq') p.shuffledOpts[q.id] = shuffleArray(q.options); });
+        saveState(); renderApp(false); startExamTimer(m.durationMin, m.id);
+      } else {
+        stopExamTimer(); state.activeTab = goTab || 'theory'; markModuleStart(id); saveState(); renderApp(false);
+      }
+    }
+
+    /* =========================================================================
+       9. TAB 1: MỤC LỤC CHỦ ĐỀ 1–6
+       ========================================================================= */
+    function toggleCh(id) { state.expandedChapters[id] = !state.expandedChapters[id]; saveState(); renderApp(true); }
+    let searchTimer = null;
+    function onSearch(v) {
+      state.catalogSearch = v; clearTimeout(searchTimer);
+      searchTimer = setTimeout(function () {
+        saveState();
+        const box = document.getElementById('catList');
+        if (box) box.innerHTML = buildCatalogHtml();
+      }, 140);
+    }
+    function buildCatalogHtml() {
+      const q = (state.catalogSearch || '').trim().toLowerCase();
+      let html = '';
+      CHAPTERS.forEach(function (ch) {
+        const mods = LESSONS.filter(function (l) {
+          return l.ch === ch.id && (!q || (l.title + ' ' + l.shortTitle + ' ' + l.desc).toLowerCase().indexOf(q) !== -1);
+        });
+        if (!mods.length) return;
+        const exp = q ? true : !!state.expandedChapters[ch.id];
+        html += '<div class="rounded-2xl bg-white border border-slate-200 shadow-sm overflow-hidden">'
+          + '<button type="button" onclick="toggleCh(\'' + ch.id + '\')" class="w-full px-3.5 py-3 flex items-center justify-between gap-2 text-left hover:bg-amber-50/40 transition">'
+          + '<div class="min-w-0"><div class="text-[13px] font-extrabold text-slate-900 leading-snug">' + escapeHtml(ch.title) + '</div>'
+          + '<div class="text-[11px] text-slate-500 mt-0.5">' + escapeHtml(ch.sub) + '</div></div>'
+          + '<span class="text-xs font-bold text-slate-400 shrink-0">' + (exp ? '▲' : '▼') + '</span></button>';
+        if (exp) {
+          html += '<div class="divide-y divide-slate-100 border-t border-slate-100">' + mods.map(function (m) {
+            const st = getLessonStats(m);
+            const badgeCls = m.kind === 'exam' ? 'bg-rose-100 text-rose-800' : (m.kind === 'review' ? 'bg-indigo-100 text-indigo-800' : 'bg-honey-100 text-honey-800');
+            return '<button type="button" onclick="openModule(\'' + m.id + '\')" class="w-full px-3.5 py-2.5 flex items-center gap-2.5 text-left hover:bg-slate-50 transition">'
+              + '<div class="px-2 py-1.5 rounded-xl text-[10px] font-black shrink-0 min-w-[54px] text-center ' + badgeCls + '">' + escapeHtml(m.num) + '</div>'
+              + '<div class="min-w-0 flex-1"><div class="text-[12.5px] font-extrabold text-slate-800 truncate">' + escapeHtml(m.shortTitle) + '</div>'
+              + '<div class="text-[10.5px] text-slate-500 truncate">' + escapeHtml(m.desc) + '</div>'
+              + '<div class="mt-1 flex items-center gap-2"><div class="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full rounded-full ' + (m.kind === 'exam' ? 'bg-rose-500' : 'bg-honey-600') + '" style="width:' + st.pct + '%"></div></div>'
+              + '<span class="text-[10px] font-bold text-slate-500 shrink-0">' + st.pct + '% • ⭐' + st.stars + '</span></div></div></button>';
+          }).join('') + '</div>';
+        }
+        html += '</div>';
+      });
+      return html || '<div class="p-6 text-center text-xs text-slate-500 bg-white rounded-2xl border border-dashed">Không tìm thấy bài phù hợp.</div>';
+    }
+    function renderCatalog() {
+      const t = getTotals();
+      return '<div class="space-y-3 fade-in">'
+        + '<div class="rounded-2xl bg-gradient-to-br from-honey-50 to-orange-50 border border-amber-200 p-3.5 shadow-sm">'
+        + '<div class="text-[10px] font-extrabold uppercase tracking-wider text-honey-800">🌟 TOÁN MR.MINH • KẾT NỐI TRI THỨC • TỰ HỌC • VƯƠN XA</div>'
+        + (state.serverNote ? '<div class="mt-1.5 px-2.5 py-1.5 rounded-xl bg-white/80 border border-amber-200 text-[11.5px] font-semibold text-amber-900">📢 <b>' + escapeHtml(state.serverParentName || 'Ba / Thầy') + ':</b> ' + escapeHtml(state.serverNote) + '</div>' : '')
+        + '<p class="mt-1 text-[12.5px] font-medium text-amber-950 leading-relaxed">Bản sạch <b>Tập 1 (Học kì 1)</b> gồm trọn bộ <b>6/6 Chủ đề (Bài 1 → Bài 35)</b>, bài Ôn tập chủ đề và <b>12 Đề kiểm tra</b> chấm điểm nguyên Thông tư 27.</p>'
+        + '<div class="mt-2.5 grid grid-cols-3 gap-1.5 text-center text-[10.5px]">'
+        + '<div class="rounded-xl bg-white/90 border border-amber-200 py-1.5"><b class="block text-sm text-honey-800">' + t.lessons + '</b>Bài &amp; ÔT</div>'
+        + '<div class="rounded-xl bg-white/90 border border-amber-200 py-1.5"><b class="block text-sm text-rose-700">' + t.tests + '</b>Đề KT</div>'
+        + '<div class="rounded-xl bg-white/90 border border-amber-200 py-1.5"><b class="block text-sm text-emerald-700">' + t.questions + '</b>Câu hỏi</div></div></div>'
+        + '<input type="search" value="' + escapeHtml(state.catalogSearch) + '" oninput="onSearch(this.value)" placeholder="🔍 Tìm bài (vd: phân số, ha, làm tròn, hình thang, HK 1...)" class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 shadow-sm" />'
+        + '<div id="catList" class="space-y-2.5">' + buildCatalogHtml() + '</div></div>';
+    }
+
+    /* =========================================================================
+       10. TAB 2: LÝ THUYẾT & TAB 3: LUYỆN TẬP 6 DẠNG
+       ========================================================================= */
+    function selectTheory(i) { state.activeTheoryIndex = i; saveState(); renderApp(true); }
+    function toggleMem(cid) {
+      const p = ensureProgress(getActiveLesson().id); p.memorized[cid] = !p.memorized[cid];
+      saveState(); showToast(p.memorized[cid] ? 'Giỏi lắm! +1 ⭐ ghi nhớ' : 'Đã bỏ đánh dấu'); renderApp(true);
+    }
+    function renderTheory() {
+      const l = getActiveLesson();
+      if (l.kind === 'exam') return '<div class="rounded-2xl bg-amber-50 border border-amber-200 p-5 text-center space-y-2"><div class="text-sm font-extrabold text-amber-900">Đây là Đề kiểm tra!</div><button type="button" onclick="switchTab(\'exams\')" class="px-4 py-2 rounded-xl bg-honey-700 text-white text-xs font-extrabold">Vào phòng kiểm tra →</button></div>';
+      const p = ensureProgress(l.id), idx = Math.min(Math.max(0, state.activeTheoryIndex || 0), l.theory.length - 1), c = l.theory[idx], mem = !!p.memorized[c.id];
+      const pills = l.theory.map(function (t, i) {
+        return '<button type="button" onclick="selectTheory(' + i + ')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border ' + (i === idx ? 'bg-honey-700 text-white border-honey-700' : (p.memorized[t.id] ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-white text-slate-600 border-slate-200')) + '">' + (p.memorized[t.id] ? '✓ ' : '') + escapeHtml(t.shortTitle) + '</button>';
+      }).join('');
+      return '<div class="space-y-3 fade-in">'
+        + '<div class="flex items-center justify-between"><button type="button" onclick="switchTab(\'catalog\')" class="text-xs font-bold text-honey-700">← Mục lục</button><span class="text-[11px] font-bold text-slate-500">' + l.theory.length + ' thẻ kiến thức</span></div>'
+        + '<div class="rounded-2xl bg-white border border-slate-200 p-3.5"><h2 class="text-[15px] font-extrabold text-honey-900">' + escapeHtml(l.title) + '</h2><p class="text-xs text-slate-500 mt-0.5">' + escapeHtml(l.desc) + '</p></div>'
+        + '<div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">' + pills + '</div>'
+        + '<article class="rounded-3xl bg-white border-2 ' + (mem ? 'border-emerald-300' : 'border-amber-200') + ' p-4 shadow-md space-y-3">'
+        + '<div class="flex justify-between items-center"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-honey-50 text-honey-800">' + escapeHtml(c.badge) + '</span>' + (mem ? '<span class="text-xs font-extrabold text-emerald-700">✓ Đã nhớ</span>' : '') + '</div>'
+        + '<h3 class="text-base font-extrabold text-slate-900">' + c.title + '</h3>'
+        + '<div class="prose-body text-slate-700">' + c.summary + '</div>'
+        + (c.svgHtml ? '<div class="flex justify-center py-1">' + c.svgHtml + '</div>' : '')
+        + (c.tip ? '<div class="rounded-2xl bg-emerald-50 border border-emerald-200 px-3 py-2 text-xs text-emerald-950"><b>💡 Mẹo nhớ:</b> ' + c.tip + '</div>' : '')
+        + (c.trap ? '<div class="rounded-2xl bg-rose-50 border border-rose-200 px-3 py-2 text-xs text-rose-950"><b>⚠ Bẫy hay sai:</b> ' + c.trap + '</div>' : '')
+        + '<button type="button" onclick="toggleMem(\'' + c.id + '\')" class="w-full py-3 rounded-2xl text-sm font-extrabold text-white ' + (mem ? 'bg-emerald-600' : 'bg-honey-700') + '">' + (mem ? '✓ Con đã nhớ thẻ này (chạm bỏ)' : '☆ Đánh dấu con đã hiểu & nhớ thẻ này') + '</button></article>'
+        + '<button type="button" onclick="switchTab(\'practice\')" class="w-full py-3 rounded-2xl bg-amber-500 text-white text-xs font-extrabold">Sang tab Luyện tập (' + l.questions.length + ' câu) →</button></div>';
+    }
+
+    function getQAns(qid) {
+      const p = ensureProgress(getActiveLesson().id);
+      if (!p.answers[qid]) p.answers[qid] = { checked: false, ratio: 0, showHint: false, showHint2: false };
+      return p.answers[qid];
+    }
+    function rerenderCard(qid) {
+      const l = getActiveLesson(), q = l.questions.find(function (x) { return x.id === qid; });
+      const el = document.getElementById('qcard-' + qid);
+      if (!q || !el) { renderApp(true); return; }
+      el.outerHTML = buildPracticeCard(q);
+      updateChrome();
+      maybeAutoSyncLesson();
+    }
+    function setFilter(f) { state.practiceFilter = f; saveState(); renderApp(true); }
+    function toggleHint(qid, step) {
+      const a = getQAns(qid);
+      if (step === 2) a.showHint2 = !a.showHint2; else a.showHint = !a.showHint;
+      saveState(); rerenderCard(qid);
+    }
+    function resetQ(qid) { const p = ensureProgress(getActiveLesson().id); p.answers[qid] = { checked: false, ratio: 0, showHint: false, showHint2: false }; saveState(); rerenderCard(qid); }
+    function pickMcq(qid, k) { const a = getQAns(qid); if (a.checked) return; a.selected = k; saveState(); rerenderCard(qid); }
+    function checkMcq(qid) {
+      const q = getActiveLesson().questions.find(function (x) { return x.id === qid; }), a = getQAns(qid);
+      if (!a.selected) { showToast('Con chọn 1 đáp án A, B, C hoặc D nhé!', 'warn'); return; }
+      a.checked = true; a.ratio = a.selected === q.correct ? 1 : 0; saveState(); rerenderCard(qid);
+    }
+    function pickCmp(qid, v) { const a = getQAns(qid); if (a.checked) return; a.selected = v; saveState(); rerenderCard(qid); }
+    function checkCmp(qid) {
+      const q = getActiveLesson().questions.find(function (x) { return x.id === qid; }), a = getQAns(qid);
+      if (!a.selected) { showToast('Con chọn dấu <, = hoặc > nhé!', 'warn'); return; }
+      a.checked = true; a.ratio = a.selected === q.correct ? 1 : 0; saveState(); rerenderCard(qid);
+    }
+    function updShort(qid, v) { getQAns(qid).text = v; saveState(); }
+    function checkShort(qid) {
+      const q = getActiveLesson().questions.find(function (x) { return x.id === qid; }), a = getQAns(qid);
+      const n = parseGrade5Answer(a.text);
+      if (isNaN(n)) { showToast('Con nhập số hợp lệ (vd: 3,4 hoặc 120) nhé!', 'warn'); return; }
+      a.checked = true; a.ratio = Math.abs(n - Number(q.correctValue)) <= (q.tol || 0.005) ? 1 : 0; saveState(); rerenderCard(qid);
+    }
+    function pickTf(qid, k, v) { const a = getQAns(qid); if (a.checked) return; if (!a.picks) a.picks = {}; a.picks[k] = v; saveState(); rerenderCard(qid); }
+    function checkTf(qid) {
+      const q = getActiveLesson().questions.find(function (x) { return x.id === qid; }), a = getQAns(qid), p = a.picks || {};
+      if (q.statements.some(function (s) { return typeof p[s.key] !== 'boolean'; })) { showToast('Con chọn Đúng hoặc Sai đủ 4 ý nhé!', 'warn'); return; }
+      let ok = 0; q.statements.forEach(function (s) { if (p[s.key] === s.correct) ok++; });
+      a.checked = true; a.okCount = ok; a.ratio = ok / q.statements.length; saveState(); rerenderCard(qid);
+    }
+    function ensureMatchOrder(q, a) {
+      if (!Array.isArray(a.rightOrder) || a.rightOrder.length !== q.pairs.length) a.rightOrder = shuffleArray(q.pairs.map(function (p) { return p.id; }));
+      if (!a.matches) a.matches = {};
+    }
+    function tapLeft(qid, lid) { const a = getQAns(qid); if (a.checked) return; a.activeLeft = a.activeLeft === lid ? null : lid; saveState(); rerenderCard(qid); }
+    function tapRight(qid, rid) {
+      const a = getQAns(qid); if (a.checked) return;
+      if (!a.activeLeft) { showToast('Chạm 1 ô Cột trái trước nhé!', 'warn'); return; }
+      if (!a.matches) a.matches = {};
+      Object.keys(a.matches).forEach(function (k) { if (a.matches[k] === rid) delete a.matches[k]; });
+      a.matches[a.activeLeft] = rid; a.activeLeft = null; saveState(); rerenderCard(qid);
+    }
+    function checkMatch(qid) {
+      const q = getActiveLesson().questions.find(function (x) { return x.id === qid; }), a = getQAns(qid), m = a.matches || {};
+      if (Object.keys(m).length < q.pairs.length) { showToast('Con nối đủ cả 4 cặp nhé!', 'warn'); return; }
+      let ok = 0; q.pairs.forEach(function (p) { if (m[p.id] === p.id) ok++; });
+      a.checked = true; a.okCount = ok; a.ratio = ok / q.pairs.length; saveState(); rerenderCard(qid);
+    }
+    function markOpenSelf(qid, ok) { const a = getQAns(qid); a.checked = true; a.ratio = ok ? 1 : 0.5; saveState(); rerenderCard(qid); }
+
+    function buildPracticeCard(q) {
+      const a = getQAns(q.id);
+      const status = a.checked ? (a.ratio >= 0.999 ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800">✓ Đúng</span>' : (a.ratio > 0 ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800">Đúng 1 phần</span>' : '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-100 text-rose-800">Chưa đúng</span>')) : '';
+      let body = '', act = '', fb = '';
+
+      if (q.type === 'mcq') {
+        body = '<div class="space-y-1.5">' + q.options.map(function (op) {
+          const pk = a.selected === op.key;
+          let cls = 'bg-slate-50 border-slate-200';
+          if (a.checked) cls = op.key === q.correct ? 'bg-emerald-50 border-emerald-500 font-bold text-emerald-950' : (pk ? 'bg-rose-50 border-rose-400 text-rose-900' : 'opacity-60 border-slate-200');
+          else if (pk) cls = 'bg-honey-50 border-honey-600 font-bold ring-1 ring-amber-400';
+          return '<button type="button" onclick="pickMcq(\'' + q.id + '\',\'' + op.key + '\')" class="w-full p-2.5 rounded-2xl border text-left flex items-center gap-2 text-[13px] ' + cls + '"><span class="w-6 h-6 rounded-lg shrink-0 flex items-center justify-center text-xs font-extrabold bg-white border">' + op.key + '</span><span>' + op.text + '</span></button>';
+        }).join('') + '</div>';
+        act = !a.checked ? '<button type="button" onclick="checkMcq(\'' + q.id + '\')" class="flex-1 py-2.5 rounded-xl bg-honey-700 text-white text-xs font-extrabold">Kiểm tra</button>' : '<button type="button" onclick="resetQ(\'' + q.id + '\')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold">↺ Làm lại</button>';
+        if (a.checked) fb = '<div class="rounded-2xl p-2.5 text-xs ' + (a.ratio >= 0.999 ? 'bg-emerald-50 border border-emerald-200 text-emerald-950' : 'bg-rose-50 border border-rose-200 text-rose-950') + '"><b>Giải thích:</b> ' + q.solution + '</div>';
+      } else if (q.type === 'cmp') {
+        body = '<div class="flex items-center justify-center gap-2 p-2.5 rounded-2xl bg-slate-50 border border-slate-200 font-bold text-sm"><span class="flex-1 text-right">' + q.leftExpr + '</span><span class="w-9 h-9 rounded-xl bg-white border-2 border-amber-400 flex items-center justify-center text-honey-800 font-black">' + escapeHtml(a.selected || '?') + '</span><span class="flex-1 text-left">' + q.rightExpr + '</span></div>'
+          + '<div class="grid grid-cols-3 gap-2">' + ['<', '=', '>'].map(function (sym) {
+            const pk = a.selected === sym;
+            return '<button type="button" onclick="pickCmp(\'' + q.id + '\',\'' + sym + '\')" class="py-2 rounded-xl border text-base font-black ' + (pk ? 'bg-honey-700 text-white border-honey-700' : 'bg-white text-slate-700 border-slate-200') + '">' + escapeHtml(sym) + '</button>';
+          }).join('') + '</div>';
+        act = !a.checked ? '<button type="button" onclick="checkCmp(\'' + q.id + '\')" class="flex-1 py-2.5 rounded-xl bg-honey-700 text-white text-xs font-extrabold">Kiểm tra dấu</button>' : '<button type="button" onclick="resetQ(\'' + q.id + '\')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold">↺ Làm lại</button>';
+        if (a.checked) fb = '<div class="rounded-2xl p-2.5 text-xs ' + (a.ratio >= 0.999 ? 'bg-emerald-50 border border-emerald-200 text-emerald-950' : 'bg-rose-50 border border-rose-200 text-rose-950') + '"><b>Đáp án đúng: ' + escapeHtml(q.correct) + '.</b> ' + q.solution + '</div>';
+      } else if (q.type === 'short') {
+        body = '<input type="text" inputmode="text" ' + (a.checked ? 'disabled' : '') + ' value="' + escapeHtml(a.text || '') + '" oninput="updShort(\'' + q.id + '\',this.value)" placeholder="' + escapeHtml(q.placeholder) + '" class="w-full px-3.5 py-3 rounded-2xl border text-sm font-bold ' + (a.checked ? (a.ratio >= 0.999 ? 'bg-emerald-50 border-emerald-400' : 'bg-rose-50 border-rose-400') : 'bg-slate-50 border-slate-300') + '" />';
+        act = !a.checked ? '<button type="button" onclick="checkShort(\'' + q.id + '\')" class="flex-1 py-2.5 rounded-xl bg-honey-700 text-white text-xs font-extrabold">Kiểm tra số</button>' : '<button type="button" onclick="resetQ(\'' + q.id + '\')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold">↺ Làm lại</button>';
+        if (a.checked) fb = '<div class="rounded-2xl p-2.5 text-xs ' + (a.ratio >= 0.999 ? 'bg-emerald-50 border border-emerald-200 text-emerald-950' : 'bg-rose-50 border border-rose-200 text-rose-950') + '"><b>Đáp số chuẩn: ' + String(q.correctValue).replace('.', ',') + '.</b> ' + q.solution + '</div>';
+      } else if (q.type === 'tf') {
+        const p = a.picks || {};
+        body = '<div class="space-y-1.5">' + q.statements.map(function (st) {
+          const val = p[st.key], ok = a.checked && val === st.correct, bad = a.checked && val !== st.correct;
+          return '<div class="p-2.5 rounded-2xl border ' + (ok ? 'bg-emerald-50 border-emerald-300' : (bad ? 'bg-rose-50 border-rose-300' : 'bg-slate-50 border-slate-200')) + ' space-y-1.5"><div class="text-[12.5px]"><b>' + st.key + ')</b> ' + st.text + '</div><div class="grid grid-cols-2 gap-1.5"><button type="button" onclick="pickTf(\'' + q.id + '\',\'' + st.key + '\',true)" class="py-1.5 rounded-xl text-xs font-bold border ' + (val === true ? 'bg-honey-700 text-white border-honey-700' : 'bg-white border-slate-200') + '">Đúng</button><button type="button" onclick="pickTf(\'' + q.id + '\',\'' + st.key + '\',false)" class="py-1.5 rounded-xl text-xs font-bold border ' + (val === false ? 'bg-rose-600 text-white border-rose-600' : 'bg-white border-slate-200') + '">Sai</button></div>' + (a.checked ? '<div class="text-[11px] font-medium"><b>' + (ok ? '✓ Chuẩn:' : '✕ ' + (st.correct ? 'Đúng' : 'Sai') + ':') + '</b> ' + st.explain + '</div>' : '') + '</div>';
+        }).join('') + '</div>';
+        act = !a.checked ? '<button type="button" onclick="checkTf(\'' + q.id + '\')" class="flex-1 py-2.5 rounded-xl bg-honey-700 text-white text-xs font-extrabold">Chấm 4 ý</button>' : '<button type="button" onclick="resetQ(\'' + q.id + '\')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold">↺ Làm lại</button>';
+      } else if (q.type === 'match') {
+        ensureMatchOrder(q, a);
+        const m = a.matches || {}, idxMap = {}, rev = {};
+        q.pairs.forEach(function (p, i) { idxMap[p.id] = i; });
+        Object.keys(m).forEach(function (k) { rev[m[k]] = k; });
+        body = '<div class="grid grid-cols-2 gap-2 text-xs"><div class="space-y-1.5">' + q.pairs.map(function (p, i) {
+          let cls = 'bg-slate-50 border-slate-200';
+          if (a.checked) cls = m[p.id] === p.id ? 'bg-emerald-50 border-emerald-500' : 'bg-rose-50 border-rose-400';
+          else if (a.activeLeft === p.id) cls = 'bg-honey-700 text-white border-honey-800';
+          else if (m[p.id]) cls = 'pair-c' + (i % 4) + ' border-2 font-bold';
+          return '<button type="button" onclick="tapLeft(\'' + q.id + '\',\'' + p.id + '\')" class="w-full p-2.5 rounded-xl border text-left min-h-[46px] ' + cls + '">#' + (i + 1) + ' ' + p.left + '</button>';
+        }).join('') + '</div><div class="space-y-1.5">' + a.rightOrder.map(function (rid) {
+          const p = q.pairs.find(function (x) { return x.id === rid; }), lk = rev[rid];
+          let cls = 'bg-white border-slate-200';
+          if (a.checked) cls = lk === rid ? 'bg-emerald-50 border-emerald-500' : 'bg-rose-50 border-rose-400';
+          else if (lk) cls = 'pair-c' + (idxMap[lk] % 4) + ' border-2 font-bold';
+          return '<button type="button" onclick="tapRight(\'' + q.id + '\',\'' + rid + '\')" class="w-full p-2.5 rounded-xl border text-left min-h-[46px] ' + cls + '">' + (lk ? ('(' + (idxMap[lk] + 1) + ') ') : '') + p.right + '</button>';
+        }).join('') + '</div></div>';
+        act = !a.checked ? '<button type="button" onclick="checkMatch(\'' + q.id + '\')" class="flex-1 py-2.5 rounded-xl bg-honey-700 text-white text-xs font-extrabold">Chấm nối cặp</button>' : '<button type="button" onclick="resetQ(\'' + q.id + '\')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold">↺ Nối lại</button>';
+      } else if (q.type === 'open') {
+        body = '<textarea rows="2" oninput="updShort(\'' + q.id + '\',this.value)" placeholder="Con nháp lời giải tại đây rồi đối chiếu bài giải chuẩn..." class="w-full p-3 rounded-2xl border border-slate-300 bg-slate-50 text-xs">' + escapeHtml(a.text || '') + '</textarea>';
+        act = '<button type="button" onclick="markOpenSelf(\'' + q.id + '\',true)" class="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">✓ Con làm đúng</button><button type="button" onclick="markOpenSelf(\'' + q.id + '\',false)" class="flex-1 py-2.5 rounded-xl bg-amber-500 text-white text-xs font-extrabold">Xem giải &amp; ôn thêm</button>';
+        if (a.checked || a.showHint2) fb = '<div class="rounded-2xl p-3 bg-indigo-50 border border-indigo-200 text-xs text-indigo-950 leading-relaxed"><b>Lời giải chuẩn:</b> ' + q.solution + '</div>';
+      }
+
+      return '<article id="qcard-' + q.id + '" class="rounded-3xl bg-white border border-slate-200 shadow-sm p-3.5 space-y-2.5">'
+        + '<div class="flex items-center justify-between gap-2 flex-wrap"><div class="flex items-center gap-1.5"><span class="px-2 py-0.5 rounded-lg bg-honey-700 text-white text-[11px] font-extrabold">Câu ' + q.num + '</span><span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold">' + q.typeLabel + '</span>' + levelBadge(q.level) + '</div>' + status + '</div>'
+        + '<div class="prose-body text-slate-900 font-medium">' + q.prompt + '</div>' + body
+        + (a.showHint && q.hint ? '<div class="rounded-2xl bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-950"><b>💡 Gợi ý 1:</b> ' + q.hint + '</div>' : '')
+        + (a.showHint2 && q.hint2 ? '<div class="rounded-2xl bg-sky-50 border border-sky-200 px-3 py-2 text-xs text-sky-950"><b>💡 Gợi ý 2:</b> ' + q.hint2 + '</div>' : '')
+        + fb + '<div class="flex items-center gap-1.5">'
+        + (q.hint ? '<button type="button" onclick="toggleHint(\'' + q.id + '\',1)" class="px-2.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold">💡 Gợi ý</button>' : '')
+        + (q.hint2 ? '<button type="button" onclick="toggleHint(\'' + q.id + '\',2)" class="px-2.5 py-2 rounded-xl bg-sky-50 border border-sky-200 text-sky-900 text-xs font-bold">Gợi ý 2</button>' : '')
+        + act + '</div></article>';
+    }
+
+    function renderPractice() {
+      const l = getActiveLesson();
+      if (l.kind === 'exam') return '<div class="rounded-2xl bg-amber-50 border border-amber-200 p-5 text-center space-y-2"><div class="text-sm font-extrabold text-amber-900">Đây là Đề kiểm tra!</div><button type="button" onclick="switchTab(\'exams\')" class="px-4 py-2 rounded-xl bg-honey-700 text-white text-xs font-extrabold">Vào phòng kiểm tra →</button></div>';
+      const f = state.practiceFilter || 'all';
+      const list = l.questions.filter(function (q) { return f === 'all' || q.level === f; });
+      const chips = ['all', 'M1', 'M2', 'M3', 'M4'].map(function (k) {
+        return '<button type="button" onclick="setFilter(\'' + k + '\')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border ' + (f === k ? 'bg-honey-700 text-white border-honey-700' : 'bg-white text-slate-600 border-slate-200') + '">' + (k === 'all' ? 'Tất cả (' + l.questions.length + ')' : k) + '</button>';
+      }).join('');
+      return '<div class="space-y-3 fade-in"><div class="flex justify-between items-center"><button type="button" onclick="switchTab(\'theory\')" class="text-xs font-bold text-honey-700">← Lý thuyết</button><button type="button" onclick="switchTab(\'result\')" class="text-xs font-bold text-emerald-700">Xem sao →</button></div>'
+        + '<div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">' + chips + '</div>'
+        + '<div class="space-y-3">' + list.map(buildPracticeCard).join('') + '</div>'
+        + '<button type="button" onclick="sendCurrentLessonToSheets(true)" class="w-full py-3 rounded-2xl bg-gradient-to-r from-honey-700 to-amber-500 text-white text-xs font-extrabold shadow-sm">📤 Gửi kết quả bài này về Google Sheets</button></div>';
+    }
+
+    /* =========================================================================
+       11. TAB 4: PHÒNG KIỂM TRA (ĐẾM NGƯỢC, KHÓA GỢI Ý, CHẤM ĐIỂM NGUYÊN TT27)
+       ========================================================================= */
+    function updExamDraft(examId, qid, val) {
+      const p = ensureProgress(examId); if (p.examSubmitted) return;
+      p.examDraft[qid] = val; saveState();
+      if (event && event.target && event.target.tagName === 'BUTTON') renderApp(true);
+    }
+    function submitExam(examId) {
+      const m = LESSONS.find(function (x) { return x.id === examId; });
+      if (!m) return;
+      stopExamTimer();
+      const p = ensureProgress(examId), draft = p.examDraft || {};
+      let correctPoints = 0; const wrongReviewSet = {};
+      m.questions.forEach(function (q) {
+        const ans = draft[q.id]; let rightThis = false;
+        if (q.type === 'mcq' || q.type === 'cmp') { if (ans === q.correct) { correctPoints += 1; rightThis = true; } }
+        else if (q.type === 'short') { const n = parseGrade5Answer(ans); if (!isNaN(n) && Math.abs(n - Number(q.correctValue)) <= (q.tol || 0.005)) { correctPoints += 1; rightThis = true; } }
+        else if (q.type === 'open') { if (String(ans || '').trim().length >= 1) correctPoints += 0.5; rightThis = true; }
+        if (!rightThis) wrongReviewSet[q.reviewId || (m.num + ' C' + q.num)] = true;
+      });
+      const scoreInt = Math.max(1, Math.min(10, Math.round((correctPoints / (m.questions.length || 1)) * 10)));
+      const elapsedSec = consumeElapsedSec(examId);
+      p.examSubmitted = true; p.examScore = scoreInt; p.examCorrect = Math.round(correctPoints * 10) / 10;
+      state.examHistory.unshift({ date: todayKey(), id: m.id, num: m.num, title: m.title, score: scoreInt, level: classifyTT27(scoreInt), right: p.examCorrect, total: m.questions.length });
+      if (state.examHistory.length > 30) state.examHistory = state.examHistory.slice(0, 30);
+      saveState();
+
+      if (getEffectiveApiUrl()) {
+        enqueueAndSync({
+          action: 'saveExam', hoTen: (state.studentName || 'Con Ba Minh').trim(), lop: (state.studentClass || '5A').trim(),
+          maDe: m.id, tenDe: VOLUME_LABEL + ' • ' + m.title, diemNguyenTT27: scoreInt, soCauDung: p.examCorrect,
+          tongSoCau: m.questions.length, mucDatTT27: classifyTT27(scoreInt), thoiGianLamGiay: elapsedSec,
+          baiCanOnBu: Object.keys(wrongReviewSet), thietBi: getDeviceLabel()
+        }, false);
+      }
+      showToast('Đã chấm điểm TT27: ' + scoreInt + '/10 — ' + classifyTT27(scoreInt) + (getEffectiveApiUrl() ? ' (đang đồng bộ Sheets...)' : ''));
+      renderApp(false);
+    }
+
+    function renderExamRoom() {
+      const l = getActiveLesson();
+      if (l.kind !== 'exam') {
+        const exams = LESSONS.filter(function (x) { return x.kind === 'exam'; });
+        return '<div class="space-y-2.5 fade-in"><div class="rounded-2xl bg-rose-50 border border-rose-200 p-3 text-xs text-rose-900"><b>Phòng kiểm tra Tập 1 (Thông tư 27):</b> Đủ 10 đề TX (1A–5B) và 2 đề thi cuối Học kì 1 (40 phút).</div>'
+          + exams.map(function (ex) {
+            const p = ensureProgress(ex.id);
+            return '<button type="button" onclick="openModule(\'' + ex.id + '\',\'exams\')" class="w-full p-3 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-center justify-between text-left"><div><div class="text-sm font-extrabold text-slate-900">' + escapeHtml(ex.num) + ' — ' + escapeHtml(ex.examLevel) + '</div><div class="text-[11px] text-slate-500">' + ex.durationMin + ' phút • ' + ex.questions.length + ' câu</div></div>'
+              + '<span class="px-2.5 py-1 rounded-xl text-xs font-extrabold ' + (p.examSubmitted ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800') + '">' + (p.examSubmitted ? (p.examScore + '/10') : 'Bắt đầu →') + '</span></button>';
+          }).join('') + '</div>';
+      }
+      const p = ensureProgress(l.id), draft = p.examDraft || {}, sub = !!p.examSubmitted;
+      const qsHtml = l.questions.map(function (q) {
+        const ans = draft[q.id]; let body = '', fb = '';
+        if (q.type === 'mcq') {
+          const opts = (p.shuffledOpts && p.shuffledOpts[q.id]) ? p.shuffledOpts[q.id] : q.options;
+          body = '<div class="space-y-1.5">' + opts.map(function (op) {
+            const pk = ans === op.key;
+            let cls = pk ? 'bg-honey-50 border-honey-600 font-bold' : 'bg-slate-50 border-slate-200';
+            if (sub) cls = op.key === q.correct ? 'bg-emerald-50 border-emerald-500 font-bold' : (pk ? 'bg-rose-50 border-rose-400' : 'opacity-60 border-slate-200');
+            return '<button type="button" onclick="updExamDraft(\'' + l.id + '\',\'' + q.id + '\',\'' + op.key + '\')" class="w-full p-2.5 rounded-xl border text-left text-xs ' + cls + '">' + op.text + '</button>';
+          }).join('') + '</div>';
+        } else if (q.type === 'cmp') {
+          body = '<div class="flex items-center justify-center gap-2 py-2 font-bold text-sm"><span>' + q.leftExpr + '</span><span class="px-2 py-0.5 border-2 border-amber-400 rounded-lg">' + escapeHtml(ans || '?') + '</span><span>' + q.rightExpr + '</span></div><div class="grid grid-cols-3 gap-2">'
+            + ['<', '=', '>'].map(function (sym) { return '<button type="button" onclick="updExamDraft(\'' + l.id + '\',\'' + q.id + '\',\'' + sym + '\')" class="py-2 rounded-xl border font-black ' + (ans === sym ? 'bg-honey-700 text-white' : 'bg-white') + '">' + escapeHtml(sym) + '</button>'; }).join('') + '</div>';
+        } else if (q.type === 'short') {
+          body = '<input type="text" ' + (sub ? 'disabled' : '') + ' value="' + escapeHtml(ans || '') + '" oninput="updExamDraft(\'' + l.id + '\',\'' + q.id + '\',this.value)" placeholder="' + escapeHtml(q.placeholder) + '" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-bold" />';
+        } else {
+          body = '<textarea rows="2" ' + (sub ? 'disabled' : '') + ' oninput="updExamDraft(\'' + l.id + '\',\'' + q.id + '\',this.value)" placeholder="Ghi cách làm ngắn gọn (được cộng +0,5 điểm khuyến khích tự rà soát)..." class="w-full p-2.5 rounded-xl border border-slate-300 bg-slate-50 text-xs">' + escapeHtml(ans || '') + '</textarea>';
+        }
+        if (sub) {
+          let ok = (q.type === 'open') || (q.type === 'mcq' || q.type === 'cmp' ? ans === q.correct : (!isNaN(parseGrade5Answer(ans)) && Math.abs(parseGrade5Answer(ans) - Number(q.correctValue)) <= (q.tol || 0.005)));
+          fb = '<div class="rounded-xl p-2 text-[11.5px] ' + (ok ? 'bg-emerald-50 border border-emerald-200 text-emerald-900' : 'bg-rose-50 border border-rose-200 text-rose-900') + '"><b>' + (ok ? '✓ Đạt:' : '✕ Cần ôn:') + '</b> ' + q.solution
+            + (!ok && q.reviewId ? ' <button type="button" onclick="openModule(\'' + q.reviewId + '\',\'theory\')" class="underline font-bold ml-1">Ôn lại bài →</button>' : '') + '</div>';
+        }
+        return '<div class="rounded-2xl bg-white border border-slate-200 p-3.5 space-y-2"><div class="flex items-center gap-1.5"><span class="px-2 py-0.5 rounded-lg bg-slate-800 text-white text-[10.5px] font-extrabold">Câu ' + q.num + '</span>' + levelBadge(q.level) + '</div><div class="text-[13px] font-medium text-slate-900">' + q.prompt + '</div>' + body + fb + '</div>';
+      }).join('');
+
+      return '<div class="space-y-3 fade-in">'
+        + (sub ? '<div class="rounded-3xl bg-gradient-to-br from-emerald-700 to-teal-600 text-white p-4 text-center shadow-md"><div class="text-xs font-bold text-emerald-100">' + escapeHtml(l.title) + '</div><div class="text-4xl font-black mt-1">' + p.examScore + '<span class="text-lg font-semibold">/10</span></div><div class="text-xs font-bold mt-1">' + classifyTT27(p.examScore) + ' (đạt ' + p.examCorrect + '/' + l.questions.length + ' câu)</div>'
+          + (getEffectiveApiUrl() ? '<div class="mt-1 text-[10.5px] text-emerald-100">' + ((state.syncQueue || []).length > 0 ? '⏳ Đang chờ gửi về Sheets...' : '● Đã đồng bộ về Google Sheets!') + '</div>' : '')
+          + '<button type="button" onclick="openModule(\'' + l.id + '\',\'exams\')" class="mt-3 px-4 py-2 rounded-xl bg-white text-emerald-800 text-xs font-extrabold">↺ Làm lại đề (xáo đáp án mới)</button></div>'
+          : '<div class="rounded-2xl bg-rose-50 border border-rose-200 p-3 text-xs text-rose-900"><b>Chế độ thi nghiêm túc:</b> Tạm khóa gợi ý • Đã xáo đáp án • Bấm Nộp bài để chấm điểm nguyên TT27.</div>')
+        + qsHtml + (!sub ? '<button type="button" onclick="submitExam(\'' + l.id + '\')" class="w-full py-3.5 rounded-2xl bg-rose-600 text-white text-sm font-extrabold shadow-md">📤 Nộp bài &amp; Chấm điểm TT27</button>' : '') + '</div>';
+    }
+
+    /* =========================================================================
+       12. TAB 5: KẾT QUẢ, ĐỒNG BỘ SHEETS & KHU VỰC BA / THẦY (PIN 0505)
+       ========================================================================= */
+    function toggleOwner() { showOwnerPanel = !showOwnerPanel; renderApp(true); }
+    async function unlockOwner() {
+      const inp = document.getElementById('ownerPinInput'), pin = inp ? inp.value.trim() : '';
+      if (!pin) { showToast('Thầy nhập mã PIN trước nhé.', 'warn'); return; }
+      if (getEffectiveApiUrl()) {
+        try {
+          const res = await callGasJson({ action: 'verifyPin', pin: pin });
+          if (res && res.ok) { ownerUnlocked = true; ownerPinSession = pin; showToast(res.message || 'Đã mở khóa!'); renderApp(true); return; }
+          if (res && !res.ok && !res.noApi) { showToast(res.message || 'Mã PIN chưa đúng!', 'error'); return; }
+        } catch (e) {
+          if (pin === DEFAULT_PIN) { ownerUnlocked = true; ownerPinSession = pin; showToast('Đang ngoại tuyến — mở tạm PIN cục bộ.', 'warn'); renderApp(true); return; }
+          showToast('Không kiểm tra được PIN (mất mạng).', 'error'); return;
+        }
+      }
+      if (pin === DEFAULT_PIN) { ownerUnlocked = true; ownerPinSession = pin; showToast('Đã mở khóa khu vực Ba / Thầy!'); renderApp(true); }
+      else showToast('Mã PIN chưa đúng (mặc định: 0505).', 'error');
+    }
+
+    function saveGasConnectionFromApp() {
+      const gasVal = (document.getElementById('ownerGasUrlInput').value || '').trim();
+      const sheetVal = (document.getElementById('ownerSheetUrlInput').value || '').trim();
+      try {
+        if (gasVal) {
+          if (gasVal.indexOf('docs.google.com/spreadsheets') !== -1) { showToast('Cần link Web App đuôi /exec, không phải link bảng tính!', 'error'); return; }
+          if (!isValidGasUrl(gasVal)) { showToast('Link /exec chưa đúng định dạng!', 'error'); return; }
+          localStorage.setItem(GAS_URL_KEY, gasVal.split('?')[0]);
+        } else localStorage.removeItem(GAS_URL_KEY);
+        if (sheetVal) localStorage.setItem(SHEET_URL_KEY, sheetVal); else localStorage.removeItem(SHEET_URL_KEY);
+      } catch (e) { showToast('Không lưu được link trên trình duyệt.', 'error'); return; }
+      updateSyncBadgeUI();
+      if (gasVal) { syncConfigFromSheets(true); flushSyncQueue(false); } else showToast('Đã gỡ link /exec.');
+      renderApp(true);
+    }
+
+    async function loadParentSummaryFromSheets() {
+      if (!getEffectiveApiUrl()) { showToast('Thầy lưu link /exec ở trên trước nhé!', 'warn'); return; }
+      try {
+        const res = await callGasJson({ action: 'getSummary', pin: ownerPinSession || DEFAULT_PIN });
+        if (res && res.ok) { parentDashboardData = res; showToast('Đã tải báo cáo mới nhất từ Sheets!'); renderApp(true); }
+        else showToast((res && res.message) || 'Không tải được thống kê.', 'error');
+      } catch (e) { showToast('Lỗi mạng khi đọc thống kê.', 'error'); }
+    }
+
+    async function triggerRefreshStatsSheet() {
+      if (!getEffectiveApiUrl()) { showToast('Thầy lưu link /exec trước nhé!', 'warn'); return; }
+      try {
+        const res = await callGasJson({ action: 'refreshStats', pin: ownerPinSession || DEFAULT_PIN });
+        showToast((res && res.message) || 'Đã làm mới ThongKe!', res && res.ok ? '' : 'error');
+      } catch (e) { showToast('Không kết nối được tới Google Sheets.', 'error'); }
+    }
+
+    function onClassFieldChange(val) {
+      state.studentClass = String(val || '5A').trim();
+      const list = studentsByClass[state.studentClass] || [];
+      if (list.length > 0 && list.indexOf(state.studentName) === -1) state.studentName = list[0];
+      saveState(); renderApp(true);
+    }
+    function copyZaloReport() {
+      const t = getTotals(); let done = 0; LESSONS.forEach(function (m) { if (getLessonStats(m).pct >= 100) done++; });
+      const latest = state.examHistory.slice(0, 5).map(function (h) { return '• ' + h.num + ': ' + h.score + '/10 (' + h.level + ')'; }).join('\n');
+      copyTextSafe('📊 BÁO CÁO TỰ HỌC — TOÁN MR.MINH (TOÁN 5 TẬP 1)\n• Học sinh: ' + (state.studentName || 'Con') + ' (' + state.studentClass + ')\n• Tổng sao: ⭐ ' + getTotalStars() + ' | Chuỗi: 🔥 ' + ((state.streak && state.streak.count) || 1) + ' ngày\n• Hoàn thành: ' + done + '/' + t.modules + ' mô-đun Tập 1' + (latest ? ('\n• Kiểm tra gần nhất:\n' + latest) : ''), 'Đã chép báo cáo gửi Zalo!');
+    }
+    function resetAllProgress() {
+      state.progressByLesson = {}; state.examHistory = []; state.syncQueue = []; parentDashboardData = null;
+      saveState(); showToast('Đã đặt lại tiến độ Tập 1 trên máy này.'); renderApp(false);
+    }
+
+    function renderResult() {
+      const t = getTotals(), api = getEffectiveApiUrl(), qLen = (state.syncQueue || []).length, cur = getActiveLesson();
+      let done = 0; LESSONS.forEach(function (m) { if (getLessonStats(m).pct >= 100) done++; });
+      const roster = studentsByClass[state.studentClass] || [];
+      const nameHtml = roster.length > 0
+        ? '<select onchange="state.studentName=this.value;saveState();" class="col-span-2 px-3 py-2 rounded-xl border text-xs font-bold bg-slate-50">' + roster.map(function (n) { return '<option value="' + escapeHtml(n) + '" ' + (state.studentName === n ? 'selected' : '') + '>' + escapeHtml(n) + '</option>'; }).join('') + '</select>'
+        : '<input type="text" value="' + escapeHtml(state.studentName) + '" oninput="state.studentName=this.value;saveState();" placeholder="Tên con..." class="col-span-2 px-3 py-2 rounded-xl border text-xs font-bold bg-slate-50" />';
+      const histHtml = state.examHistory.length === 0
+        ? '<div class="text-xs text-slate-500">Chưa có bài kiểm tra nào. Con vào tab <b>Kiểm tra</b> thử Đề 1A nhé!</div>'
+        : '<div class="space-y-1.5">' + state.examHistory.slice(0, 8).map(function (h) {
+          return '<div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs"><div><b>' + escapeHtml(h.num) + '</b> — ' + escapeHtml(h.date) + '<div class="text-[10.5px] text-slate-500">' + escapeHtml(h.level) + '</div></div><span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-black">' + h.score + '/10</span></div>';
+        }).join('') + '</div>';
+      const syncCard = '<div class="rounded-2xl border p-3.5 space-y-2 ' + (api ? (qLen > 0 ? 'bg-amber-50 border-amber-300' : 'bg-emerald-50 border-emerald-200') : 'bg-slate-50 border-slate-200') + '">'
+        + '<div class="text-xs font-extrabold ' + (api ? (qLen > 0 ? 'text-amber-900' : 'text-emerald-900') : 'text-slate-700') + '">' + (api ? (qLen > 0 ? ('⏳ Còn ' + qLen + ' lượt chờ gửi về Sheets') : '● Đã nối tự động Google Sheets') : '○ Chưa gắn link /exec (chỉ lưu trên máy)') + '</div>'
+        + (state.lastSyncText ? '<div class="text-[11px] text-slate-600">' + escapeHtml(state.lastSyncText) + '</div>' : '')
+        + '<div class="flex gap-2">' + (qLen > 0 ? '<button type="button" onclick="flushSyncQueue(false)" class="flex-1 py-2 rounded-xl bg-amber-600 text-white text-xs font-extrabold">📤 Gửi bù (' + qLen + ')</button>' : '')
+        + (api && cur && cur.kind !== 'exam' ? '<button type="button" onclick="sendCurrentLessonToSheets(true)" class="flex-1 py-2 rounded-xl bg-emerald-700 text-white text-xs font-extrabold">📤 Gửi bài ' + escapeHtml(cur.num) + '</button>' : '') + '</div></div>';
+      let sumHtml = '';
+      if (parentDashboardData && parentDashboardData.ok) {
+        const pd = parentDashboardData;
+        sumHtml = '<div class="rounded-xl bg-white/10 border border-white/20 p-2.5 text-[11px] space-y-1"><div class="font-bold text-amber-200">📈 Tổng hợp Sheets (' + escapeHtml(pd.updatedAt) + ')</div><div>• Lượt học: <b>' + pd.historyCount + '</b> • ⭐ <b>' + pd.totalStars + '</b></div><div>• Kiểm tra: <b>' + pd.examCount + '</b> đề • TB: <b>' + pd.examAvg + '/10</b> • Max: <b>' + pd.examMax + '/10</b></div>' + (pd.topWeak && pd.topWeak.length ? ('<div>• Hay sai: ' + pd.topWeak.slice(0, 3).map(function (w) { return escapeHtml(w.item) + ' (' + w.count + ')'; }).join(', ') + '</div>') : '') + '</div>';
+      }
+      let ownerBox = '';
+      if (showOwnerPanel) {
+        ownerBox = !ownerUnlocked
+          ? '<div class="rounded-2xl bg-slate-900 text-white p-4 space-y-2.5"><div class="text-xs font-extrabold text-amber-300">🔒 Mở khóa Ba / Thầy</div><input id="ownerPinInput" type="password" inputmode="numeric" placeholder="Nhập mã PIN (mặc định: 0505)" class="w-full px-3 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white text-sm font-bold" /><button type="button" onclick="unlockOwner()" class="w-full py-2.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold">Mở khóa</button></div>'
+          : '<div class="rounded-2xl bg-slate-900 text-white p-4 space-y-2.5"><div class="flex justify-between"><span class="text-xs font-extrabold text-amber-300">👑 Theo dõi của Ba / Thầy</span><button type="button" onclick="ownerUnlocked=false;ownerPinSession=\'\';showOwnerPanel=false;renderApp(true);" class="text-[11px] underline text-slate-300">Khóa lại</button></div>'
+            + '<div class="space-y-1.5 text-[11px]"><label class="block text-slate-300">Link Web App Apps Script (<code>.../exec</code>):<input id="ownerGasUrlInput" type="url" value="' + escapeHtml(api) + '" placeholder="https://script.google.com/macros/s/.../exec" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-[11px]" /></label>'
+            + '<label class="block text-slate-300">Link Google Sheets (mở nhanh):<input id="ownerSheetUrlInput" type="url" value="' + escapeHtml(getEffectiveSheetUrl()) + '" placeholder="https://docs.google.com/spreadsheets/d/..." class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-[11px]" /></label></div>'
+            + '<button type="button" onclick="saveGasConnectionFromApp()" class="w-full py-2.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold">💾 Lưu link &amp; Kiểm tra nối</button>'
+            + '<div class="grid grid-cols-2 gap-2"><button type="button" onclick="loadParentSummaryFromSheets()" class="py-2 rounded-xl bg-emerald-600 text-white text-[11px] font-extrabold">📈 Thống kê Sheets</button><button type="button" onclick="triggerRefreshStatsSheet()" class="py-2 rounded-xl bg-white/15 text-amber-100 text-[11px] font-bold">🔄 Làm mới ThongKe</button></div>'
+            + (getEffectiveSheetUrl() ? '<button type="button" onclick="window.open(getEffectiveSheetUrl(),\'_blank\',\'noopener\')" class="w-full py-2 rounded-xl bg-green-700 text-white text-xs font-extrabold">📊 Mở Google Sheets</button>' : '')
+            + sumHtml + '<button type="button" onclick="copyZaloReport()" class="w-full py-2.5 rounded-xl bg-sky-500 text-white text-xs font-extrabold">📋 Chép báo cáo gửi Zalo</button>'
+            + '<button type="button" onclick="resetAllProgress()" class="w-full py-2 rounded-xl bg-rose-600/80 text-white text-xs font-bold">Xóa tiến độ Tập 1 làm lại</button></div>';
+      }
+      return '<div class="space-y-3 fade-in">'
+        + '<div class="rounded-3xl bg-gradient-to-br from-honey-800 to-amber-500 text-white p-4 text-center shadow-md"><div class="text-[11px] font-bold uppercase text-amber-100">THÀNH TÍCH TOÁN 5 — TẬP 1</div><div class="text-4xl font-black mt-1">⭐ ' + getTotalStars() + '</div><div class="text-xs text-amber-100 mt-1">Hoàn thành <b>' + done + '/' + t.modules + '</b> mô-đun • Chuỗi <b>🔥 ' + ((state.streak && state.streak.count) || 1) + ' ngày</b></div></div>'
+        + '<div class="rounded-2xl bg-white border border-slate-200 p-3.5 space-y-2"><div class="text-xs font-extrabold text-honey-900">Thông tin học sinh</div><div class="grid grid-cols-3 gap-2"><input list="clsList" type="text" value="' + escapeHtml(state.studentClass) + '" onchange="onClassFieldChange(this.value)" placeholder="Lớp" class="col-span-1 px-2.5 py-2 rounded-xl border text-xs font-bold bg-slate-50" /><datalist id="clsList">' + classOptions.map(function (c) { return '<option value="' + escapeHtml(c) + '"></option>'; }).join('') + '</datalist>' + nameHtml + '</div></div>'
+        + syncCard + '<div class="rounded-2xl bg-white border border-slate-200 p-3.5 space-y-2"><div class="text-xs font-extrabold text-slate-700">Lịch sử đề kiểm tra (Thông tư 27)</div>' + histHtml + '</div>'
+        + '<div class="grid grid-cols-2 gap-2"><button type="button" onclick="copyZaloReport()" class="py-2.5 rounded-xl bg-sky-600 text-white text-xs font-extrabold">📋 Chép báo cáo</button><button type="button" onclick="toggleOwner()" class="py-2.5 rounded-xl bg-slate-800 text-white text-xs font-extrabold">' + (showOwnerPanel ? 'Ẩn Ba/Thầy' : '🔒 Khu vực Ba / Thầy') + '</button></div>' + ownerBox + '</div>';
+    }
+
+    /* =========================================================================
+       13. SỔ TAY CÔNG THỨC NHANH & KHỞI ĐỘNG ỨNG DỤNG
+       ========================================================================= */
+    function openFormulaDrawer() {
+      document.getElementById('drawerBody').innerHTML = ''
+        + '<div class="rounded-2xl bg-amber-50 border border-amber-200 p-3"><b>1. Phân số &amp; Hỗn số</b><br/>• Cộng/trừ: quy đồng mẫu số.<br/>• Nhân: tử×tử, mẫu×mẫu • Chia: nhân đảo ngược.<br/>• Hỗn số a và b/c = (a×c + b)/c.</div>'
+        + '<div class="rounded-2xl bg-sky-50 border border-sky-200 p-3"><b>2. Đổi đơn vị sang STP</b><br/>• Độ dài &amp; KL (×10/100/1 000): 1 m = 100 cm; 1 tấn = 1 000 kg.<br/>• Diện tích (bước nhảy 100): 1 km² = 100 ha = 1 000 000 m²; 1 ha = 10 000 m²; 1 m² = 10 000 cm².</div>'
+        + '<div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3"><b>3. Phép tính STP</b><br/>• Cộng/trừ: thẳng cột dấu phẩy.<br/>• Nhân: đếm tổng chữ số phần thập phân.<br/>• Mẹo nhẩm: : 0,5 = × 2 • : 0,25 = × 4 • × 0,1 = : 10.</div>'
+        + '<div class="rounded-2xl bg-pink-50 border border-pink-200 p-3"><b>4. Hình phẳng (π ≈ 3,14)</b><br/>• Tam giác: S = a × h : 2<br/>• Hình thang: S = (a + b) × h : 2<br/>• Hình tròn: C = d × 3,14 • S = r × r × 3,14<br/>• Nửa hình tròn kín: C = d × 3,14 : 2 + d.</div>';
+      document.getElementById('formulaDrawer').classList.remove('hidden');
+    }
+    function closeFormulaDrawer() { document.getElementById('formulaDrawer').classList.add('hidden'); }
+
+    window.addEventListener('load', function () {
+      updateStreak();
+      try {
+        const sp = new URLSearchParams(window.location.search);
+        const qApi = (sp.get('api') || '').trim();
+        if (qApi && isValidGasUrl(qApi)) localStorage.setItem(GAS_URL_KEY, qApi.split('?')[0]);
+        if (sp.get('mode') === 'gv') { state.activeTab = 'result'; showOwnerPanel = true; }
+      } catch (e) {}
+      markModuleStart(state.activeLessonId);
+      renderApp(false);
+      if (getEffectiveApiUrl()) { syncConfigFromSheets(false); flushSyncQueue(true); }
+      window.addEventListener('online', function () {
+        if (getEffectiveApiUrl()) { flushSyncQueue(false); syncConfigFromSheets(false); }
+      });
+    });
+  </script>
+</body>
+</html>
