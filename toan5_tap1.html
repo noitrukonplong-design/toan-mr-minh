@@ -53,6 +53,43 @@
     .pair-c1 { background: #fef3c7; border-color: #d97706; color: #78350f; }
     .pair-c2 { background: #ede9fe; border-color: #7c3aed; color: #4c1d95; }
     .pair-c3 { background: #fce7f3; border-color: #db2777; color: #831843; }
+    /* Phân số & hỗn số viết bằng gạch ngang chuẩn SGK Tiểu học */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.08;
+      margin: 1px 2px;
+      font-size: 0.84em;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .frac > .num {
+      display: block;
+      width: 100%;
+      padding: 0 3px 1px;
+      border-bottom: 1.5px solid currentColor;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .frac > .den {
+      display: block;
+      padding: 1px 3px 0;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .mixed {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+      gap: 2px;
+      white-space: nowrap;
+    }
+    .mixed > .whole {
+      font-weight: 800;
+      line-height: 1;
+    }
   </style>
 </head>
 <body class="text-slate-800">
@@ -1318,6 +1355,88 @@
     function escapeHtml(s) {
       return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
+    /* Chuyển phân số & hỗn số dạng gạch chéo sang gạch ngang chuẩn SGK Toán 5 */
+    function makeFracTag(numTxt, denTxt) {
+      return '<span class="frac"><span class="num">' + escapeHtml(String(numTxt).trim())
+        + '</span><span class="den">' + escapeHtml(String(denTxt).trim()) + '</span></span>';
+    }
+    function isFracWordChar(ch) {
+      return !!ch && /[a-zA-ZÀ-ỹ0-9_\/]/.test(ch);
+    }
+    function buildFracHtmlFromText(raw) {
+      const re = /(\b\d{1,2}\/\d{1,2}\/\d{2,4}\b)|(?:\(([^()\/]+?)\)\s*\/\s*(?:\(([^()\/]+?)\)|(\d{1,3}(?: \d{3})+|\d+|[bcdn])))|(\d+|[a-z])\s+và\s+(\d+|[a-z])\s*\/\s*(\d{1,3}(?: \d{3})+|\d+|[bcdn])|(\d+|\?|[abcdmkx])\s*\/\s*(\d{1,3}(?: \d{3})+|\d+|[bcdn])/g;
+      let out = '', lastIdx = 0, changed = false, m;
+      while ((m = re.exec(raw)) !== null) {
+        const start = m.index, end = re.lastIndex;
+        const prevCh = start > 0 ? raw[start - 1] : '';
+        const nextCh = end < raw.length ? raw[end] : '';
+        if (m[1]) {
+          /* Ngày tháng (vd 1/3/2024): giữ nguyên */
+          out += escapeHtml(raw.slice(lastIdx, end));
+        } else if (m[2] !== undefined && !isFracWordChar(nextCh)) {
+          /* Biểu thức có ngoặc trên tử: (a×c)/(b×d), (2×5 + 3)/5 */
+          out += escapeHtml(raw.slice(lastIdx, start)) + makeFracTag(m[2], m[3] !== undefined ? m[3] : m[4]);
+          changed = true;
+        } else if (m[5] !== undefined && !isFracWordChar(prevCh) && !isFracWordChar(nextCh)) {
+          /* Hỗn số: vd 1 và 3/4, a và b/c */
+          const isValidMixed = (/^\d+$/.test(m[5]) && /^\d+$/.test(m[6]) && /^[\d ]+$/.test(m[7]))
+            || (m[5] === 'a' && m[6] === 'b' && m[7] === 'c');
+          if (isValidMixed) {
+            out += escapeHtml(raw.slice(lastIdx, start))
+              + '<span class="mixed"><span class="whole">' + escapeHtml(m[5]) + '</span>'
+              + makeFracTag(m[6], m[7]) + '</span>';
+            changed = true;
+          } else {
+            out += escapeHtml(raw.slice(lastIdx, end));
+          }
+        } else if (m[8] !== undefined && !isFracWordChar(prevCh) && !isFracWordChar(nextCh)) {
+          /* Phân số thường: vd 3/4, 7/1 000, ?/100, x/10, a/b, k / n */
+          const n = m[8], d = m[9];
+          const isLetterPair = /^[a-z]$/.test(n) && /^[bcdn]$/.test(d);
+          const allowedPair = (n === 'a' && d === 'b') || (n === 'c' && d === 'd')
+            || (n === 'd' && d === 'c') || (n === 'm' && d === 'n')
+            || (n === 'k' && d === 'n') || (n === 'b' && d === 'c');
+          if (isLetterPair && !allowedPair) {
+            out += escapeHtml(raw.slice(lastIdx, end));
+          } else {
+            out += escapeHtml(raw.slice(lastIdx, start)) + makeFracTag(n, d);
+            changed = true;
+          }
+        } else {
+          out += escapeHtml(raw.slice(lastIdx, end));
+        }
+        lastIdx = end;
+      }
+      if (!changed) return null;
+      if (lastIdx < raw.length) out += escapeHtml(raw.slice(lastIdx));
+      return out;
+    }
+    function formatFractionsInEl(container) {
+      if (!container) return;
+      const targets = (container.classList && container.classList.contains('frac-math'))
+        ? [container]
+        : container.querySelectorAll('.frac-math');
+      for (let i = 0; i < targets.length; i++) {
+        const el = targets[i];
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+        const textNodes = [];
+        let node;
+        while ((node = walker.nextNode())) {
+          const p = node.parentNode;
+          if (!p || (p.closest && p.closest('.frac, .mixed, svg, script, style, input, textarea, code'))) continue;
+          if (node.nodeValue && node.nodeValue.indexOf('/') !== -1) textNodes.push(node);
+        }
+        textNodes.forEach(function (tn) {
+          const html = buildFracHtmlFromText(tn.nodeValue);
+          if (!html) return;
+          const wrap = document.createElement('span');
+          wrap.innerHTML = html;
+          const frag = document.createDocumentFragment();
+          while (wrap.firstChild) frag.appendChild(wrap.firstChild);
+          if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+        });
+      }
+    }
     function shuffleArray(arr) {
       const c = arr.slice();
       for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = c[i]; c[i] = c[j]; c[j] = t; }
@@ -1431,6 +1550,7 @@
       else if (state.activeTab === 'practice') root.innerHTML = renderPractice();
       else if (state.activeTab === 'exams') root.innerHTML = renderExamRoom();
       else root.innerHTML = renderResult();
+      formatFractionsInEl(root);
       if (!skipScroll) root.scrollTop = 0;
     }
 
@@ -1534,15 +1654,15 @@
       }).join('');
       return '<div class="space-y-3 fade-in">'
         + '<div class="flex items-center justify-between"><button type="button" onclick="switchTab(\'catalog\')" class="text-xs font-bold text-honey-700">← Mục lục</button><span class="text-[11px] font-bold text-slate-500">' + l.theory.length + ' thẻ kiến thức</span></div>'
-        + '<div class="rounded-2xl bg-white border border-slate-200 p-3.5"><h2 class="text-[15px] font-extrabold text-honey-900">' + escapeHtml(l.title) + '</h2><p class="text-xs text-slate-500 mt-0.5">' + escapeHtml(l.desc) + '</p></div>'
+        + '<div class="rounded-2xl bg-white border border-slate-200 p-3.5"><h2 class="text-[15px] font-extrabold text-honey-900">' + escapeHtml(l.title) + '</h2><p class="text-xs text-slate-500 mt-0.5 frac-math">' + escapeHtml(l.desc) + '</p></div>'
         + '<div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">' + pills + '</div>'
         + '<article class="rounded-3xl bg-white border-2 ' + (mem ? 'border-emerald-300' : 'border-amber-200') + ' p-4 shadow-md space-y-3">'
         + '<div class="flex justify-between items-center"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-honey-50 text-honey-800">' + escapeHtml(c.badge) + '</span>' + (mem ? '<span class="text-xs font-extrabold text-emerald-700">✓ Đã nhớ</span>' : '') + '</div>'
-        + '<h3 class="text-base font-extrabold text-slate-900">' + c.title + '</h3>'
-        + '<div class="prose-body text-slate-700">' + c.summary + '</div>'
+        + '<h3 class="text-base font-extrabold text-slate-900 frac-math">' + c.title + '</h3>'
+        + '<div class="prose-body frac-math text-slate-700">' + c.summary + '</div>'
         + (c.svgHtml ? '<div class="flex justify-center py-1">' + c.svgHtml + '</div>' : '')
-        + (c.tip ? '<div class="rounded-2xl bg-emerald-50 border border-emerald-200 px-3 py-2 text-xs text-emerald-950"><b>💡 Mẹo nhớ:</b> ' + c.tip + '</div>' : '')
-        + (c.trap ? '<div class="rounded-2xl bg-rose-50 border border-rose-200 px-3 py-2 text-xs text-rose-950"><b>⚠ Bẫy hay sai:</b> ' + c.trap + '</div>' : '')
+        + (c.tip ? '<div class="rounded-2xl bg-emerald-50 border border-emerald-200 px-3 py-2 text-xs text-emerald-950 frac-math"><b>💡 Mẹo nhớ:</b> ' + c.tip + '</div>' : '')
+        + (c.trap ? '<div class="rounded-2xl bg-rose-50 border border-rose-200 px-3 py-2 text-xs text-rose-950 frac-math"><b>⚠ Bẫy hay sai:</b> ' + c.trap + '</div>' : '')
         + '<button type="button" onclick="toggleMem(\'' + c.id + '\')" class="w-full py-3 rounded-2xl text-sm font-extrabold text-white ' + (mem ? 'bg-emerald-600' : 'bg-honey-700') + '">' + (mem ? '✓ Con đã nhớ thẻ này (chạm bỏ)' : '☆ Đánh dấu con đã hiểu & nhớ thẻ này') + '</button></article>'
         + '<button type="button" onclick="switchTab(\'practice\')" class="w-full py-3 rounded-2xl bg-amber-500 text-white text-xs font-extrabold">Sang tab Luyện tập (' + l.questions.length + ' câu) →</button></div>';
     }
@@ -1557,6 +1677,8 @@
       const el = document.getElementById('qcard-' + qid);
       if (!q || !el) { renderApp(true); return; }
       el.outerHTML = buildPracticeCard(q);
+      const newEl = document.getElementById('qcard-' + qid);
+      if (newEl) formatFractionsInEl(newEl);
       updateChrome();
       maybeAutoSyncLesson();
     }
@@ -1624,27 +1746,27 @@
           let cls = 'bg-slate-50 border-slate-200';
           if (a.checked) cls = op.key === q.correct ? 'bg-emerald-50 border-emerald-500 font-bold text-emerald-950' : (pk ? 'bg-rose-50 border-rose-400 text-rose-900' : 'opacity-60 border-slate-200');
           else if (pk) cls = 'bg-honey-50 border-honey-600 font-bold ring-1 ring-amber-400';
-          return '<button type="button" onclick="pickMcq(\'' + q.id + '\',\'' + op.key + '\')" class="w-full p-2.5 rounded-2xl border text-left flex items-center gap-2 text-[13px] ' + cls + '"><span class="w-6 h-6 rounded-lg shrink-0 flex items-center justify-center text-xs font-extrabold bg-white border">' + op.key + '</span><span>' + op.text + '</span></button>';
+          return '<button type="button" onclick="pickMcq(\'' + q.id + '\',\'' + op.key + '\')" class="w-full p-2.5 rounded-2xl border text-left flex items-center gap-2 text-[13px] ' + cls + '"><span class="w-6 h-6 rounded-lg shrink-0 flex items-center justify-center text-xs font-extrabold bg-white border">' + op.key + '</span><span class="frac-math leading-snug">' + op.text + '</span></button>';
         }).join('') + '</div>';
         act = !a.checked ? '<button type="button" onclick="checkMcq(\'' + q.id + '\')" class="flex-1 py-2.5 rounded-xl bg-honey-700 text-white text-xs font-extrabold">Kiểm tra</button>' : '<button type="button" onclick="resetQ(\'' + q.id + '\')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold">↺ Làm lại</button>';
-        if (a.checked) fb = '<div class="rounded-2xl p-2.5 text-xs ' + (a.ratio >= 0.999 ? 'bg-emerald-50 border border-emerald-200 text-emerald-950' : 'bg-rose-50 border border-rose-200 text-rose-950') + '"><b>Giải thích:</b> ' + q.solution + '</div>';
+        if (a.checked) fb = '<div class="rounded-2xl p-2.5 text-xs frac-math ' + (a.ratio >= 0.999 ? 'bg-emerald-50 border border-emerald-200 text-emerald-950' : 'bg-rose-50 border border-rose-200 text-rose-950') + '"><b>Giải thích:</b> ' + q.solution + '</div>';
       } else if (q.type === 'cmp') {
-        body = '<div class="flex items-center justify-center gap-2 p-2.5 rounded-2xl bg-slate-50 border border-slate-200 font-bold text-sm"><span class="flex-1 text-right">' + q.leftExpr + '</span><span class="w-9 h-9 rounded-xl bg-white border-2 border-amber-400 flex items-center justify-center text-honey-800 font-black">' + escapeHtml(a.selected || '?') + '</span><span class="flex-1 text-left">' + q.rightExpr + '</span></div>'
+        body = '<div class="flex items-center justify-center gap-2 p-2.5 rounded-2xl bg-slate-50 border border-slate-200 font-bold text-[15px]"><span class="flex-1 text-right frac-math">' + q.leftExpr + '</span><span class="w-9 h-9 rounded-xl bg-white border-2 border-amber-400 flex items-center justify-center text-honey-800 font-black">' + escapeHtml(a.selected || '?') + '</span><span class="flex-1 text-left frac-math">' + q.rightExpr + '</span></div>'
           + '<div class="grid grid-cols-3 gap-2">' + ['<', '=', '>'].map(function (sym) {
             const pk = a.selected === sym;
             return '<button type="button" onclick="pickCmp(\'' + q.id + '\',\'' + sym + '\')" class="py-2 rounded-xl border text-base font-black ' + (pk ? 'bg-honey-700 text-white border-honey-700' : 'bg-white text-slate-700 border-slate-200') + '">' + escapeHtml(sym) + '</button>';
           }).join('') + '</div>';
         act = !a.checked ? '<button type="button" onclick="checkCmp(\'' + q.id + '\')" class="flex-1 py-2.5 rounded-xl bg-honey-700 text-white text-xs font-extrabold">Kiểm tra dấu</button>' : '<button type="button" onclick="resetQ(\'' + q.id + '\')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold">↺ Làm lại</button>';
-        if (a.checked) fb = '<div class="rounded-2xl p-2.5 text-xs ' + (a.ratio >= 0.999 ? 'bg-emerald-50 border border-emerald-200 text-emerald-950' : 'bg-rose-50 border border-rose-200 text-rose-950') + '"><b>Đáp án đúng: ' + escapeHtml(q.correct) + '.</b> ' + q.solution + '</div>';
+        if (a.checked) fb = '<div class="rounded-2xl p-2.5 text-xs frac-math ' + (a.ratio >= 0.999 ? 'bg-emerald-50 border border-emerald-200 text-emerald-950' : 'bg-rose-50 border border-rose-200 text-rose-950') + '"><b>Đáp án đúng: ' + escapeHtml(q.correct) + '.</b> ' + q.solution + '</div>';
       } else if (q.type === 'short') {
         body = '<input type="text" inputmode="text" ' + (a.checked ? 'disabled' : '') + ' value="' + escapeHtml(a.text || '') + '" oninput="updShort(\'' + q.id + '\',this.value)" placeholder="' + escapeHtml(q.placeholder) + '" class="w-full px-3.5 py-3 rounded-2xl border text-sm font-bold ' + (a.checked ? (a.ratio >= 0.999 ? 'bg-emerald-50 border-emerald-400' : 'bg-rose-50 border-rose-400') : 'bg-slate-50 border-slate-300') + '" />';
         act = !a.checked ? '<button type="button" onclick="checkShort(\'' + q.id + '\')" class="flex-1 py-2.5 rounded-xl bg-honey-700 text-white text-xs font-extrabold">Kiểm tra số</button>' : '<button type="button" onclick="resetQ(\'' + q.id + '\')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold">↺ Làm lại</button>';
-        if (a.checked) fb = '<div class="rounded-2xl p-2.5 text-xs ' + (a.ratio >= 0.999 ? 'bg-emerald-50 border border-emerald-200 text-emerald-950' : 'bg-rose-50 border border-rose-200 text-rose-950') + '"><b>Đáp số chuẩn: ' + String(q.correctValue).replace('.', ',') + '.</b> ' + q.solution + '</div>';
+        if (a.checked) fb = '<div class="rounded-2xl p-2.5 text-xs frac-math ' + (a.ratio >= 0.999 ? 'bg-emerald-50 border border-emerald-200 text-emerald-950' : 'bg-rose-50 border border-rose-200 text-rose-950') + '"><b>Đáp số chuẩn: ' + String(q.correctValue).replace('.', ',') + '.</b> ' + q.solution + '</div>';
       } else if (q.type === 'tf') {
         const p = a.picks || {};
         body = '<div class="space-y-1.5">' + q.statements.map(function (st) {
           const val = p[st.key], ok = a.checked && val === st.correct, bad = a.checked && val !== st.correct;
-          return '<div class="p-2.5 rounded-2xl border ' + (ok ? 'bg-emerald-50 border-emerald-300' : (bad ? 'bg-rose-50 border-rose-300' : 'bg-slate-50 border-slate-200')) + ' space-y-1.5"><div class="text-[12.5px]"><b>' + st.key + ')</b> ' + st.text + '</div><div class="grid grid-cols-2 gap-1.5"><button type="button" onclick="pickTf(\'' + q.id + '\',\'' + st.key + '\',true)" class="py-1.5 rounded-xl text-xs font-bold border ' + (val === true ? 'bg-honey-700 text-white border-honey-700' : 'bg-white border-slate-200') + '">Đúng</button><button type="button" onclick="pickTf(\'' + q.id + '\',\'' + st.key + '\',false)" class="py-1.5 rounded-xl text-xs font-bold border ' + (val === false ? 'bg-rose-600 text-white border-rose-600' : 'bg-white border-slate-200') + '">Sai</button></div>' + (a.checked ? '<div class="text-[11px] font-medium"><b>' + (ok ? '✓ Chuẩn:' : '✕ ' + (st.correct ? 'Đúng' : 'Sai') + ':') + '</b> ' + st.explain + '</div>' : '') + '</div>';
+          return '<div class="p-2.5 rounded-2xl border ' + (ok ? 'bg-emerald-50 border-emerald-300' : (bad ? 'bg-rose-50 border-rose-300' : 'bg-slate-50 border-slate-200')) + ' space-y-1.5"><div class="text-[12.5px] frac-math"><b>' + st.key + ')</b> ' + st.text + '</div><div class="grid grid-cols-2 gap-1.5"><button type="button" onclick="pickTf(\'' + q.id + '\',\'' + st.key + '\',true)" class="py-1.5 rounded-xl text-xs font-bold border ' + (val === true ? 'bg-honey-700 text-white border-honey-700' : 'bg-white border-slate-200') + '">Đúng</button><button type="button" onclick="pickTf(\'' + q.id + '\',\'' + st.key + '\',false)" class="py-1.5 rounded-xl text-xs font-bold border ' + (val === false ? 'bg-rose-600 text-white border-rose-600' : 'bg-white border-slate-200') + '">Sai</button></div>' + (a.checked ? '<div class="text-[11px] font-medium frac-math"><b>' + (ok ? '✓ Chuẩn:' : '✕ ' + (st.correct ? 'Đúng' : 'Sai') + ':') + '</b> ' + st.explain + '</div>' : '') + '</div>';
         }).join('') + '</div>';
         act = !a.checked ? '<button type="button" onclick="checkTf(\'' + q.id + '\')" class="flex-1 py-2.5 rounded-xl bg-honey-700 text-white text-xs font-extrabold">Chấm 4 ý</button>' : '<button type="button" onclick="resetQ(\'' + q.id + '\')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold">↺ Làm lại</button>';
       } else if (q.type === 'match') {
@@ -1657,26 +1779,26 @@
           if (a.checked) cls = m[p.id] === p.id ? 'bg-emerald-50 border-emerald-500' : 'bg-rose-50 border-rose-400';
           else if (a.activeLeft === p.id) cls = 'bg-honey-700 text-white border-honey-800';
           else if (m[p.id]) cls = 'pair-c' + (i % 4) + ' border-2 font-bold';
-          return '<button type="button" onclick="tapLeft(\'' + q.id + '\',\'' + p.id + '\')" class="w-full p-2.5 rounded-xl border text-left min-h-[46px] ' + cls + '">#' + (i + 1) + ' ' + p.left + '</button>';
+          return '<button type="button" onclick="tapLeft(\'' + q.id + '\',\'' + p.id + '\')" class="w-full p-2.5 rounded-xl border text-left min-h-[46px] frac-math ' + cls + '">#' + (i + 1) + ' ' + p.left + '</button>';
         }).join('') + '</div><div class="space-y-1.5">' + a.rightOrder.map(function (rid) {
           const p = q.pairs.find(function (x) { return x.id === rid; }), lk = rev[rid];
           let cls = 'bg-white border-slate-200';
           if (a.checked) cls = lk === rid ? 'bg-emerald-50 border-emerald-500' : 'bg-rose-50 border-rose-400';
           else if (lk) cls = 'pair-c' + (idxMap[lk] % 4) + ' border-2 font-bold';
-          return '<button type="button" onclick="tapRight(\'' + q.id + '\',\'' + rid + '\')" class="w-full p-2.5 rounded-xl border text-left min-h-[46px] ' + cls + '">' + (lk ? ('(' + (idxMap[lk] + 1) + ') ') : '') + p.right + '</button>';
+          return '<button type="button" onclick="tapRight(\'' + q.id + '\',\'' + rid + '\')" class="w-full p-2.5 rounded-xl border text-left min-h-[46px] frac-math ' + cls + '">' + (lk ? ('(' + (idxMap[lk] + 1) + ') ') : '') + p.right + '</button>';
         }).join('') + '</div></div>';
         act = !a.checked ? '<button type="button" onclick="checkMatch(\'' + q.id + '\')" class="flex-1 py-2.5 rounded-xl bg-honey-700 text-white text-xs font-extrabold">Chấm nối cặp</button>' : '<button type="button" onclick="resetQ(\'' + q.id + '\')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold">↺ Nối lại</button>';
       } else if (q.type === 'open') {
         body = '<textarea rows="2" oninput="updShort(\'' + q.id + '\',this.value)" placeholder="Con nháp lời giải tại đây rồi đối chiếu bài giải chuẩn..." class="w-full p-3 rounded-2xl border border-slate-300 bg-slate-50 text-xs">' + escapeHtml(a.text || '') + '</textarea>';
         act = '<button type="button" onclick="markOpenSelf(\'' + q.id + '\',true)" class="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">✓ Con làm đúng</button><button type="button" onclick="markOpenSelf(\'' + q.id + '\',false)" class="flex-1 py-2.5 rounded-xl bg-amber-500 text-white text-xs font-extrabold">Xem giải &amp; ôn thêm</button>';
-        if (a.checked || a.showHint2) fb = '<div class="rounded-2xl p-3 bg-indigo-50 border border-indigo-200 text-xs text-indigo-950 leading-relaxed"><b>Lời giải chuẩn:</b> ' + q.solution + '</div>';
+        if (a.checked || a.showHint2) fb = '<div class="rounded-2xl p-3 bg-indigo-50 border border-indigo-200 text-xs text-indigo-950 leading-relaxed frac-math"><b>Lời giải chuẩn:</b> ' + q.solution + '</div>';
       }
 
       return '<article id="qcard-' + q.id + '" class="rounded-3xl bg-white border border-slate-200 shadow-sm p-3.5 space-y-2.5">'
         + '<div class="flex items-center justify-between gap-2 flex-wrap"><div class="flex items-center gap-1.5"><span class="px-2 py-0.5 rounded-lg bg-honey-700 text-white text-[11px] font-extrabold">Câu ' + q.num + '</span><span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold">' + q.typeLabel + '</span>' + levelBadge(q.level) + '</div>' + status + '</div>'
-        + '<div class="prose-body text-slate-900 font-medium">' + q.prompt + '</div>' + body
-        + (a.showHint && q.hint ? '<div class="rounded-2xl bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-950"><b>💡 Gợi ý 1:</b> ' + q.hint + '</div>' : '')
-        + (a.showHint2 && q.hint2 ? '<div class="rounded-2xl bg-sky-50 border border-sky-200 px-3 py-2 text-xs text-sky-950"><b>💡 Gợi ý 2:</b> ' + q.hint2 + '</div>' : '')
+        + '<div class="prose-body frac-math text-slate-900 font-medium">' + q.prompt + '</div>' + body
+        + (a.showHint && q.hint ? '<div class="rounded-2xl bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-950 frac-math"><b>💡 Gợi ý 1:</b> ' + q.hint + '</div>' : '')
+        + (a.showHint2 && q.hint2 ? '<div class="rounded-2xl bg-sky-50 border border-sky-200 px-3 py-2 text-xs text-sky-950 frac-math"><b>💡 Gợi ý 2:</b> ' + q.hint2 + '</div>' : '')
         + fb + '<div class="flex items-center gap-1.5">'
         + (q.hint ? '<button type="button" onclick="toggleHint(\'' + q.id + '\',1)" class="px-2.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold">💡 Gợi ý</button>' : '')
         + (q.hint2 ? '<button type="button" onclick="toggleHint(\'' + q.id + '\',2)" class="px-2.5 py-2 rounded-xl bg-sky-50 border border-sky-200 text-sky-900 text-xs font-bold">Gợi ý 2</button>' : '')
@@ -1757,10 +1879,10 @@
             const pk = ans === op.key;
             let cls = pk ? 'bg-honey-50 border-honey-600 font-bold' : 'bg-slate-50 border-slate-200';
             if (sub) cls = op.key === q.correct ? 'bg-emerald-50 border-emerald-500 font-bold' : (pk ? 'bg-rose-50 border-rose-400' : 'opacity-60 border-slate-200');
-            return '<button type="button" onclick="updExamDraft(\'' + l.id + '\',\'' + q.id + '\',\'' + op.key + '\')" class="w-full p-2.5 rounded-xl border text-left text-xs ' + cls + '">' + op.text + '</button>';
+            return '<button type="button" onclick="updExamDraft(\'' + l.id + '\',\'' + q.id + '\',\'' + op.key + '\')" class="w-full p-2.5 rounded-xl border text-left text-xs ' + cls + '"><span class="frac-math leading-snug">' + op.text + '</span></button>';
           }).join('') + '</div>';
         } else if (q.type === 'cmp') {
-          body = '<div class="flex items-center justify-center gap-2 py-2 font-bold text-sm"><span>' + q.leftExpr + '</span><span class="px-2 py-0.5 border-2 border-amber-400 rounded-lg">' + escapeHtml(ans || '?') + '</span><span>' + q.rightExpr + '</span></div><div class="grid grid-cols-3 gap-2">'
+          body = '<div class="flex items-center justify-center gap-2 p-2.5 rounded-2xl bg-slate-50 border border-slate-200 font-bold text-[15px]"><span class="flex-1 text-right frac-math">' + q.leftExpr + '</span><span class="w-9 h-9 rounded-xl bg-white border-2 border-amber-400 flex items-center justify-center text-honey-800 font-black">' + escapeHtml(ans || '?') + '</span><span class="flex-1 text-left frac-math">' + q.rightExpr + '</span></div><div class="grid grid-cols-3 gap-2">'
             + ['<', '=', '>'].map(function (sym) { return '<button type="button" onclick="updExamDraft(\'' + l.id + '\',\'' + q.id + '\',\'' + sym + '\')" class="py-2 rounded-xl border font-black ' + (ans === sym ? 'bg-honey-700 text-white' : 'bg-white') + '">' + escapeHtml(sym) + '</button>'; }).join('') + '</div>';
         } else if (q.type === 'short') {
           body = '<input type="text" ' + (sub ? 'disabled' : '') + ' value="' + escapeHtml(ans || '') + '" oninput="updExamDraft(\'' + l.id + '\',\'' + q.id + '\',this.value)" placeholder="' + escapeHtml(q.placeholder) + '" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-bold" />';
@@ -1769,10 +1891,10 @@
         }
         if (sub) {
           let ok = (q.type === 'open') || (q.type === 'mcq' || q.type === 'cmp' ? ans === q.correct : (!isNaN(parseGrade5Answer(ans)) && Math.abs(parseGrade5Answer(ans) - Number(q.correctValue)) <= (q.tol || 0.005)));
-          fb = '<div class="rounded-xl p-2 text-[11.5px] ' + (ok ? 'bg-emerald-50 border border-emerald-200 text-emerald-900' : 'bg-rose-50 border border-rose-200 text-rose-900') + '"><b>' + (ok ? '✓ Đạt:' : '✕ Cần ôn:') + '</b> ' + q.solution
+          fb = '<div class="rounded-xl p-2 text-[11.5px] frac-math ' + (ok ? 'bg-emerald-50 border border-emerald-200 text-emerald-900' : 'bg-rose-50 border border-rose-200 text-rose-900') + '"><b>' + (ok ? '✓ Đạt:' : '✕ Cần ôn:') + '</b> ' + q.solution
             + (!ok && q.reviewId ? ' <button type="button" onclick="openModule(\'' + q.reviewId + '\',\'theory\')" class="underline font-bold ml-1">Ôn lại bài →</button>' : '') + '</div>';
         }
-        return '<div class="rounded-2xl bg-white border border-slate-200 p-3.5 space-y-2"><div class="flex items-center gap-1.5"><span class="px-2 py-0.5 rounded-lg bg-slate-800 text-white text-[10.5px] font-extrabold">Câu ' + q.num + '</span>' + levelBadge(q.level) + '</div><div class="text-[13px] font-medium text-slate-900">' + q.prompt + '</div>' + body + fb + '</div>';
+        return '<div class="rounded-2xl bg-white border border-slate-200 p-3.5 space-y-2"><div class="flex items-center gap-1.5"><span class="px-2 py-0.5 rounded-lg bg-slate-800 text-white text-[10.5px] font-extrabold">Câu ' + q.num + '</span>' + levelBadge(q.level) + '</div><div class="text-[13px] font-medium text-slate-900 frac-math">' + q.prompt + '</div>' + body + fb + '</div>';
       }).join('');
 
       return '<div class="space-y-3 fade-in">'
@@ -1899,11 +2021,14 @@
        13. SỔ TAY CÔNG THỨC NHANH & KHỞI ĐỘNG ỨNG DỤNG
        ========================================================================= */
     function openFormulaDrawer() {
-      document.getElementById('drawerBody').innerHTML = ''
+      const dBody = document.getElementById('drawerBody');
+      dBody.classList.add('frac-math');
+      dBody.innerHTML = ''
         + '<div class="rounded-2xl bg-amber-50 border border-amber-200 p-3"><b>1. Phân số &amp; Hỗn số</b><br/>• Cộng/trừ: quy đồng mẫu số.<br/>• Nhân: tử×tử, mẫu×mẫu • Chia: nhân đảo ngược.<br/>• Hỗn số a và b/c = (a×c + b)/c.</div>'
         + '<div class="rounded-2xl bg-sky-50 border border-sky-200 p-3"><b>2. Đổi đơn vị sang STP</b><br/>• Độ dài &amp; KL (×10/100/1 000): 1 m = 100 cm; 1 tấn = 1 000 kg.<br/>• Diện tích (bước nhảy 100): 1 km² = 100 ha = 1 000 000 m²; 1 ha = 10 000 m²; 1 m² = 10 000 cm².</div>'
         + '<div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3"><b>3. Phép tính STP</b><br/>• Cộng/trừ: thẳng cột dấu phẩy.<br/>• Nhân: đếm tổng chữ số phần thập phân.<br/>• Mẹo nhẩm: : 0,5 = × 2 • : 0,25 = × 4 • × 0,1 = : 10.</div>'
         + '<div class="rounded-2xl bg-pink-50 border border-pink-200 p-3"><b>4. Hình phẳng (π ≈ 3,14)</b><br/>• Tam giác: S = a × h : 2<br/>• Hình thang: S = (a + b) × h : 2<br/>• Hình tròn: C = d × 3,14 • S = r × r × 3,14<br/>• Nửa hình tròn kín: C = d × 3,14 : 2 + d.</div>';
+      formatFractionsInEl(dBody);
       document.getElementById('formulaDrawer').classList.remove('hidden');
     }
     function closeFormulaDrawer() { document.getElementById('formulaDrawer').classList.add('hidden'); }
