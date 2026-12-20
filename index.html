@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#b45309" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Toán Mr.Minh" />
+  <title>Toán Mr.Minh — Tiểu học 3, 4, 5 (KNTT)</title>
+
+  <!-- Khai báo tệp PWA & Biểu tượng ứng dụng -->
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
+
+  <style>
+    /* =====================================================================
+       BỘ MÀU & BỐ CỤC TÔNG CAM MẬT ONG – HỔ PHÁCH (KHỐI TIỂU HỌC)
+       ===================================================================== */
+    :root {
+      --bg-top: #fef3c7;
+      --bg-bot: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #fffbeb;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --amber-900: #78350f;
+      --amber-800: #92400e;
+      --amber-700: #b45309;
+      --amber-600: #d97706;
+      --amber-500: #f59e0b;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bot) 100%);
+      color: var(--ink);
+    }
+
+    .app {
+      max-width: 480px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(120, 53, 15, 0.14);
+    }
+
+    /* Thanh tiêu đề trên cùng */
+    header {
+      background: linear-gradient(135deg, #78350f 0%, #b45309 52%, #f59e0b 100%);
+      color: #ffffff;
+      padding: 22px 18px 20px;
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+      box-shadow: 0 8px 24px rgba(180, 83, 9, 0.25);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 22px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.35px;
+    }
+
+    header h1 {
+      margin: 4px 0 2px;
+      font-size: 22px;
+      line-height: 1.18;
+      font-weight: 900;
+    }
+
+    header p {
+      margin: 10px 0 0;
+      font-size: 12.5px;
+      color: #fef3c7;
+      line-height: 1.45;
+    }
+
+    .mode-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 9px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.22);
+      font-size: 11px;
+      font-weight: 700;
+      color: #fef9c3;
+    }
+    .mode-pill.online {
+      background: rgba(16, 185, 129, 0.28);
+      color: #ecfdf5;
+    }
+
+    main {
+      flex: 1;
+      padding: 15px 14px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    /* Hộp cảnh báo tự động khi mở bên trong Zalo */
+    .zalo-warn {
+      display: none;
+      background: #fef2f2;
+      border: 1.5px solid #fca5a5;
+      border-radius: 18px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: #991b1b;
+      line-height: 1.48;
+    }
+    .zalo-warn.show { display: block; }
+
+    /* Hộp nút cài App trên Android Chrome */
+    .install-box {
+      display: none;
+      background: var(--surface-soft);
+      border: 1.5px solid #fcd34d;
+      border-radius: 18px;
+      padding: 12px 14px;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .install-box.show { display: flex; }
+    .install-box .txt { font-size: 12px; color: #78350f; line-height: 1.4; }
+    .btn-install {
+      border: none;
+      background: #d97706;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 10px 14px;
+      border-radius: 12px;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.28);
+    }
+
+    .section-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      margin: 4px 4px 0;
+    }
+
+    /* Thẻ Lớp 5 có sẵn 2 nút Tập 1 & Tập 2 */
+    .g5-card {
+      background: linear-gradient(135deg, #92400e 0%, #d97706 60%, #f59e0b 100%);
+      border-radius: 22px;
+      padding: 15px 16px;
+      color: #ffffff;
+      box-shadow: 0 10px 22px rgba(146, 64, 14, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .g5-head { display: flex; align-items: center; gap: 14px; }
+    .g5-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .g5-btn {
+      border: 1.5px solid rgba(255, 255, 255, 0.48);
+      border-radius: 14px;
+      padding: 11px 10px;
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.25;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .g5-btn:active { transform: scale(0.97); }
+    .g5-btn span { display: block; font-size: 10.5px; font-weight: 600; opacity: 0.92; margin-top: 2px; }
+
+    /* Thẻ chọn lớp khóa tạm 3 - 4 */
+    .grade-card {
+      width: 100%;
+      border: none;
+      border-radius: 22px;
+      padding: 15px 16px;
+      color: #ffffff;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.1);
+      transition: transform 0.12s ease;
+    }
+    .grade-card:active { transform: scale(0.985); }
+    .g4 { background: linear-gradient(135deg, #475569 0%, #64748b 100%); opacity: 0.86; }
+    .g3 { background: linear-gradient(135deg, #64748b 0%, #94a3b8 100%); opacity: 0.82; }
+
+    .grade-num {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 25px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .grade-info { flex: 1; min-width: 0; }
+    .grade-info h2 { margin: 0; font-size: 16.5px; font-weight: 800; line-height: 1.25; }
+    .grade-info p { margin: 3px 0 0; font-size: 12px; opacity: 0.94; line-height: 1.38; }
+    .grade-tag {
+      display: inline-block;
+      margin-top: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+    .grade-arrow { font-size: 20px; font-weight: 800; opacity: 0.95; flex-shrink: 0; }
+
+    /* Hộp thống kê nổi bật Lớp 5 (Tập 1 + Tập 2) */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid #fde68a;
+      border-radius: 16px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+    .stat-box b {
+      display: block;
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--amber-800);
+    }
+    .stat-box span {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* Khu vực dành riêng cho Ba / Thầy (cấu hình link /exec & Google Sheets) */
+    .gv-wrap {
+      margin-top: 4px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    .gv-toggle {
+      width: 100%;
+      border: none;
+      background: var(--surface);
+      padding: 13px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+    .gv-body {
+      display: none;
+      padding: 0 12px 12px;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .gv-body.open { display: flex; }
+    .gv-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .gv-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 8px;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+    }
+    .gv-btn.amber { background: #b45309; }
+    .gv-btn.sheet { background: #15803d; }
+    .gv-btn.blue { background: #0284c7; }
+    .gv-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #334155;
+    }
+    .gv-field input {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      color: #0f172a;
+      background: #f8fafc;
+    }
+    .gv-hint {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.44;
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 8px 10px;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* Khung mẹo cài App (dùng &#8942; để luôn hiện dấu 3 chấm đứng ⋮ sắc nét) */
+    .tip {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 16px;
+      padding: 11px 13px;
+      font-size: 12px;
+      color: #1e3a8a;
+      line-height: 1.5;
+    }
+
+    /* Thông báo nổi (thay thế hoàn toàn alert/confirm) */
+    .notice {
+      display: none;
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      bottom: 20px;
+      max-width: 448px;
+      margin: 0 auto;
+      background: #92400e;
+      color: #ffffff;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-align: center;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.25);
+      z-index: 60;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 11px;
+      color: #94a3b8;
+      padding: 10px 14px 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand-row">
+        <div class="brand-logo" id="brandLogo">
+          <img src="./icon-192.png" alt="Logo Toán Mr.Minh" onerror="this.remove(); document.getElementById('brandLogo').textContent='5';" />
+        </div>
+        <div>
+          <span class="badge">TIỂU HỌC 3 – 4 – 5 • BỘ KNTT</span>
+          <h1>Toán Mr.Minh</h1>
+        </div>
+      </div>
+      <p>Kết nối tri thức • Tự học • Vươn xa — Lý thuyết chuyên sâu, bài tập phân hóa 4 tầng &amp; đề kiểm tra Thông tư 27.</p>
+      <div id="modeBadge" class="mode-pill">● Chế độ học Offline (PWA)</div>
+    </header>
+
+    <main>
+      <!-- Tự động hiện khi mở link bên trong Zalo -->
+      <div id="zaloWarn" class="zalo-warn">
+        <b>&#9888;&#65039; Bạn đang mở trong Zalo nên chưa thấy mục Cài đặt ứng dụng!</b><br />
+        Hãy chạm dấu <b>&#8942;</b> (3 chấm đứng, góc trên phải) &#8594; chọn <b>Mở bằng trình duyệt</b> để cài biểu tượng App ra màn hình chính nhé.
+      </div>
+
+      <!-- Tự động hiện trên Android Chrome khi đủ điều kiện cài PWA -->
+      <div id="installBox" class="install-box">
+        <div class="txt"><b>Cài lên điện thoại</b> để con mở nhanh toàn màn hình như ứng dụng thật.</div>
+        <button type="button" id="btnInstall" class="btn-install">Cài App</button>
+      </div>
+
+      <div class="section-title">Chọn lớp học của con</div>
+
+      <!-- Lớp 5 (đã hoàn tất trọn bộ 12/12 Chủ đề — 2 bản sạch Tập 1 & Tập 2) -->
+      <div class="g5-card">
+        <div class="g5-head">
+          <div class="grade-num">5</div>
+          <div class="grade-info">
+            <h2>Toán 5 — Kết nối tri thức</h2>
+            <p>Trọn bộ 12/12 chủ đề (Bài 1 → 75) • Đủ đề kiểm tra TX, HK1 &amp; Cuối năm</p>
+            <span class="grade-tag">✓ ĐÃ MỞ TRỌN BỘ • 2 TẬP SẠCH</span>
+          </div>
+        </div>
+        <div class="g5-actions">
+          <button type="button" class="g5-btn" onclick="openGrade('g5t1', false)">
+            Tập 1 • HK 1 &#8594;
+            <span>CĐ 1–6 (Bài 1–35)</span>
+          </button>
+          <button type="button" class="g5-btn" onclick="openGrade('g5t2', false)">
+            Tập 2 • HK 2 &#8594;
+            <span>CĐ 7–12 (Bài 36–75)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Thống kê nhanh Toán 5 (Tập 1 + Tập 2) -->
+      <div class="stats-grid">
+        <div class="stat-box"><b>70</b><span>Mô-đun học</span></div>
+        <div class="stat-box"><b>24</b><span>Đề kiểm tra</span></div>
+        <div class="stat-box"><b>632</b><span>Câu hỏi M1–M4</span></div>
+      </div>
+
+      <!-- Lớp 4 & Lớp 3 (lộ trình mở rộng sau) -->
+      <button type="button" class="grade-card g4" onclick="openGrade('g4', false)">
+        <div class="grade-num">4</div>
+        <div class="grade-info">
+          <h2>Toán 4 — Kết nối tri thức</h2>
+          <p>Đang lên kế hoạch xây dựng theo lộ trình Tiểu học</p>
+          <span class="grade-tag">&#128274; Sắp ra mắt</span>
+        </div>
+        <div class="grade-arrow">&#128274;</div>
+      </button>
+
+      <button type="button" class="grade-card g3" onclick="openGrade('g3', false)">
+        <div class="grade-num">3</div>
+        <div class="grade-info">
+          <h2>Toán 3 — Kết nối tri thức</h2>
+          <p>Đang lên kế hoạch xây dựng theo lộ trình Tiểu học</p>
+          <span class="grade-tag">&#128274; Sắp ra mắt</span>
+        </div>
+        <div class="grade-arrow">&#128274;</div>
+      </button>
+
+      <!-- Khu vực dành riêng cho Ba / Thầy: gắn link /exec dùng chung cho CẢ 2 TẬP -->
+      <div class="gv-wrap">
+        <button type="button" class="gv-toggle" onclick="toggleParentBox()">
+          <span>&#128274; Khu vực Ba / Thầy (Kết nối Sheets &amp; PIN: 0505)</span>
+          <span id="gvArrow">&#9660;</span>
+        </button>
+        <div id="gvBody" class="gv-body">
+          <div class="gv-btn-row">
+            <button type="button" class="gv-btn" onclick="openGrade('g5t1', true)">Tập 1 (GV)</button>
+            <button type="button" class="gv-btn" onclick="openGrade('g5t2', true)">Tập 2 (GV)</button>
+          </div>
+
+          <div class="gv-field">
+            <label for="gasUrlInput">Link Web App Apps Script (kết thúc bằng <code>/exec</code>)</label>
+            <input id="gasUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+          </div>
+          <div class="gv-field">
+            <label for="sheetUrlInput">Link bảng tính Google Sheets theo dõi (tùy chọn)</label>
+            <input id="sheetUrlInput" type="url" placeholder="https://docs.google.com/spreadsheets/d/..." />
+          </div>
+
+          <div class="gv-btn-row">
+            <button type="button" class="gv-btn amber" onclick="saveSyncUrls()">💾 Lưu kết nối</button>
+            <button type="button" class="gv-btn blue" onclick="testSheetsConnection()">🔌 Kiểm tra nối</button>
+          </div>
+          <button type="button" class="gv-btn sheet" onclick="openSheetDashboard()">📊 Mở Google Sheets theo dõi</button>
+
+          <div class="gv-hint">
+            <b>Mẹo cài nhanh 1 lần:</b> Sau khi thầy triển khai <b>Code_Toan5.gs</b> lấy được link <b>.../exec</b>, dán vào ô trên rồi bấm <b>Lưu kết nối</b> — cả <b>Tập 1</b> và <b>Tập 2</b> sẽ <b>tự động nhận link và đổ điểm về Sheets</b> mỗi khi con làm bài hoặc nộp đề kiểm tra (có sẵn hàng đợi gửi bù khi mất mạng!).<br />
+            <i>Muốn mọi máy khác tự nhận sẵn không cần dán tay, thầy dán link vào biến <code>DEFAULT_GAS_API_URL</code> trong mã nguồn <code>index.html</code> trên GitHub.</i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Khung hướng dẫn cài đặt trên điện thoại -->
+      <div id="iosTip" class="tip">
+        <b>Mẹo cài App Toán Mr.Minh trên điện thoại:</b><br />
+        &#8226; <b>Nếu mở từ Zalo:</b> Chạm dấu <b>&#8942;</b> (3 chấm đứng, góc trên phải) &#8594; chọn <b>Mở bằng trình duyệt</b>.<br />
+        &#8226; <b>Android (Chrome):</b> Bấm nút vàng <b>Cài App</b> hoặc chạm dấu <b>&#8942;</b> &#8594; <b>Cài đặt ứng dụng / Thêm vào màn hình chính</b>.<br />
+        &#8226; <b>iPhone (Safari):</b> Chạm nút <b>Chia sẻ</b> &#8594; <b>Thêm vào Màn hình chính</b>.
+      </div>
+    </main>
+
+    <footer>Toán Mr.Minh &#8226; Tiểu học 3–4–5 (KNTT) &#8226; Tự học – Vươn xa</footer>
+  </div>
+
+  <div id="notice" class="notice"></div>
+
+  <script>
+    /* =====================================================================
+       CẤU HÌNH KẾT NỐI GOOGLE SHEETS (DÁN 1 LẦN DÙNG CHUNG CHO CẢ TẬP 1 & TẬP 2)
+       - Mặc định có thể để trống và dán ngay trong mục "Khu vực Ba / Thầy".
+       - Nếu muốn MỌI điện thoại học sinh tự nối sẵn không cần dán tay,
+         thầy dán đường link .../exec từ Code_Toan5.gs vào DEFAULT_GAS_API_URL.
+       ===================================================================== */
+    const DEFAULT_GAS_API_URL = 'https://script.google.com/macros/s/AKfycbwnMPh6sZsR8FZICvJ9z0Y0zNW5jdqrAyS52aE7rmV9ULgBgCHOVvcDECbzj1p82JYa/exec';
+    const DEFAULT_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1p0_Zd9AK7ZF4xbM8OlPQW-WtlKOvsKwFlcqgofpwdFM/edit?gid=431789609#gid=431789609';
+    const GAS_URL_KEY = 'toan5_mr_minh_gas_url_v1';
+    const SHEET_URL_KEY = 'toan5_mr_minh_sheet_url_v1';
+
+    const APPS = {
+      g5t1: { title: 'Toán Mr.Minh — Toán 5 (Tập 1)', url: './toan5_tap1.html', open: true },
+      g5t2: { title: 'Toán Mr.Minh — Toán 5 (Tập 2)', url: './toan5_tap2.html', open: true },
+      g4: { title: 'Toán Mr.Minh — Toán 4 KNTT', url: '', open: false },
+      g3: { title: 'Toán Mr.Minh — Toán 3 KNTT', url: '', open: false }
+    };
+
+    function getSavedGasUrl() {
+      try {
+        const v = (localStorage.getItem(GAS_URL_KEY) || '').trim();
+        return v || (DEFAULT_GAS_API_URL || '').trim();
+      } catch (e) {
+        return (DEFAULT_GAS_API_URL || '').trim();
+      }
+    }
+
+    function getSavedSheetUrl() {
+      try {
+        const v = (localStorage.getItem(SHEET_URL_KEY) || '').trim();
+        return v || (DEFAULT_SHEET_URL || '').trim();
+      } catch (e) {
+        return (DEFAULT_SHEET_URL || '').trim();
+      }
+    }
+
+    function isValidGasUrl(u) {
+      return /^https:\/\/script\.google\.com\/macros\/s\/.+\/exec(\?.*)?$/i.test(String(u || '').trim());
+    }
+
+    function refreshModeBadge(textOverride, isOnline) {
+      const badge = document.getElementById('modeBadge');
+      if (!badge) return;
+      if (textOverride) {
+        badge.textContent = textOverride;
+        badge.className = 'mode-pill' + (isOnline ? ' online' : '');
+        return;
+      }
+      const u = getSavedGasUrl();
+      if (u && isValidGasUrl(u)) {
+        badge.textContent = '● Đã gắn link /exec • Sẵn sàng đồng bộ Sheets';
+        badge.className = 'mode-pill online';
+      } else {
+        badge.textContent = '● Chế độ học Offline siêu nhanh (chưa gắn /exec)';
+        badge.className = 'mode-pill';
+      }
+    }
+
+    /* Tự nhận diện trình duyệt bên trong Zalo để hiện cảnh báo đỏ */
+    if (/Zalo/i.test(navigator.userAgent || '')) {
+      const zw = document.getElementById('zaloWarn');
+      if (zw) zw.classList.add('show');
+    }
+
+    let noticeTimer = null;
+    function showNotice(msg, isError) {
+      const el = document.getElementById('notice');
+      if (!el) return;
+      el.textContent = msg;
+      el.style.background = isError ? '#be123c' : '#0f766e';
+      el.style.display = 'block';
+      clearTimeout(noticeTimer);
+      noticeTimer = setTimeout(() => { el.style.display = 'none'; }, 3400);
+    }
+
+    function toggleParentBox() {
+      const body = document.getElementById('gvBody');
+      const arrow = document.getElementById('gvArrow');
+      const isOpen = body.classList.toggle('open');
+      arrow.innerHTML = isOpen ? '&#9650;' : '&#9660;';
+      if (isOpen) {
+        document.getElementById('gasUrlInput').value = getSavedGasUrl();
+        document.getElementById('sheetUrlInput').value = getSavedSheetUrl();
+      }
+    }
+
+    function saveSyncUrls() {
+      try {
+        const gasRaw = (document.getElementById('gasUrlInput').value || '').trim();
+        const sheetRaw = (document.getElementById('sheetUrlInput').value || '').trim();
+
+        if (gasRaw) {
+          if (gasRaw.includes('docs.google.com/spreadsheets')) {
+            showNotice('Ô trên cần link Web App Apps Script (kết thúc bằng /exec), không phải link bảng tính Sheets!', true);
+            return;
+          }
+          if (!isValidGasUrl(gasRaw)) {
+            showNotice('Link /exec chưa đúng định dạng (bắt đầu https://script.google.com/macros/s/.../exec).', true);
+            return;
+          }
+          localStorage.setItem(GAS_URL_KEY, gasRaw.split('?')[0]);
+        } else {
+          localStorage.removeItem(GAS_URL_KEY);
+        }
+
+        if (sheetRaw) {
+          localStorage.setItem(SHEET_URL_KEY, sheetRaw);
+        } else {
+          localStorage.removeItem(SHEET_URL_KEY);
+        }
+
+        refreshModeBadge();
+        showNotice(gasRaw ? 'Đã lưu link /exec dùng chung cho cả Tập 1 & Tập 2!' : 'Đã xóa link kết nối (quay về chế độ chỉ lưu trên máy).');
+      } catch (e) {
+        showNotice('Không lưu được cấu hình trên trình duyệt này.', true);
+      }
+    }
+
+    async function testSheetsConnection() {
+      const raw = (document.getElementById('gasUrlInput').value || getSavedGasUrl() || '').trim();
+      if (!raw || !isValidGasUrl(raw)) {
+        showNotice('Thầy dán đúng link Web App kết thúc bằng /exec vào ô trên trước nhé!', true);
+        return;
+      }
+      const cleanUrl = raw.split('?')[0];
+      showNotice('Đang kiểm tra kết nối Google Sheets...');
+      try {
+        const res = await fetch(cleanUrl + '?action=getLesson', { method: 'GET', redirect: 'follow' });
+        const data = await res.json();
+        if (data && data.ok) {
+          localStorage.setItem(GAS_URL_KEY, cleanUrl);
+          refreshModeBadge('● Đã kết nối Google Sheets thành công!', true);
+          showNotice('Kết nối tốt! Đã đọc cấu hình "' + (data.config && data.config.appTitle ? data.config.appTitle : 'Toán Mr.Minh') + '".');
+        } else {
+          refreshModeBadge('○ Máy chủ trả lỗi khi kiểm tra', false);
+          showNotice('Chưa đọc được dữ liệu từ Code_Toan5.gs — kiểm tra quyền Anyone nhé!', true);
+        }
+      } catch (e) {
+        refreshModeBadge('○ Không kết nối được (mất mạng / quyền)', false);
+        showNotice('Không kết nối được! Kiểm tra mạng và quyền "Bất kỳ ai (Anyone)" khi Deploy.', true);
+      }
+    }
+
+    function openGrade(key, gvMode) {
+      try {
+        const item = APPS[key];
+        if (!item || !item.open || !item.url) {
+          showNotice('Khối lớp này đang trong lộ trình xây dựng. Hiện con học trọn bộ Toán 5 trước nhé!');
+          return;
+        }
+        const params = [];
+        if (gvMode) params.push('mode=gv');
+        const gasUrl = getSavedGasUrl();
+        if (gasUrl && isValidGasUrl(gasUrl)) {
+          /* Truyền kèm api sạch qua query để đảm bảo cả iPhone/chuyển trang đều nhận ngay */
+          params.push('api=' + encodeURIComponent(gasUrl.split('?')[0]));
+        }
+        const target = item.url + (params.length ? ('?' + params.join('&')) : '');
+        window.location.href = target;
+      } catch (e) {
+        showNotice('Không mở được bài học. Thầy kiểm tra lại đường dẫn nhé!', true);
+      }
+    }
+
+    function openSheetDashboard() {
+      const u = (getSavedSheetUrl() || '').trim();
+      if (!u) {
+        showNotice('Thầy chưa dán link bảng tính Google Sheets vào ô bên trên.');
+        return;
+      }
+      window.open(u, '_blank', 'noopener');
+    }
+
+    /* Tự kiểm tra tham số ?api=... nếu mở từ link chia sẻ sẵn */
+    (function initSharedApiFromQuery() {
+      try {
+        const sp = new URLSearchParams(window.location.search);
+        const qApi = (sp.get('api') || '').trim();
+        if (qApi && isValidGasUrl(qApi)) {
+          localStorage.setItem(GAS_URL_KEY, qApi.split('?')[0]);
+        }
+      } catch (e) {}
+      refreshModeBadge();
+    })();
+
+    /* Đăng ký Service Worker cho PWA */
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => null);
+      });
+    }
+
+    /* Tự hiện nút vàng "Cài App" trên điện thoại Android (Chrome) */
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('installBox').classList.add('show');
+    });
+
+    document.getElementById('btnInstall').addEventListener('click', async () => {
+      try {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        document.getElementById('installBox').classList.remove('show');
+      } catch (e) {
+        showNotice('Thầy chạm dấu 3 chấm đứng ở góc trên phải Chrome để thêm vào màn hình chính nhé.');
+      }
+    });
+
+    /* Ẩn mẹo cài đặt khi đã mở từ biểu tượng App ngoài màn hình chính */
+    if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
+      const tip = document.getElementById('iosTip');
+      if (tip) tip.style.display = 'none';
+    }
+  </script>
+</body>
+</html>
